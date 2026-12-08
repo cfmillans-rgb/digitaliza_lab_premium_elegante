@@ -3,5 +3,11 @@
   "landing": "https://www.webpay.cl/form-pay/438662",
   "renovacion": "https://www.webpay.cl/form-pay/438665",
   "_notaCuotas": "cuotasSinInteres: el sitio muestra 'hasta N cuotas sin interés'. Déjalo en un número mayor que 0 SOLO si el producto Cuotas Sin Interés está activo en Transbank (con ese producto Transbank abona la venta en partes, mes a mes). Si no está activo, pon 0 y la frase desaparece.",
-  "cuotasSinInteres": 3
+  "cuotasSinInteres": 3,
+  "_notaTransferencia": "Cuenta para pagar por transferencia. Se muestra en /pedido.html (página de pedido), en el punto 5 de terminos.html y en datos-empresa.html. El titular, el RUT y el correo salen de empresa.json. Si cambias de cuenta, cambia aquí y sube la versión de los Términos.",
+  "transferencia": {
+    "banco": "Banco Bci",
+    "tipoCuenta": "Cuenta corriente en pesos",
+    "numeroCuenta": "80991890"
+  }
 }

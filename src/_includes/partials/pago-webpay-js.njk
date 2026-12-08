@@ -1,6 +1,37 @@
 <script>
-  /* Botones "Pagar con Webpay" (partials/pago-webpay.njk): se habilitan al marcar la casilla de aceptación. */
+  /* Botones de pago (partials/pago-webpay.njk).
+     - Webpay: se habilita al marcar la casilla de aceptación y abre Webpay en otra pestaña. Cuando la persona
+       vuelve a la pestaña del sitio, esta pasa a la página de pedido (/pedido.html?...&pago=webpay).
+     - Transferencia: es un link normal a /pedido.html?...&pago=transferencia; aquí solo se mide. */
   (function () {
+    // Medición: gtag y fbq solo existen si la persona aceptó las cookies (se cargan desde consent.js).
+    function medir(el, medio) {
+      var valor = Number(el.getAttribute('data-valor')) || 0;
+      var servicio = el.getAttribute('data-servicio') || '';
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'begin_checkout', { currency: 'CLP', value: valor, payment_type: medio, items: [{ item_name: servicio, price: valor, quantity: 1 }] });
+      }
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', { currency: 'CLP', value: valor, content_name: servicio });
+      }
+    }
+
+    // Al volver desde la pestaña de Webpay, esta pestaña muestra la página de pedido.
+    // Solo se cambia de página al REGRESAR (no al salir), para no interrumpir la apertura de Webpay
+    // en navegadores que abren el link en la misma pestaña (por ejemplo, el de Instagram).
+    var destino = null, salio = false, yendo = false;
+    function irAlPedido() {
+      if (!destino || !salio || yendo) return;
+      yendo = true;
+      window.location.href = destino;
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!destino) return;
+      if (document.visibilityState === 'hidden') salio = true; else irAlPedido();
+    });
+    window.addEventListener('blur', function () { if (destino) salio = true; });
+    window.addEventListener('focus', irAlPedido);
+
     document.querySelectorAll('[data-pago]').forEach(function (box) {
       var acepto = box.querySelector('[data-pago-acepto]');
       var link = box.querySelector('[data-pago-link]');
@@ -21,18 +52,16 @@
           acepto.focus();
           return;
         }
-        // Medición: gtag y fbq solo existen si la persona aceptó las cookies (se cargan desde consent.js).
-        var valor = Number(link.getAttribute('data-valor')) || 0;
-        var servicio = link.getAttribute('data-servicio') || '';
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'begin_checkout', { currency: 'CLP', value: valor, items: [{ item_name: servicio, price: valor, quantity: 1 }] });
-        }
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'InitiateCheckout', { currency: 'CLP', value: valor, content_name: servicio });
-        }
+        medir(link, 'webpay');
+        destino = link.getAttribute('data-pedido');
+        salio = false;
       });
 
       actualizar();
+    });
+
+    document.querySelectorAll('[data-pago-transferencia]').forEach(function (link) {
+      link.addEventListener('click', function () { medir(link, 'transferencia'); });
     });
   })();
 </script>

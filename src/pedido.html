@@ -1,0 +1,294 @@
+---
+# Página de pedido (/pedido.html): la ven quienes eligen pagar un servicio de precio fijo.
+# - Transferencia: el botón "Pagar por transferencia" (partials/pago-webpay.njk) trae aquí con
+#   ?servicio=landing|renovacion&pago=transferencia. Muestra los datos de la cuenta y pide el comprobante.
+# - Webpay: el link abre Webpay en otra pestaña; al volver a la del sitio, esta pasa a
+#   ?servicio=...&pago=webpay (partials/pago-webpay-js.njk) e invita a avisar por WhatsApp.
+# Datos de la cuenta: pagos.transferencia + empresa.json. No se indexa ni va en el sitemap.
+---
+{%- set servicios = {
+  landing: {
+    nombre: "Sitio Web Informativo",
+    articulo: "el Sitio Web Informativo",
+    netoTxt: (precios.landing | clp),
+    total: (precios.landing | conIva),
+    totalTxt: (precios.landing | conIva | clp)
+  },
+  renovacion: {
+    nombre: "Renovación Anual",
+    articulo: "la Renovación Anual",
+    netoTxt: (precios.renovacion | clp),
+    total: (precios.renovacion | conIva),
+    totalTxt: (precios.renovacion | conIva | clp)
+  }
+} -%}
+{%- set s = servicios.landing -%}
+{%- set cuenta = [
+  { k: "Nombre", v: empresa.razonSocial, copiar: true },
+  { k: "RUT", v: (empresa.rut | replace(".", "")), copiar: true },
+  { k: "Banco", v: pagos.transferencia.banco, copiar: false },
+  { k: "Tipo de cuenta", v: pagos.transferencia.tipoCuenta, copiar: false },
+  { k: "Número de cuenta", v: pagos.transferencia.numeroCuenta, copiar: true },
+  { k: "Correo", v: empresa.email, copiar: true }
+] -%}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "partials/consent.njk" %}
+  <title>Tu pedido | Digitaliza Lab</title>
+  <meta name="description" content="Datos para pagar por transferencia y próximos pasos de tu pedido en Digitaliza Lab.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+{% include "partials/estilos-articulo.css" %}
+    [hidden] { display: none !important; }
+    main.lp { padding: 6.5rem 1.25rem 3rem; }
+    .wrap { max-width: 44rem; margin: 0 auto; }
+    .hero { padding: 1.25rem 0 0.5rem; }
+    .lockup { display: inline-flex; align-items: center; gap: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #ff8a42; border: 1px solid rgba(255,138,66,0.35); border-radius: 999px; padding: 0.4rem 0.9rem; margin: 0 0 1.4rem; }
+    .lockup .dot { color: rgba(255,255,255,0.35); }
+    .lockup .tag { color: #e5e7eb; }
+    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; color: #fff; margin: 0 0 1rem; }
+    .lead-hero { font-size: 1.1rem; line-height: 1.65; color: #c4c8cf; margin: 0 0 1.75rem; }
+    .lead-hero strong { color: #fff; font-weight: 600; }
+    .resumen { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.9rem 1.5rem; padding: 1.1rem 1.3rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); }
+    .resumen .k { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.35rem; }
+    .resumen .v { color: #fff; font-weight: 600; font-size: 1.05rem; }
+    .resumen .total { text-align: right; }
+    .resumen .total .v { font-size: 1.45rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .resumen small { display: block; color: #9ca3af; font-size: 0.78rem; font-weight: 400; margin-top: 0.15rem; }
+    section.paso { padding: 2.75rem 0 0; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #ff8a42; margin: 0 0 0.6rem; }
+    h2.sec { font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 500; letter-spacing: -0.025em; color: #fff; line-height: 1.2; margin: 0 0 1.1rem; }
+    .texto { color: #c4c8cf; font-size: 1.02rem; line-height: 1.7; margin: 0 0 1.4rem; }
+    .texto strong { color: #fff; font-weight: 600; }
+    .banco { border: 1px solid rgba(255,138,66,0.35); background: #050505; border-radius: 20px; padding: 0.35rem 1.25rem 1.25rem; }
+    .fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .fila .k { grid-column: 1; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9ca3af; margin-bottom: 0.2rem; }
+    .fila .v { grid-column: 1; color: #fff; font-size: 1.02rem; font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; -webkit-user-select: all; user-select: all; }
+    .fila .copiar { grid-column: 2; grid-row: 1 / span 2; }
+    .fila.monto .v { font-size: 1.5rem; font-weight: 600; color: #ff8a42; letter-spacing: -0.02em; }
+    .copiar { font: inherit; font-size: 0.78rem; font-weight: 600; color: #e5e7eb; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 0.5rem 0.95rem; min-width: 6.2rem; cursor: pointer; white-space: nowrap; transition: border-color .2s, color .2s; }
+    .copiar:hover { border-color: rgba(255,138,66,0.6); color: #ff8a42; }
+    .copiar.ok { color: #4ade80; border-color: rgba(74,222,128,0.45); }
+    .copiar-todo { margin-top: 1.15rem; width: 100%; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.95rem; padding: 0.95rem 1.4rem; }
+    .copiar-todo.ok { background: linear-gradient(135deg, #22c55e, #4ade80); box-shadow: 0 10px 30px -8px rgba(74,222,128,0.4); }
+    .fine { margin: 0.8rem 0 0; font-size: 0.78rem; line-height: 1.5; color: rgba(156,163,175,0.9); text-align: center; }
+    .acepta { margin: 1rem 0 0; font-size: 0.82rem; line-height: 1.6; color: #9ca3af; }
+    .acepta a, .small-note a { color: #e5e7eb; text-decoration: underline; text-underline-offset: 2px; }
+    .acepta a:hover, .small-note a:hover { color: #ff8a42; }
+    .aviso { margin: 1rem 0 0; display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.85rem; line-height: 1.6; color: #9ca3af; border-left: 2px solid rgba(255,138,66,0.5); padding: 0.2rem 0 0.2rem 0.9rem; }
+    .aviso strong { color: #e5e7eb; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .actions .btn-primary { padding: 0.95rem 1.5rem; font-size: 0.95rem; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.95rem 1.4rem; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; color: #fff; font-weight: 500; font-size: 0.92rem; transition: border-color .2s, color .2s; }
+    .btn-ghost:hover { border-color: rgba(255,138,66,0.6); color: #ff8a42; }
+    .nav .btn-ghost { padding: 0.5rem 1rem; font-size: 0.8rem; }
+    .copiar:focus-visible, .btn-primary:focus-visible, .btn-ghost:focus-visible { outline: 2px solid #ff8a42; outline-offset: 2px; }
+    .sigue { list-style: none; counter-reset: paso; margin: 0; padding: 0; }
+    .sigue li { counter-increment: paso; position: relative; padding: 0.95rem 0 0.95rem 3.1rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: #c4c8cf; line-height: 1.6; }
+    .sigue li:last-child { border-bottom: 0; }
+    .sigue li::before { content: counter(paso); position: absolute; left: 0; top: 0.85rem; width: 2.1rem; height: 2.1rem; border-radius: 999px; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #ff8a42; border: 1px solid rgba(255,138,66,0.4); background: rgba(255,138,66,0.06); }
+    .sigue strong { color: #fff; font-weight: 600; }
+    .small-note { color: #9ca3af; font-size: 0.88rem; line-height: 1.65; margin: 1.25rem 0 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 560px) {
+      .lockup { font-size: 0.64rem; letter-spacing: 0.14em; }
+      .resumen .total { text-align: left; }
+      .actions .btn-primary, .actions .btn-ghost { width: 100%; justify-content: center; box-sizing: border-box; }
+      .fila .v { font-size: 0.98rem; }
+      .copiar { min-width: 5.6rem; padding: 0.5rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="mainNav" class="nav" aria-label="Principal">
+    <div class="nav-inner">
+      <a href="/" class="brand" aria-label="Inicio Digitaliza Lab">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
+        <span>Digitaliza <em>Lab</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="btn-ghost">Volver al inicio</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="lp" id="main-content">
+    <div class="wrap">
+      <header class="hero">
+        <p class="lockup"><span>Tu pedido</span><span class="dot" aria-hidden="true">·</span><span class="tag" data-medio-nombre>Transferencia bancaria</span></p>
+        <h1>¡Gracias por tu pedido!</h1>
+        <p class="lead-hero" data-solo="transferencia">Para confirmarlo, transfiere <strong data-total>{{ s.totalTxt }}</strong> a nuestra cuenta y envíanos el comprobante. Apenas lo confirmamos, comenzamos.</p>
+        <p class="lead-hero" data-solo="webpay" hidden>Si ya completaste el pago en Webpay, avísanos por WhatsApp y comenzamos. Si todavía no, termínalo en la pestaña de Webpay.</p>
+        <div class="resumen">
+          <div><span class="k">Servicio</span><span class="v" data-nombre>{{ s.nombre }}</span></div>
+          <div class="total"><span class="k">Total</span><span class="v" data-total>{{ s.totalTxt }}</span><small>IVA incluido · <span data-neto>{{ s.netoTxt }}</span> + IVA</small></div>
+        </div>
+      </header>
+
+      <!-- ============ TRANSFERENCIA ============ -->
+      <section class="paso" data-solo="transferencia" aria-labelledby="t-cuenta">
+        <p class="eyebrow">Paso 1</p>
+        <h2 class="sec" id="t-cuenta">Transfiere a esta cuenta</h2>
+        <div class="banco">
+          <div class="fila monto">
+            <span class="k">Monto</span>
+            <span class="v" data-total>{{ s.totalTxt }}</span>
+            <button type="button" class="copiar" data-copiar="{{ s.total }}" data-etiqueta="monto" aria-label="Copiar el monto">Copiar</button>
+          </div>
+          {%- for c in cuenta %}
+          <div class="fila" data-campo>
+            <span class="k">{{ c.k }}</span>
+            <span class="v">{{ c.v }}</span>
+            {%- if c.copiar %}
+            <button type="button" class="copiar" data-copiar="{{ c.v }}" data-etiqueta="{{ c.k | lower }}" aria-label="Copiar {{ c.k | lower }}">Copiar</button>
+            {%- endif %}
+          </div>
+          {%- endfor %}
+          <button type="button" class="btn-primary copiar-todo" data-copiar-todo>Copiar todos los datos</button>
+          <p class="fine">Pégalos en la app de tu banco para agregarnos como destinatario.</p>
+        </div>
+        <p class="acepta">Al transferir aceptas los <a href="/terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/entrega-y-reembolso.html" target="_blank" rel="noopener">Política de Entrega y Reembolso</a>.</p>
+        <p class="aviso"><span><strong>Esta es nuestra única cuenta.</strong> Nunca te pediremos transferir a otra cuenta ni a nombre de otra persona.</span></p>
+      </section>
+
+      <section class="paso" data-solo="transferencia" aria-labelledby="t-comprobante">
+        <p class="eyebrow">Paso 2</p>
+        <h2 class="sec" id="t-comprobante">Envíanos el comprobante</h2>
+        <p class="texto">Por favor, envíanos el comprobante una vez realizada la transferencia, junto con tu <strong>nombre o razón social, RUT y correo</strong> para la boleta o factura. Si necesitas factura, agrega también giro y dirección.</p>
+        <div class="actions">
+          <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ ('Hola, hice la transferencia de ' + s.totalTxt + ' por ' + s.articulo + '. Te envío el comprobante.') | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-aviso="whatsapp">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Enviar comprobante por WhatsApp
+          </a>
+          <a href="mailto:{{ empresa.email }}?subject={{ ('Comprobante de transferencia - ' + s.nombre) | urlencode }}" class="btn-ghost" data-aviso="correo">Enviar por correo</a>
+        </div>
+      </section>
+
+      <!-- ============ WEBPAY ============ -->
+      <section class="paso" data-solo="webpay" aria-labelledby="t-webpay" hidden>
+        <p class="eyebrow">Último paso</p>
+        <h2 class="sec" id="t-webpay">Avísanos que pagaste</h2>
+        <p class="texto">Al terminar el pago, Webpay te muestra el comprobante: guárdalo o sácale una captura. Después escríbenos por WhatsApp con tu nombre para que empecemos de inmediato.</p>
+        <div class="actions">
+          <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ ('Hola, acabo de pagar ' + s.articulo + ' con Webpay.') | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-aviso="whatsapp">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Avisar por WhatsApp
+          </a>
+        </div>
+        <p class="small-note">¿No alcanzaste a pagar? Vuelve a la pestaña de Webpay o <a href="/#servicios">inténtalo de nuevo</a>. ¿Prefieres transferir? <a href="/pedido.html?servicio=landing&amp;pago=transferencia" data-link-transferencia>Ver los datos para transferir</a>.</p>
+      </section>
+
+      <!-- ============ QUÉ SIGUE ============ -->
+      <section class="paso" aria-labelledby="t-sigue">
+        <p class="eyebrow">Qué sigue</p>
+        <h2 class="sec" id="t-sigue">Después de tu pago</h2>
+        <ol class="sigue" data-solo-servicio="landing">
+          <li><strong>Confirmamos tu pago</strong> y te enviamos tu boleta o factura electrónica.</li>
+          <li><strong>Te enviamos el formulario de onboarding</strong> para que nos cuentes de tu negocio y nos mandes textos, fotos y logo.</li>
+          <li><strong>Entregamos tu sitio en 72 horas hábiles</strong>, contadas desde que recibimos el formulario completo.</li>
+        </ol>
+        <ol class="sigue" data-solo-servicio="renovacion" hidden>
+          <li><strong>Confirmamos tu pago</strong> y te enviamos tu boleta o factura electrónica.</li>
+          <li><strong>Te escribimos para coordinar</strong> la renovación de tu dominio y hosting.</li>
+          <li><strong>Revisamos que tu sitio funcione bien</strong> y siga publicado sin interrupciones.</li>
+        </ol>
+        <p class="small-note">Confirmamos pagos y respondemos de {{ empresa.horario | lower }}. ¿Dudas? Escríbenos por WhatsApp al <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" rel="noopener noreferrer">{{ empresa.whatsappVisible }}</a> o a <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>.</p>
+      </section>
+
+      <p class="sr-only" aria-live="polite" data-vivo></p>
+    </div>
+  </main>
+
+  {% include "partials/footer-simple.njk" %}
+
+  <script>
+    (function () {
+      var nav = document.getElementById('mainNav');
+      if (nav) window.addEventListener('scroll', function () { nav.classList.toggle('nav-scrolled', window.scrollY > 40); }, { passive: true });
+
+      /* Servicio y medio de pago vienen en la URL: ?servicio=landing|renovacion&pago=transferencia|webpay */
+      var SERVICIOS = {{ servicios | json | safe }};
+      var WA = '{{ empresa.whatsapp }}';
+      var CORREO = '{{ empresa.email }}';
+      var q = new URLSearchParams(window.location.search);
+      var clave = Object.prototype.hasOwnProperty.call(SERVICIOS, q.get('servicio')) ? q.get('servicio') : 'landing';
+      var medio = q.get('pago') === 'webpay' ? 'webpay' : 'transferencia';
+      var s = SERVICIOS[clave];
+      var esRenovacion = clave === 'renovacion';
+
+      function todos(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+      todos('[data-solo]', function (el) { el.hidden = el.getAttribute('data-solo') !== medio; });
+      todos('[data-solo-servicio]', function (el) { el.hidden = el.getAttribute('data-solo-servicio') !== clave; });
+      todos('[data-nombre]', function (el) { el.textContent = s.nombre; });
+      todos('[data-total]', function (el) { el.textContent = s.totalTxt; });
+      todos('[data-neto]', function (el) { el.textContent = s.netoTxt; });
+      todos('[data-medio-nombre]', function (el) { el.textContent = medio === 'webpay' ? 'Webpay' : 'Transferencia bancaria'; });
+      todos('.fila.monto [data-copiar]', function (el) { el.setAttribute('data-copiar', String(s.total)); });
+      todos('[data-link-transferencia]', function (el) { el.href = '/pedido.html?servicio=' + clave + '&pago=transferencia'; });
+      document.title = 'Tu pedido: ' + s.nombre + ' | Digitaliza Lab';
+
+      /* Mensajes para avisar el pago (la persona completa sus datos antes de enviar). */
+      var datos = esRenovacion ? ['Nombre o razón social', 'RUT', 'Correo', 'Dominio de mi sitio'] : ['Nombre o razón social', 'RUT', 'Correo'];
+      var msgWa = medio === 'webpay'
+        ? 'Hola, acabo de pagar ' + s.articulo + ' con Webpay (' + s.totalTxt + ').\n\nMi nombre es: ' + (esRenovacion ? '\nDominio de mi sitio: ' : '')
+        : 'Hola, hice la transferencia de ' + s.totalTxt + ' por ' + s.articulo + '. Te envío el comprobante.\n\n' + datos.join(': \n') + ': ';
+      var asunto = 'Comprobante de transferencia - ' + s.nombre;
+      var cuerpo = 'Hola, adjunto el comprobante de la transferencia de ' + s.totalTxt + ' por ' + s.articulo + '.\n\n' + datos.join(': \n') + ': ';
+      todos('[data-aviso="whatsapp"]', function (el) { el.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msgWa); });
+      todos('[data-aviso="correo"]', function (el) { el.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo); });
+
+      /* Medición: gtag y fbq solo existen si la persona aceptó las cookies (consent.js). */
+      todos('[data-aviso]', function (el) {
+        el.addEventListener('click', function () {
+          if (typeof window.gtag === 'function') window.gtag('event', 'aviso_pago', { payment_type: medio, method: el.getAttribute('data-aviso'), servicio: s.nombre, currency: 'CLP', value: s.total });
+          if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: s.nombre });
+        });
+      });
+
+      /* Botones "Copiar". */
+      var vivo = document.querySelector('[data-vivo]');
+      function respaldo(texto) {
+        var ta = document.createElement('textarea');
+        ta.value = texto; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      function listo(boton, etiqueta) {
+        if (!boton.hasAttribute('data-original')) boton.setAttribute('data-original', boton.textContent);
+        boton.textContent = 'Copiado ✓';
+        boton.classList.add('ok');
+        if (vivo) vivo.textContent = 'Copiado: ' + etiqueta + '.';
+        clearTimeout(boton._t);
+        boton._t = setTimeout(function () { boton.textContent = boton.getAttribute('data-original'); boton.classList.remove('ok'); }, 2200);
+      }
+      function fallo() { if (vivo) vivo.textContent = 'No pudimos copiar. Mantén presionado el dato para copiarlo.'; }
+      function copiar(texto, boton, etiqueta) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(texto).then(function () { listo(boton, etiqueta); }, function () { respaldo(texto) ? listo(boton, etiqueta) : fallo(); });
+        } else if (respaldo(texto)) { listo(boton, etiqueta); } else { fallo(); }
+      }
+      todos('[data-copiar]', function (b) {
+        b.addEventListener('click', function () { copiar(b.getAttribute('data-copiar'), b, b.getAttribute('data-etiqueta') || 'dato'); });
+      });
+      todos('[data-copiar-todo]', function (b) {
+        b.addEventListener('click', function () {
+          var lineas = [];
+          todos('.fila[data-campo]', function (f) { lineas.push(f.querySelector('.k').textContent.trim() + ': ' + f.querySelector('.v').textContent.trim()); });
+          copiar(lineas.join('\n'), b, 'datos de la cuenta');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
