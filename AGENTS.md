@@ -13,7 +13,7 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
    En las páginas se usan así: `{{ empresa.rut }}`, `{{ precios.landing | clp }}` (→ `$99.990`) y `{{ precios.landing | conIva | clp }}` (→ `$118.988`).
 3. **Los precios publicados deben mostrar el IVA** (Ley 19.496, art. 30): usa `+ IVA` junto al neto y el total con `conIva`.
 4. **No agregues scripts de Google Analytics, Meta Pixel u otros rastreadores directamente en las páginas.** Se cargan solo con consentimiento desde `src/consent.js.njk` (Ley 21.719). Si necesitas otra herramienta de medición, agrégala ahí, en la categoría que corresponda.
-5. **Mantén las URLs.** Cada archivo `src/x.html` se publica como `/x.html` y `src/blog/x.html` como `/blog/x.html`. No cambies nombres de archivo sin agregar una redirección.
+5. **Mantén las URLs.** Cada archivo `src/x.html` se publica como `/x.html` y `src/blog/x.html` como `/blog/x.html`. No cambies nombres de archivo sin agregar una redirección. Excepción: el Pack Web Sercotec se enlaza como **`/sercotec`** (sin .html), porque GitHub Pages sirve `sercotec.html` en esa dirección; los links internos, el canonical, el JSON-LD y el sitemap usan `/sercotec`. No le cambies el nombre al archivo.
 6. **Los textos deben coincidir con los Términos y Condiciones** (`src/terminos.html`, `src/entrega-y-reembolso.html`): plazos, correcciones, garantía y precios. Si cambias uno, revisa el otro.
 7. **Diseños de muestra ≠ clientes.** En el portafolio, la sección "Trabajos reales" solo lleva clientes con permiso. Los demos van en "Diseños de muestra" y deben decir que no son clientes.
 8. **"Cotizar" es solo para proyectos a medida y para actualizar o mantener sitios existentes, propios o de terceros** (tiendas con carrito, APIs, automatizaciones, SaaS…: bloque `#a-medida` y formulario de `#contacto`). Los servicios de precio fijo (sitio web informativo y renovación) se pagan directo con Webpay o transferencia: sus botones llevan a `#servicios` (o a `#precio` en las páginas por rubro), no a cotizar.
@@ -33,7 +33,7 @@ src/
   blog.html         índice del blog
   blog/             artículos
   pagina-web-psicologos.html   página por rubro
-  sercotec.html     Pack Web Sercotec (beneficiarias de programas de Sercotec)
+  sercotec.html     Pack Web Sercotec (beneficiarias de programas de Sercotec), publicado como /sercotec
   pedido.html       página de pedido: datos para transferir y aviso de pago (no se indexa)
   terminos.html, privacidad.html, entrega-y-reembolso.html, datos-empresa.html
   consent.js.njk    banner de cookies (se publica como /assets/js/consent.js)
