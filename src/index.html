@@ -1061,7 +1061,7 @@
             "name": "¿Cómo puedo pagar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Por transferencia bancaria directa, nuestra opción recomendada (te enviamos los datos por WhatsApp), o con tarjeta de crédito, débito o prepago en Webpay{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con tarjetas de crédito bancarias{% endif %}. Apenas confirmamos tu pago, te emitimos boleta o factura electrónica."
+              "text": "Por transferencia bancaria directa, nuestra opción recomendada (al elegirla te mostramos los datos de la cuenta), o con tarjeta de crédito, débito o prepago en Webpay{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con tarjetas de crédito bancarias{% endif %}. Apenas confirmamos tu pago, te emitimos boleta o factura electrónica."
             }
           },
           {
@@ -1390,7 +1390,7 @@
             <li class="flex items-start gap-3 text-sm text-mist"><svg aria-hidden="true" class="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entrega en 72 horas hábiles</li>
           </ul>
 
-          {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", articulo: "el Sitio Web Informativo", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Después del pago te enviamos el formulario de onboarding." } %}
+          {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Después del pago te enviamos el formulario de onboarding." } %}
           {% include "partials/pago-webpay.njk" %}
         </div>
 
@@ -1417,7 +1417,7 @@
             <li class="flex items-start gap-3 text-sm text-mist"><span class="text-white/30 font-bold">•</span> Publicación sin interrupciones.</li>
           </ul>
 
-          {% set pago = { clave: "renovacion", nombre: "Renovación Anual", articulo: "la Renovación Anual", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
+          {% set pago = { clave: "renovacion", nombre: "Renovación Anual", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
           {% include "partials/pago-webpay.njk" %}
         </div>
 
@@ -1892,7 +1892,7 @@
       </h2>
       
       <p class="text-base text-mist/90 mb-10 leading-relaxed max-w-2xl mx-auto">
-        Puedes pagar por <strong class="text-white font-medium">transferencia bancaria directa</strong> —nuestra opción recomendada— o con <strong class="text-white font-medium">tarjeta de crédito, débito o prepago en Webpay</strong> (Transbank), desde el botón de cada servicio{% if pagos.cuotasSinInteres > 0 %}, hasta en <strong class="text-white font-medium">{{ pagos.cuotasSinInteres }} cuotas sin interés</strong> con tarjetas de crédito bancarias{% endif %}. Los datos de transferencia te los enviamos por WhatsApp. <br><br>
+        Puedes pagar por <strong class="text-white font-medium">transferencia bancaria directa</strong> —nuestra opción recomendada— o con <strong class="text-white font-medium">tarjeta de crédito, débito o prepago en Webpay</strong> (Transbank), desde el botón de cada servicio{% if pagos.cuotasSinInteres > 0 %}, hasta en <strong class="text-white font-medium">{{ pagos.cuotasSinInteres }} cuotas sin interés</strong> con tarjetas de crédito bancarias{% endif %}. Si eliges transferencia, te mostramos los datos de la cuenta al instante y nos envías el comprobante por WhatsApp o correo. <br><br>
         Apenas confirmamos tu pago, te emitimos tu boleta o factura electrónica y te enviamos el formulario de onboarding. El plazo de 72 horas hábiles corre desde que lo recibimos completo.
       </p>
 
@@ -1951,7 +1951,7 @@
               <svg aria-hidden="true" class="w-4 h-4 text-white group-hover:text-amber-glow transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
             </span>
           </summary>
-          <div class="pb-5 pr-10"><p class="text-mist text-sm sm:text-base leading-relaxed">Por <strong class="text-white">transferencia bancaria directa</strong>, nuestra opción recomendada (te enviamos los datos por WhatsApp), o con <strong class="text-white">tarjeta de crédito, débito o prepago en Webpay</strong>{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con tarjetas de crédito bancarias{% endif %}. Encuentras las dos opciones en <a href="#servicios" class="text-amber-glow hover:underline">cada servicio</a>. Apenas confirmamos tu pago, te emitimos boleta o factura electrónica.</p></div>
+          <div class="pb-5 pr-10"><p class="text-mist text-sm sm:text-base leading-relaxed">Por <strong class="text-white">transferencia bancaria directa</strong>, nuestra opción recomendada (al elegirla te mostramos los datos de la cuenta), o con <strong class="text-white">tarjeta de crédito, débito o prepago en Webpay</strong>{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con tarjetas de crédito bancarias{% endif %}. Encuentras las dos opciones en <a href="#servicios" class="text-amber-glow hover:underline">cada servicio</a>. Apenas confirmamos tu pago, te emitimos boleta o factura electrónica.</p></div>
         </details>
 
         <details class="group px-4 sm:px-6 py-2 border-b border-white/5 last:border-0">

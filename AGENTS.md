@@ -8,7 +8,8 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
 2. **No escribas datos de la empresa ni precios a mano.** Están centralizados:
    - `src/_data/empresa.json` → razón social, RUT, dirección, correo, WhatsApp, horario, IDs de Google Analytics y Meta.
    - `src/_data/precios.json` → precios **netos** (sin IVA) del sitio web informativo (`landing`), de la renovación y del Pack Web Sercotec (`sercotec`). El Pack Sercotec no tiene link de Webpay y debe quedar en al menos $100.000 neto para calificar para compra asistida.
-   - `src/_data/pagos.json` → links de pago de Webpay.cl (Transbank), uno por servicio. Cada link cobra un **monto fijo** que se configura en el Portal de Clientes de Transbank: si cambias un precio en `precios.json`, cambia también el monto del link en Transbank. Los botones se arman con `partials/pago-webpay.njk`. `cuotasSinInteres` muestra "hasta N cuotas sin interés": déjalo mayor que 0 **solo** si el producto Cuotas Sin Interés está activo en Transbank; si no, ponlo en 0.
+   - `src/_data/pagos.json` → links de pago de Webpay.cl (Transbank), uno por servicio. Cada link cobra un **monto fijo** que se configura en el Portal de Clientes de Transbank: si cambias un precio en `precios.json`, cambia también el monto del link en Transbank. Los botones se arman con `partials/pago-webpay.njk`. `cuotasSinInteres` muestra "hasta N cuotas sin interés": déjalo mayor que 0 **solo** si el producto Cuotas Sin Interés está activo en Transbank; si no, ponlo en 0. `transferencia` tiene el banco, el tipo y el número de la cuenta (titular, RUT y correo salen de `empresa.json`): se muestran en la página de pedido, en el punto 5 de `terminos.html` y en `datos-empresa.html`. Si cambia la cuenta, sube la versión de los Términos.
+   - **Página de pedido** (`src/pedido.html`, sin indexar y fuera del sitemap): ahí terminan los dos medios de pago. "Pagar por transferencia" lleva a `/pedido.html?servicio=<clave>&pago=transferencia` (datos de la cuenta y envío del comprobante por WhatsApp o correo). Webpay se abre en otra pestaña y, al volver, la pestaña del sitio pasa a `?pago=webpay` (aviso por WhatsApp). Si agregas un servicio de precio fijo, súmalo en `servicios` de `pedido.html`.
    En las páginas se usan así: `{{ empresa.rut }}`, `{{ precios.landing | clp }}` (→ `$99.990`) y `{{ precios.landing | conIva | clp }}` (→ `$118.988`).
 3. **Los precios publicados deben mostrar el IVA** (Ley 19.496, art. 30): usa `+ IVA` junto al neto y el total con `conIva`.
 4. **No agregues scripts de Google Analytics, Meta Pixel u otros rastreadores directamente en las páginas.** Se cargan solo con consentimiento desde `src/consent.js.njk` (Ley 21.719). Si necesitas otra herramienta de medición, agrégala ahí, en la categoría que corresponda.
@@ -33,6 +34,7 @@ src/
   blog/             artículos
   pagina-web-psicologos.html   página por rubro
   sercotec.html     Pack Web Sercotec (beneficiarias de programas de Sercotec)
+  pedido.html       página de pedido: datos para transferir y aviso de pago (no se indexa)
   terminos.html, privacidad.html, entrega-y-reembolso.html, datos-empresa.html
   consent.js.njk    banner de cookies (se publica como /assets/js/consent.js)
   assets/img, assets/js     archivos que se copian tal cual
