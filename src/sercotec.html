@@ -340,9 +340,8 @@
           'Dominio: ' + (marcado('scDominio') ? 'Sí' : 'No') + ' · Logo: ' + (marcado('scLogo') ? 'Sí' : 'No') + ' · Textos y fotos: ' + (marcado('scTextos') ? 'Sí' : 'No')
         ].join('\n');
 
-        // Medición: gtag y fbq solo existen si la persona aceptó las cookies (consent.js).
+        // Medición: gtag solo existe si la persona aceptó las cookies (consent.js).
         if (typeof window.gtag === 'function') window.gtag('event', 'form_whatsapp_open', { method: 'sercotec_precalificacion', programa: programa });
-        if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: 'Pack Web Sercotec' });
 
         window.open('https://wa.me/{{ empresa.whatsapp }}?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer');
         if (feedback) feedback.textContent = '✓ Abriendo WhatsApp… si no se abre, escríbenos al {{ empresa.whatsappVisible }}.';
