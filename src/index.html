@@ -2170,7 +2170,7 @@
                   </a>
                 </div>
 
-                <p id="formFeedback" class="text-sm text-center text-amber-glow/90 min-h-[1.25rem]" role="status" aria-live="polite"></p>
+                <div id="formFeedback" class="text-sm text-center text-amber-glow/90 min-h-[1.25rem]" role="status" aria-live="polite"></div>
               </form>
             </div>
           </div>
@@ -2396,6 +2396,7 @@
 
       const WA_NUMBER  = '{{ empresa.whatsapp }}';
       const WA_DEFAULT = 'Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.';
+      const EMAIL      = '{{ empresa.email }}';
 
       /* -------- GA4 helper (seguro si gtag no cargó) -------- */
       function track(eventName, params) {
@@ -2478,6 +2479,41 @@
       /* -------- Form -------- */
       const form = document.getElementById('whatsappForm');
       const feedback = document.getElementById('formFeedback');
+
+      // Cierre del mensaje según desde dónde llegó la persona al formulario:
+      // "Cotizar proyecto" (menú y bloque #a-medida) y "Quiero un menú así" (portafolio) → proyecto a medida.
+      const CTA_A_MEDIDA = ['nav_primary', 'mobile_menu', 'a_medida_formulario', 'portfolio_cta_menuqr'];
+      let motivoContacto = 'general';
+      document.querySelectorAll('a[href="#contacto"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          motivoContacto = CTA_A_MEDIDA.indexOf(a.getAttribute('data-cta')) !== -1 ? 'a_medida' : 'general';
+        });
+      });
+
+      // Respaldos que se muestran siempre al enviar: el navegador no avisa si WhatsApp se abrió.
+      function mostrarRespaldos(texto) {
+        if (!feedback) return;
+        const clases = 'inline-flex items-center justify-center rounded-full border border-white/20 px-4 py-2 text-white hover:bg-white/5 transition-colors';
+        const wa = document.createElement('a');
+        wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(texto);
+        wa.target = '_blank';
+        wa.rel = 'noopener noreferrer';
+        wa.className = clases;
+        wa.textContent = 'Abrir WhatsApp';
+        wa.addEventListener('click', function () { track('form_whatsapp_fallback', { method: 'whatsapp_link', motivo: motivoContacto }); });
+        const correo = document.createElement('a');
+        correo.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Consulta desde el sitio web') + '&body=' + encodeURIComponent(texto);
+        correo.className = clases;
+        correo.textContent = 'Enviar por correo';
+        correo.addEventListener('click', function () { track('form_email_fallback', { method: 'email', motivo: motivoContacto }); });
+        const botones = document.createElement('div');
+        botones.className = 'mt-3 flex flex-wrap justify-center gap-3';
+        botones.append(wa, correo);
+        const linea = document.createElement('p');
+        linea.textContent = 'Abrimos WhatsApp con tu mensaje. ¿No se abrió? Envíalo desde aquí:';
+        feedback.replaceChildren(linea, botones);
+      }
+
       if (form) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -2500,7 +2536,7 @@
             `Contacto: ${contacto}`,
             mensaje ? `\nMensaje: ${mensaje}` : null,
             '',
-            'Quisiera más información sobre el servicio de sitio web.',
+            motivoContacto === 'a_medida' ? 'Quisiera cotizar un proyecto a medida.' : 'Quisiera más información.',
           ].filter((l) => l !== null).join('\n');
 
           // El formulario solo abre WhatsApp: no sabemos si la persona envía el mensaje,
@@ -2508,11 +2544,12 @@
           track('form_whatsapp_open', {
             method: 'whatsapp_form',
             rubro: rubro || 'no_especificado',
+            motivo: motivoContacto,
           });
 
           window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
-          if (feedback) feedback.textContent = '✓ Abriendo WhatsApp… si no se abre, escríbenos al {{ empresa.whatsappVisible }}.';
-          form.reset();
+          // No se borra lo escrito: si WhatsApp no se abrió, la persona no pierde su mensaje.
+          mostrarRespaldos(lines);
         });
       }
 
