@@ -1341,7 +1341,7 @@
             <li class="flex items-start gap-3 text-sm text-mist"><svg aria-hidden="true" class="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Entrega en 72 horas hábiles</li>
           </ul>
 
-          {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Después del pago te enviamos el formulario de onboarding." } %}
+          {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te enviamos el formulario de onboarding." } %}
           {% include "partials/pago-webpay.njk" %}
         </div>
 
@@ -1368,7 +1368,7 @@
             <li class="flex items-start gap-3 text-sm text-mist"><span class="text-white/30 font-bold">•</span> Publicación sin interrupciones.</li>
           </ul>
 
-          {% set pago = { clave: "renovacion", nombre: "Renovación Anual", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
+          {% set pago = { clave: "renovacion", nombre: "Renovación Anual", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
           {% include "partials/pago-webpay.njk" %}
         </div>
 
