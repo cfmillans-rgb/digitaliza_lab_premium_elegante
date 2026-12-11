@@ -21,6 +21,30 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
 9. **Nombre del servicio:** en los textos comerciales y legales el servicio se llama **Sitio Web Informativo** (de una sola página). "Landing page" queda solo como término técnico en el contenido educativo del blog y en las llaves internas (`precios.landing`). Los testimonios de clientes no se editan. El servicio para beneficiarias de Sercotec se llama **Pack Web Sercotec** (línea «Digitaliza Lab · Sercotec»): no uses el logo de Sercotec y mantén visible el aviso de que Digitaliza Lab es un proveedor independiente, que no forma parte de Sercotec ni de los Agentes Operadores.
 10. **Sintaxis de plantillas:** las páginas se procesan con Nunjucks. Si necesitas escribir `{{`, `{%` o `{#` literalmente (por ejemplo en CSS o JS), envuélvelo en `{% raw %}…{% endraw %}`.
 
+## Campañas y UTM
+
+Sirven para separar en GA4 el tráfico de Meta, Google y lo orgánico. GA4 solo mide a quien acepta la cookie de Analítica.
+
+- Todo en minúsculas, sin tildes ni espacios; palabras separadas con guion.
+- `utm_source`: la plataforma exacta: `facebook`, `instagram`, `google`, `whatsapp`, `email`. **Nunca `meta`**: GA4 no la tiene en su lista de redes sociales, y esas visitas no caen en "Paid Social".
+- `utm_medium`: `cpc` (pagado), `social` (orgánico en redes y WhatsApp), `organic` (perfil de Google), `email`.
+- `utm_campaign`: qué se promociona y cuándo (`web-99990-dic2026`); `perfil` o `atencion` para enlaces fijos.
+- `utm_content`: la pieza o el lugar (`oferta`, `negocio`, `carrusel`, `bio`, `bienvenida`, `formulario-gracias`).
+- Nunca en enlaces internos del sitio: GA4 lo tomaría como una visita nueva.
+
+| Dónde | Parámetros (después de `https://digitalizalab.cl/`) |
+| --- | --- |
+| Bio de Instagram | `?utm_source=instagram&utm_medium=social&utm_campaign=perfil&utm_content=bio` |
+| Botón de la página de Facebook | `?utm_source=facebook&utm_medium=social&utm_campaign=perfil&utm_content=boton` |
+| Pantalla final del formulario instantáneo de Meta | `?utm_source=facebook&utm_medium=cpc&utm_campaign=web-99990-dic2026&utm_content=formulario-gracias#portafolio` |
+| Bienvenida de WhatsApp Business | `?utm_source=whatsapp&utm_medium=social&utm_campaign=atencion&utm_content=bienvenida#portafolio` |
+| Anuncios de Meta que lleven al sitio | `?utm_source=facebook&utm_medium=cpc&utm_campaign=web-99990-dic2026&utm_content=oferta` (o `negocio`, `carrusel`) |
+| Perfil de Google | `?utm_source=google&utm_medium=organic&utm_campaign=perfil&utm_content=gbp` |
+
+**Eventos de GA4 que envía el sitio.** Marca como eventos clave (GA4 › Administrar › Eventos clave): `click_whatsapp`, `form_whatsapp_open`, `begin_checkout`, `aviso_pago`. También se envían `click_cta`, `form_submit_incomplete`, `form_whatsapp_fallback` y `form_email_fallback`. Si agregas un evento, usa la función `track()` de `index.html` (o `gtag` solo si existe: lo carga `consent.js`).
+
+**Prueba:** abre `https://digitalizalab.cl/?utm_source=facebook&utm_medium=cpc&utm_campaign=test` en una ventana de incógnito, acepta las cookies y revisa GA4 › Informes › Tiempo real: fuente "facebook / cpc" y campaña "test".
+
 ## Estructura
 
 ```
