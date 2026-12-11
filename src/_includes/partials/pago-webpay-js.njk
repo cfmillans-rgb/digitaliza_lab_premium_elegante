@@ -1,7 +1,8 @@
 <script>
   /* Botones de pago (partials/pago-webpay.njk).
-     - Webpay: se habilita al marcar la casilla de aceptación y abre Webpay en otra pestaña. Cuando la persona
-       vuelve a la pestaña del sitio, esta pasa a la página de pedido (/pedido.html?...&pago=webpay).
+     - Webpay: se habilita al marcar la casilla de aceptación y abre Webpay en otra pestaña. La pestaña del sitio
+       NO cambia sola al volver (así nadie ve un pedido como pagado sin haber pagado): bajo el botón, el enlace
+       "¿Ya pagaste en Webpay?" lleva a la página de pedido (/pedido.html?...&pago=webpay).
      - Transferencia: es un link normal a /pedido.html?...&pago=transferencia; aquí solo se mide. */
   (function () {
     // Medición: gtag y fbq solo existen si la persona aceptó las cookies (se cargan desde consent.js).
@@ -15,22 +16,6 @@
         window.fbq('track', 'InitiateCheckout', { currency: 'CLP', value: valor, content_name: servicio });
       }
     }
-
-    // Al volver desde la pestaña de Webpay, esta pestaña muestra la página de pedido.
-    // Solo se cambia de página al REGRESAR (no al salir), para no interrumpir la apertura de Webpay
-    // en navegadores que abren el link en la misma pestaña (por ejemplo, el de Instagram).
-    var destino = null, salio = false, yendo = false;
-    function irAlPedido() {
-      if (!destino || !salio || yendo) return;
-      yendo = true;
-      window.location.href = destino;
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (!destino) return;
-      if (document.visibilityState === 'hidden') salio = true; else irAlPedido();
-    });
-    window.addEventListener('blur', function () { if (destino) salio = true; });
-    window.addEventListener('focus', irAlPedido);
 
     document.querySelectorAll('[data-pago]').forEach(function (box) {
       var acepto = box.querySelector('[data-pago-acepto]');
@@ -53,8 +38,6 @@
           return;
         }
         medir(link, 'webpay');
-        destino = link.getAttribute('data-pedido');
-        salio = false;
       });
 
       actualizar();
