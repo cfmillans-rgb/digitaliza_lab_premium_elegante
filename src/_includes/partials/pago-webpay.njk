@@ -1,14 +1,18 @@
-{#- Bloque de pago para la tarjeta de un servicio de precio fijo: "Pagar con Webpay" + "Pagar por transferencia".
+{#- Bloque de pago para la tarjeta de un servicio de precio fijo: "Pagar por transferencia" + "Pagar con Webpay".
     Los servicios de precio fijo se pagan directo; "Cotizar" queda solo para proyectos a medida.
 
     Uso (antes del include, define el objeto `pago`):
-      {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clase: "btn-primary", claseTransferencia: "btn-secondary", nota: "Texto opcional." } %}
+      {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Texto opcional." } %}
       {% include "partials/pago-webpay.njk" %}
 
-    - clave:    llave del servicio en src/_data/pagos.json y src/_data/precios.json
-    - nombre:   nombre del servicio (se usa en la medición)
-    - clase / claseTransferencia: clases de los botones según la página (btn-primary, btn-secondary, btn-ghost)
-    - nota:     frase opcional sobre qué pasa después del pago
+    - clave:           llave del servicio en src/_data/pagos.json y src/_data/precios.json
+    - nombre:          nombre del servicio (se usa en la medición)
+    - clasePrincipal:  clases del botón de transferencia, que va primero (btn-primary)
+    - claseSecundaria: clases del botón de Webpay, que va después (btn-secondary o btn-ghost, según la página)
+    - nota:            frase opcional sobre qué pasa después del pago
+
+    Orden: primero la transferencia (botón principal, marcada "Recomendado") y después Webpay (botón secundario).
+    La transferencia no pide casilla: la página de pedido avisa que al transferir se aceptan los Términos.
 
     Ambos medios terminan en la página de pedido (src/pedido.html), que tiene los datos de la cuenta y el
     aviso por WhatsApp. Si agregas un servicio nuevo, agrégalo también en `servicios` de src/pedido.html.
@@ -17,25 +21,26 @@
       "¿Ya pagaste en Webpay?" (debajo del botón) lleva a /pedido.html?servicio=<clave>&pago=webpay.
 
     Las cuotas sin interés se muestran solo si pagos.cuotasSinInteres es mayor que 0 (ver src/_data/pagos.json).
-    El botón de Webpay queda deshabilitado hasta marcar la casilla de aceptación de los Términos
-    (script en partials/pago-webpay-js.njk; estilos en partials/pago-webpay.css). Si no hay link para la clave,
+    El botón de Webpay no se ve apagado, pero no abre Webpay hasta marcar la casilla de aceptación de los
+    Términos: si lo tocan antes, muestra un aviso y lleva el foco a la casilla (script en
+    partials/pago-webpay-js.njk; estilos en partials/pago-webpay.css). Si no hay link para la clave,
     solo se muestra la opción de transferencia. -#}
 {%- set totalPago = precios[pago.clave] | conIva -%}
 <div class="pago-opciones">
+  <div class="pago-transferencia">
+    <a href="/pedido.html?servicio={{ pago.clave }}&amp;pago=transferencia" class="{{ pago.clasePrincipal }} pago-btn" data-pago-transferencia data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar por transferencia</a>
+    <p class="pago-nota"><span class="pago-recomendado">Recomendado</span> · te mostramos los datos de la cuenta al instante.</p>
+  </div>
   {%- if pagos[pago.clave] %}
   <div class="pago-webpay" data-pago>
     <label class="pago-acepto">
       <input type="checkbox" data-pago-acepto>
       <span>Acepto los <a href="/terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/entrega-y-reembolso.html" target="_blank" rel="noopener">Política de Entrega y Reembolso</a>.</span>
     </label>
-    <a href="{{ pagos[pago.clave] }}" target="_blank" rel="noopener" class="{{ pago.clase }} pago-btn" data-pago-link data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar {{ totalPago | clp }} con Webpay</a>
+    <a href="{{ pagos[pago.clave] }}" target="_blank" rel="noopener" class="{{ pago.claseSecundaria }} pago-btn" data-pago-link data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar {{ totalPago | clp }} con Webpay</a>
     <p class="pago-aviso" data-pago-aviso aria-live="polite"></p>
     <p class="pago-nota">Crédito, débito o prepago{% if pagos.cuotasSinInteres > 0 %}, hasta <strong>{{ pagos.cuotasSinInteres }} cuotas sin interés</strong> con tarjetas de crédito bancarias{% endif %}.{% if pago.nota %} {{ pago.nota }}{% endif %}</p>
     <p class="pago-nota pago-ya-pague"><a href="/pedido.html?servicio={{ pago.clave }}&amp;pago=webpay">¿Ya pagaste en Webpay? Envíanos tu comprobante aquí</a></p>
   </div>
   {%- endif %}
-  <div class="pago-alterna">
-    <a href="/pedido.html?servicio={{ pago.clave }}&amp;pago=transferencia" class="{{ pago.claseTransferencia }} pago-btn" data-pago-transferencia data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar por transferencia</a>
-    <p class="pago-nota"><span class="pago-recomendado">Recomendado</span> · te mostramos los datos de la cuenta al instante.</p>
-  </div>
 </div>

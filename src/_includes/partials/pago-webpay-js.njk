@@ -1,7 +1,8 @@
 <script>
   /* Botones de pago (partials/pago-webpay.njk).
-     - Webpay: se habilita al marcar la casilla de aceptación y abre Webpay en otra pestaña. La pestaña del sitio
-       NO cambia sola al volver (así nadie ve un pedido como pagado sin haber pagado): bajo el botón, el enlace
+     - Webpay: abre Webpay en otra pestaña solo si la casilla de aceptación está marcada; si no, muestra un
+       aviso y lleva el foco a la casilla (el botón no se ve apagado). La pestaña del sitio NO cambia sola al
+       volver (así nadie ve un pedido como pagado sin haber pagado): bajo el botón, el enlace
        "¿Ya pagaste en Webpay?" lleva a la página de pedido (/pedido.html?...&pago=webpay).
      - Transferencia: es un link normal a /pedido.html?...&pago=transferencia; aquí solo se mide. */
   (function () {
@@ -25,7 +26,6 @@
 
       function actualizar() {
         link.classList.toggle('is-disabled', !acepto.checked);
-        link.setAttribute('aria-disabled', acepto.checked ? 'false' : 'true');
         if (acepto.checked && aviso) aviso.textContent = '';
       }
 
