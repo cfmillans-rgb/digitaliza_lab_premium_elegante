@@ -1164,7 +1164,7 @@
   <!-- ============================================
        NAVBAR
   ============================================ -->
-  <div class="sticky top-4 z-50 flex justify-center w-full pointer-events-none">
+  <div class="sticky top-4 z-50 mt-3 flex justify-center w-full pointer-events-none">
     <nav id="mainNav" class="pointer-events-auto w-[95%] max-w-5xl transition-all duration-500 rounded-full border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)]">
     <div class="px-5 py-3 flex items-center justify-between">
 
@@ -1218,125 +1218,76 @@
   <!-- ============================================
        HERO
   ============================================ -->
-  <section id="inicio" aria-labelledby="hero-title" class="relative pt-20 sm:pt-28 lg:pt-20 pb-16 sm:pb-24 overflow-hidden">
-    <!-- Parallax multicapa -->
-    <div class="hero-layer hero-layer-1" data-hero-layer="0.25" aria-hidden="true"></div>
-    <div class="hero-layer hero-layer-2" data-hero-layer="0.12" aria-hidden="true"></div>
-    <div class="hero-layer hero-layer-3" data-hero-layer="0.05" aria-hidden="true"></div>
+  <section id="inicio" aria-labelledby="hero-title" class="relative bg-white text-[#111111] -mt-[86px] lg:-mt-[74px] pt-[118px] sm:pt-[134px] lg:pt-[130px] pb-12 sm:pb-16 overflow-hidden">
+    <!-- Portada clara (identidad híbrida): fondo blanco, menú negro flotante y naranja solo para actuar.
+         Precio, total con IVA, cuotas y WhatsApp salen de precios.json, pagos.json y empresa.json. -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
-        <!-- Left column -->
-        <div class="lg:col-span-7 relative">
-          <!-- Trust pill con social proof -->
-          <div class="trust-pill mb-5 sm:mb-6">
-            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff8a42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            <span class="font-mono uppercase tracking-[0.15em] text-[10px] sm:text-[11px]">Entrega en 72 horas hábiles</span>
-          </div>
+        <!-- Columna izquierda: la misma oferta que el anuncio -->
+        <div class="lg:col-span-7">
+          <p class="text-sm sm:text-[15px] font-semibold text-[#4B5563]">Sitio Web Informativo · todo incluido</p>
 
-          <h1 id="hero-title" class="font-display tracking-tighter leading-[1.05] sm:leading-[0.97] lg:leading-[0.95] text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-medium">
-            <span class="gradient-title block pb-2">Tu negocio merece</span>
-            <span class="font-light text-white/95">una web que </span><br class="block sm:hidden"><span class="gradient-title-warm font-semibold">te consiga clientes</span>
-          </h1>
+          <h1 id="hero-title" class="mt-3 font-display font-semibold tracking-[-0.03em] leading-[1.05] text-[2rem] sm:text-5xl lg:text-[3.5rem] text-[#111111]">Tu web profesional</h1>
 
-          <p class="mt-6 text-base sm:text-lg text-mist max-w-xl leading-relaxed">
-            Diseño, textos, dominio, hosting y correo corporativo — <strong class="text-white font-medium">todo incluido por {{ precios.landing | clp }} + IVA.</strong> Tú solo apruebas el resultado. Sin plantillas, sin mensualidades escondidas, sin esperar semanas.
+          <span class="mt-4 inline-block rounded-full bg-brand px-3.5 py-1 text-sm sm:text-[15px] font-semibold text-[#111111]">Desde</span>
+          <p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[#111111]">
+            <span class="font-display font-semibold tracking-[-0.035em] leading-none tabular-nums text-[3.5rem] sm:text-[4.25rem] lg:text-[5rem]">{{ precios.landing | clp }}</span>
+            <span class="font-semibold text-[1.375rem] sm:text-[1.625rem] lg:text-[2rem]">+ IVA</span>
           </p>
+          <p class="mt-3 text-sm sm:text-base text-[#4B5563]">Total {{ precios.landing | conIva | clp }} con IVA{% if pagos.cuotasSinInteres > 0 %} · hasta {{ pagos.cuotasSinInteres }} cuotas sin interés{% endif %}</p>
 
-          <!-- Points -->
-          <ul class="hidden sm:block mt-7 space-y-2.5 text-sm sm:text-base text-white/80">
-            <li class="flex items-start gap-3">
-              <span class="w-5 h-5 rounded-full bg-[#ff8a42]/15 grid place-items-center mt-0.5 flex-shrink-0"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ff8a42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              Diseño limpio y profesional, adaptado al estilo de tu rubro.
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-5 h-5 rounded-full bg-[#ff8a42]/15 grid place-items-center mt-0.5 flex-shrink-0"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ff8a42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              Estructura pensada para que el visitante encuentre lo que busca y te contacte fácil.
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-5 h-5 rounded-full bg-[#ff8a42]/15 grid place-items-center mt-0.5 flex-shrink-0"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ff8a42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-              Dominio, hosting, SSL y correo corporativo incluidos — tú solo apruebas el resultado.
-            </li>
+          <ul class="mt-7 space-y-3 text-[15px] sm:text-[17px] font-medium text-[#111111]">
+            <li class="flex items-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Diseño y textos a medida</li>
+            <li class="flex items-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Dominio, hosting, SSL y correo por 1 año</li>
+            <li class="flex items-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Entrega en 72 horas hábiles*</li>
           </ul>
 
-          <!-- CTAs dominantes con micro-métrica -->
-          <div class="mt-9">
-            <div class="flex flex-wrap gap-4 items-center">
-              <a href="#servicios" class="btn-interactive inline-flex items-center justify-center rounded-full bg-white text-black font-semibold text-sm px-8 py-4 transition-all hover:scale-105 hover:bg-gray-200 js-cta-track shadow-[0_0_30px_rgba(255,255,255,0.2)]" data-cta="hero_primary_contratar">
-                Contratar mi sitio web
-                <svg aria-hidden="true" class="ml-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a href="#a-medida" class="btn-interactive inline-flex items-center justify-center rounded-full border border-white/20 bg-transparent text-white font-medium text-sm px-8 py-4 transition-colors hover:bg-white/5">
-                Proyectos a medida
-              </a>
-            </div>
-            <!-- Garantía badge -->
-            <div class="mt-6 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-green-400/20 bg-green-400/5">
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              <a href="entrega-y-reembolso.html" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-green-400 hover:underline">Si nos atrasamos más de 5 días hábiles, te devolvemos el 100%</a>
-            </div>
+          <!-- CTAs: conversar (naranja, texto negro: contraste 6,3:1) y contratar directo (#servicios) -->
+          <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+            <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" class="js-wa-link inline-flex items-center justify-center gap-2.5 rounded-full bg-brand hover:bg-brand-hover text-[#111111] font-semibold text-base px-6 h-14 transition-colors" data-source="hero_whatsapp"
+               data-message="Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Conversemos por WhatsApp
+            </a>
+            <a href="#servicios" class="js-cta-track inline-flex items-center justify-center rounded-full border-[1.5px] border-[#111111] text-[#111111] font-semibold text-base px-6 h-14 hover:bg-[#111111] hover:text-white transition-colors" data-cta="hero_primary_contratar">
+              Contratar mi sitio web
+            </a>
           </div>
+          <a href="#a-medida" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-brand decoration-2 underline-offset-4 hover:decoration-[#111111] transition-colors">Proyectos a medida <span aria-hidden="true">→</span></a>
 
-          <!-- Trust -->
-          <div class="mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-x-8 gap-y-4 text-xs font-medium text-mist/80">
-            <span class="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-50"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Todo incluido · 1 año</span>
-            <span class="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-50"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg> 100% responsive</span>
-            <span class="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-50"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Contacto multicanal</span>
+          <div class="mt-6 space-y-1.5">
+            <a href="entrega-y-reembolso.html" class="flex items-start gap-2 text-sm font-semibold text-[#111111] hover:underline underline-offset-2">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              Si nos atrasamos más de 5 días hábiles, te devolvemos el 100%
+            </a>
+            <p class="text-xs text-[#6B7280]">*Desde que el pago está confirmado y recibimos tu información completa.</p>
           </div>
         </div>
 
-        <!-- Right column: floating UI cards -->
-        <div class="lg:col-span-5 relative h-[500px] hidden lg:block">
-          
-          <!-- Card 1: SSL -->
-          <div class="absolute top-10 right-0 w-64 glass rounded-2xl p-5 shadow-2xl z-10 motion-safe:animate-float-slow border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-xl">
-            <div class="flex items-center gap-3 mb-2">
-              <div class="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <!-- Columna derecha: trabajos reales del portafolio -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-[560px] pb-12 sm:pb-16">
+            <div class="w-[86%] rounded-2xl shadow-[0_30px_60px_-20px_rgba(17,17,17,0.25)]">
+              <div class="rounded-t-2xl bg-[#111111] p-2.5 pb-3">
+                <img src="assets/img/portfolio-vision.webp" alt="Portada del sitio de Visión Inspección" width="960" height="600" class="block w-full h-auto rounded" fetchpriority="high">
               </div>
-              <span class="font-mono text-xs text-mist tracking-widest uppercase">SSL Activo</span>
+              <div class="h-3.5 -mx-[4%] rounded-b-xl bg-[#D1D5DB]"></div>
             </div>
-            <div class="h-1.5 w-full bg-white/5 rounded-full mt-3 overflow-hidden">
-              <div class="h-full bg-green-500/50 w-full"></div>
+            <div class="absolute right-0 bottom-0 w-[23%] rounded-[1.6rem] bg-[#111111] p-2 shadow-[0_30px_60px_-20px_rgba(17,17,17,0.35)]">
+              <img src="assets/img/portfolio-menuqr-carta.webp" alt="Carta del menú digital con precios por empanada y el carrito con el total" width="480" height="1039" class="block w-full h-auto rounded-[1.2rem]" loading="lazy">
             </div>
           </div>
-
-          <!-- Card 2: 72 horas -->
-          <div class="absolute top-40 left-0 w-72 glass rounded-2xl p-6 shadow-2xl z-20 motion-safe:animate-float-slower border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-xl">
-            <span class="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-amber-glow mb-2">Entrega récord</span>
-            <div class="flex items-baseline gap-1">
-              <span class="font-display text-5xl font-medium text-white tracking-tighter">72</span>
-              <span class="text-xl text-amber-glow font-medium">horas</span>
-            </div>
-            <p class="text-xs text-mist/70 mt-2">Primera versión en 72 h hábiles, desde tu pago y tu información completa.</p>
-          </div>
-
-          <!-- Card 3: 1 Año -->
-          <div class="absolute bottom-20 right-10 w-56 glass rounded-2xl p-5 shadow-2xl z-10 motion-safe:animate-float-slow border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-xl" style="animation-delay: -2s;">
-            <div class="flex items-center gap-3 mb-2">
-              <div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center">
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <span class="font-mono text-xs text-mist tracking-widest uppercase">Renovación</span>
-            </div>
-            <div class="font-display text-2xl font-medium text-white mt-1">1 Año <span class="text-mist text-sm font-normal">incluido</span></div>
-          </div>
-
-          <!-- Glowing connecting lines -->
-          <svg class="absolute inset-0 w-full h-full -z-10 opacity-20" aria-hidden="true">
-            <path d="M 200 100 Q 150 200 100 250 T 250 400" fill="none" stroke="#ff8a42" stroke-width="1" stroke-dasharray="4 4" />
-          </svg>
         </div>
+
       </div>
+
+      <!-- Rubros: audiencia ideal -->
+      <p class="mt-12 sm:mt-14 text-center text-xs sm:text-sm text-[#6B7280] font-mono uppercase tracking-[0.12em] leading-relaxed">
+      Ideal para: <span class="text-[#111111]">abogados</span> · <span class="text-[#111111]">médicos</span> · <a href="pagina-web-psicologos.html" class="text-[#111111] underline underline-offset-4 decoration-brand hover:decoration-[#111111] transition">psicólogos</a> · <span class="text-[#111111]">fotógrafos</span> · <span class="text-[#111111]">consultores</span> · <span class="text-[#111111]">constructoras</span> · <span class="text-[#111111]">tiendas de servicio</span>
+    </p>
     </div>
   </section>
-
-  <!-- RUBROS: audiencia ideal -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 sm:-mt-12 mb-4 relative z-10">
-    <p class="text-center text-xs sm:text-sm text-mist/70 font-mono uppercase tracking-[0.12em]">
-      Ideal para: <span class="text-white/70">abogados</span> · <span class="text-white/70">médicos</span> · <a href="pagina-web-psicologos.html" class="text-white/90 underline underline-offset-4 decoration-amber-glow/60 hover:text-amber-glow transition">psicólogos</a> · <span class="text-white/70">fotógrafos</span> · <span class="text-white/70">consultores</span> · <span class="text-white/70">constructoras</span> · <span class="text-white/70">tiendas de servicio</span>
-    </p>
-  </div>
 
   <!-- ============================================
        SERVICIOS · SHOWCASE
@@ -2655,24 +2606,7 @@
         });
       }
 
-      /* -------- Hero parallax on scroll (light touch) -------- */
-      const hero = document.getElementById('inicio');
-      if (hero && !reduced) {
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-          if (!ticking) {
-            requestAnimationFrame(() => {
-              const sy = window.scrollY;
-              if (sy < 800) {
-                hero.style.transform = `translateY(${sy * 0.1}px)`;
-                hero.style.opacity = String(Math.max(0, 1 - sy / 700));
-              }
-              ticking = false;
-            });
-            ticking = true;
-          }
-        }, { passive: true });
-      }
+      /* (El desvanecido del hero al hacer scroll se quitó con la portada clara: volvía gris el fondo blanco.) */
       /* -------- CURSOR PREMIUM + HALO -------- */
       (function () {
         const isFine = window.matchMedia('(pointer: fine)').matches;
