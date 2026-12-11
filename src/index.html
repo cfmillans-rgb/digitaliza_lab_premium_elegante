@@ -418,9 +418,15 @@
       box-shadow: 0 6px 24px rgba(37, 211, 102, 0.6);
     }
     /* Cuando la barra CTA inferior está visible, los botones flotantes suben para no taparla */
-    #waFloat, #backToTop { transition-property: transform, box-shadow, bottom, opacity, background; }
+    #waFloat, #backToTop { transition-property: transform, box-shadow, bottom, opacity, background, visibility; }
     body.sticky-cta-on #waFloat { bottom: calc(var(--sticky-h, 64px) + 0.75rem); }
     body.sticky-cta-on #backToTop { bottom: calc(var(--sticky-h, 64px) + 0.75rem + 60px); }
+    /* En celular y tablet, mientras se ve la franja final del pie (enlaces legales y «Configurar cookies»),
+       los botones flotantes se esconden para no taparla. La clase la pone el script «PIE» de más abajo. */
+    @media (max-width: 1023px) {
+      body.pie-final-visible #waFloat,
+      body.pie-final-visible #backToTop { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
     #backToTop.visible {
       opacity: 1;
       transform: translateY(0);
@@ -651,7 +657,7 @@
       #cursor-dot, #cursor-ring, #cursor-halo { display: none !important; }
 
       /* Back-to-top + WA float: más espacio */
-      #backToTop { bottom: 5rem; right: 1rem; width: 40px; height: 40px; }
+      #backToTop { bottom: 5rem; right: calc(1rem + 2px); width: 44px; height: 44px; } /* 44 px: tamaño mínimo cómodo para el dedo; centrado con WhatsApp */
       #waFloat { bottom: 1.25rem; right: 1rem; width: 48px; height: 48px; }
 
       /* Hero parallax layers más sutiles */
@@ -2349,8 +2355,8 @@
         </div>
       </div>
 
-      <!-- Bottom bar -->
-      <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mist/70">
+      <!-- Bottom bar (data-pie-final: al verse, los botones flotantes se esconden en celular y tablet) -->
+      <div data-pie-final class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mist/70">
         <span>© <span id="currentYear"></span> Digitaliza Lab SpA · RUT {{ empresa.rut }}</span>
         <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
           <a href="terminos.html" class="text-mist/70 hover:text-white transition">Términos</a>
@@ -2739,6 +2745,17 @@
         btn.addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+      })();
+
+      /* -------- PIE: los botones flotantes se esconden en la franja final -------- */
+      /* En celular y tablet tapaban «Entrega y Reembolso», «Datos de la empresa» y «Configurar cookies».
+         Mientras se ve la franja final del pie, body lleva .pie-final-visible (el CSS los esconde bajo 1024 px). */
+      (function () {
+        const fin = document.querySelector('[data-pie-final]');
+        if (!fin || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver((entradas) => {
+          document.body.classList.toggle('pie-final-visible', entradas[0].isIntersecting);
+        }).observe(fin);
       })();
 
       /* -------- STICKY CTA BAR -------- */
