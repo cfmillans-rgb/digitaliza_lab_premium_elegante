@@ -13,8 +13,8 @@
     Ambos medios terminan en la página de pedido (src/pedido.html), que tiene los datos de la cuenta y el
     aviso por WhatsApp. Si agregas un servicio nuevo, agrégalo también en `servicios` de src/pedido.html.
     - Transferencia: el botón lleva a /pedido.html?servicio=<clave>&pago=transferencia.
-    - Webpay: el link abre Webpay en otra pestaña; cuando la persona vuelve a la del sitio, esta pasa a
-      /pedido.html?servicio=<clave>&pago=webpay (data-pedido; script en partials/pago-webpay-js.njk).
+    - Webpay: el link abre Webpay en otra pestaña. La pestaña del sitio no cambia sola al volver: el enlace
+      "¿Ya pagaste en Webpay?" (debajo del botón) lleva a /pedido.html?servicio=<clave>&pago=webpay.
 
     Las cuotas sin interés se muestran solo si pagos.cuotasSinInteres es mayor que 0 (ver src/_data/pagos.json).
     El botón de Webpay queda deshabilitado hasta marcar la casilla de aceptación de los Términos
@@ -28,9 +28,10 @@
       <input type="checkbox" data-pago-acepto>
       <span>Acepto los <a href="/terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/entrega-y-reembolso.html" target="_blank" rel="noopener">Política de Entrega y Reembolso</a>.</span>
     </label>
-    <a href="{{ pagos[pago.clave] }}" target="_blank" rel="noopener" class="{{ pago.clase }} pago-btn" data-pago-link data-pedido="/pedido.html?servicio={{ pago.clave }}&amp;pago=webpay" data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar {{ totalPago | clp }} con Webpay</a>
+    <a href="{{ pagos[pago.clave] }}" target="_blank" rel="noopener" class="{{ pago.clase }} pago-btn" data-pago-link data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar {{ totalPago | clp }} con Webpay</a>
     <p class="pago-aviso" data-pago-aviso aria-live="polite"></p>
     <p class="pago-nota">Crédito, débito o prepago{% if pagos.cuotasSinInteres > 0 %}, hasta <strong>{{ pagos.cuotasSinInteres }} cuotas sin interés</strong> con tarjetas de crédito bancarias{% endif %}.{% if pago.nota %} {{ pago.nota }}{% endif %}</p>
+    <p class="pago-nota pago-ya-pague"><a href="/pedido.html?servicio={{ pago.clave }}&amp;pago=webpay">¿Ya pagaste en Webpay? Envíanos tu comprobante aquí</a></p>
   </div>
   {%- endif %}
   <div class="pago-alterna">

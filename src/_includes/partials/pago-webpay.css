@@ -13,3 +13,5 @@
     .pago-nota { margin: 0; font-size: 0.72rem; line-height: 1.5; color: rgba(156, 163, 175, 0.8); text-align: center; }
     .pago-nota strong { color: #e5e7eb; font-weight: 600; }
     .pago-recomendado { color: #4ade80; font-weight: 600; }
+    .pago-ya-pague a { color: #e5e7eb; text-decoration: underline; text-underline-offset: 2px; }
+    .pago-ya-pague a:hover { color: #ff8a42; }

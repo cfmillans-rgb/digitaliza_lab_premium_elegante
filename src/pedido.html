@@ -2,8 +2,8 @@
 # Página de pedido (/pedido.html): la ven quienes eligen pagar un servicio de precio fijo.
 # - Transferencia: el botón "Pagar por transferencia" (partials/pago-webpay.njk) trae aquí con
 #   ?servicio=landing|renovacion&pago=transferencia. Muestra los datos de la cuenta y pide el comprobante.
-# - Webpay: el link abre Webpay en otra pestaña; al volver a la del sitio, esta pasa a
-#   ?servicio=...&pago=webpay (partials/pago-webpay-js.njk) e invita a avisar por WhatsApp.
+# - Webpay: el link abre Webpay en otra pestaña. Se llega aquí con ?servicio=...&pago=webpay desde el
+#   enlace "¿Ya pagaste en Webpay?" (partials/pago-webpay.njk): el pago queda pendiente de confirmación.
 # Datos de la cuenta: pagos.transferencia + empresa.json. No se indexa ni va en el sitemap.
 ---
 {%- set servicios = {
@@ -123,9 +123,9 @@
     <div class="wrap">
       <header class="hero">
         <p class="lockup"><span>Tu pedido</span><span class="dot" aria-hidden="true">·</span><span class="tag" data-medio-nombre>Transferencia bancaria</span></p>
-        <h1>¡Gracias por tu pedido!</h1>
+        <h1><span data-solo="transferencia">¡Gracias por tu pedido!</span><span data-solo="webpay" hidden>Solicitud recibida. Tu pago está pendiente de confirmación</span></h1>
         <p class="lead-hero" data-solo="transferencia">Para confirmarlo, transfiere <strong data-total>{{ s.totalTxt }}</strong> a nuestra cuenta y envíanos el comprobante. Apenas lo confirmamos, comenzamos.</p>
-        <p class="lead-hero" data-solo="webpay" hidden>Si ya completaste el pago en Webpay, avísanos por WhatsApp y comenzamos. Si todavía no, termínalo en la pestaña de Webpay.</p>
+        <p class="lead-hero" data-solo="webpay" hidden>Partimos apenas validemos tu pago en Transbank. Si ya pagaste, envíanos el comprobante por WhatsApp; si todavía no, termina el pago en la pestaña de Webpay.</p>
         <div class="resumen">
           <div><span class="k">Servicio</span><span class="v" data-nombre>{{ s.nombre }}</span></div>
           <div class="total"><span class="k">Total</span><span class="v" data-total>{{ s.totalTxt }}</span><small>IVA incluido · <span data-neto>{{ s.netoTxt }}</span> + IVA</small></div>
