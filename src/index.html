@@ -908,7 +908,7 @@
   </style>
 
   <!-- ================== SECURITY: CSP ================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'">
   <!-- X-Frame-Options, X-Content-Type-Options y frame-ancestors solo funcionan como cabeceras HTTP (no en <meta>); se configuran en el hosting/CDN -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -2402,13 +2402,6 @@
       function track(eventName, params) {
         if (typeof window.gtag === 'function') {
           window.gtag('event', eventName, params || {});
-        }
-        if (typeof window.fbq === 'function') {
-          if (eventName === 'generate_lead') {
-            window.fbq('track', 'Lead', params || {});
-          } else if (eventName === 'click_whatsapp' || eventName === 'click_cta' || eventName === 'form_whatsapp_open') {
-            window.fbq('track', 'Contact', params || {});
-          }
         }
       }
 

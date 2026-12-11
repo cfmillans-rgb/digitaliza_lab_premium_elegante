@@ -5,15 +5,12 @@
        "¿Ya pagaste en Webpay?" lleva a la página de pedido (/pedido.html?...&pago=webpay).
      - Transferencia: es un link normal a /pedido.html?...&pago=transferencia; aquí solo se mide. */
   (function () {
-    // Medición: gtag y fbq solo existen si la persona aceptó las cookies (se cargan desde consent.js).
+    // Medición: gtag solo existe si la persona aceptó las cookies (se carga desde consent.js).
     function medir(el, medio) {
       var valor = Number(el.getAttribute('data-valor')) || 0;
       var servicio = el.getAttribute('data-servicio') || '';
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'begin_checkout', { currency: 'CLP', value: valor, payment_type: medio, items: [{ item_name: servicio, price: valor, quantity: 1 }] });
-      }
-      if (typeof window.fbq === 'function') {
-        window.fbq('track', 'InitiateCheckout', { currency: 'CLP', value: valor, content_name: servicio });
       }
     }
 

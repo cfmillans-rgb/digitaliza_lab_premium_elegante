@@ -244,11 +244,10 @@
       todos('[data-aviso="whatsapp"]', function (el) { el.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msgWa); });
       todos('[data-aviso="correo"]', function (el) { el.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo); });
 
-      /* Medición: gtag y fbq solo existen si la persona aceptó las cookies (consent.js). */
+      /* Medición: gtag solo existe si la persona aceptó las cookies (consent.js). */
       todos('[data-aviso]', function (el) {
         el.addEventListener('click', function () {
           if (typeof window.gtag === 'function') window.gtag('event', 'aviso_pago', { payment_type: medio, method: el.getAttribute('data-aviso'), servicio: s.nombre, currency: 'CLP', value: s.total });
-          if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: s.nombre });
         });
       });
 
