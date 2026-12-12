@@ -7,6 +7,7 @@
     .nav-inner { max-width: 72rem; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; font-size: 1.05rem; color: #fff; }
     .brand em { color: #ff8a42; font-weight: 500; }
+    .brand span { white-space: nowrap; }
     .nav-links { display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
     .nav-links a.link { color: #b6bcc6; }
     .nav-links a.link:hover { color: #fff; }
