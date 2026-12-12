@@ -11,9 +11,7 @@
   <meta name="description" content="Cómo recolectamos, usamos y protegemos los datos personales, y cómo ejercer tus derechos conforme a la Ley N° 21.719.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  {% set fuentes = "legal" %}{% include "partials/fuentes.njk" %}
   <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
   <style>
     html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
@@ -80,12 +78,12 @@
 
     <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: #fff; margin-bottom: 1rem;">Política de Privacidad</h1>
     <p style="font-size: 1.15rem; color: #9ca3af; margin-bottom: 0.5rem;">Qué datos personales tratamos, para qué, con quién los compartimos y cómo puedes controlarlos.</p>
-    <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #71717a; margin-bottom: 3rem; text-transform: uppercase; letter-spacing: 0.05em;">Versión 2 · Última actualización: 11 de diciembre de 2026</p>
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #71717a; margin-bottom: 3rem; text-transform: uppercase; letter-spacing: 0.05em;">Versión 3 · Última actualización: 12 de diciembre de 2026</p>
 
     <article class="legal-content">
       
   <div class="callout">
-    <p>Esta política se ajusta a la <strong>Ley N° 19.628</strong> sobre protección de la vida privada y a la <strong>Ley N° 21.719</strong> sobre protección de datos personales, que rige plenamente desde el <strong>1 de diciembre de 2026</strong>.</p>
+    <p>Esta política se ajusta a la <strong>Ley N° 19.628</strong> sobre protección de la vida privada y a la <strong>Ley N° 21.719</strong> sobre protección de datos personales, que entra en vigencia el <strong>15 de octubre de 2027</strong> según la <strong>Ley N° 21.855</strong>.</p>
   </div>
 
   <h2>1. Quién es responsable de tus datos</h2>
@@ -205,7 +203,7 @@
   <h3>Cómo ejercerlos</h3>
   <p>Escríbenos a <a href="mailto:{{ empresa.emailPrivacidad }}">{{ empresa.emailPrivacidad }}</a> indicando qué derecho quieres ejercer y adjuntando una copia de tu cédula de identidad por ambos lados, para verificar que eres quien dices ser.</p>
   <p>Te responderemos dentro de los plazos que establece la ley y, en todo caso, en un <strong>máximo de 30 días corridos</strong> desde tu solicitud.</p>
-  <p>Si no estás conforme con nuestra respuesta, o si no te respondemos, puedes reclamar ante la <strong>Agencia de Protección de Datos Personales</strong>, el organismo fiscalizador creado por la Ley N° 21.719.</p>
+  <p>Si no estás conforme con nuestra respuesta, o si no te respondemos, puedes acudir a los tribunales de justicia conforme a la Ley N° 19.628 y, desde el 15 de octubre de 2027, reclamar ante la <strong>Agencia de Protección de Datos Personales</strong> creada por la Ley N° 21.719.</p>
 
   <h2>7. Cookies y tecnologías de medición</h2>
   <p>Una cookie es un archivo pequeño que el sitio guarda en tu navegador. Las usamos en dos categorías, y <strong>solo la primera se activa sin preguntarte</strong>.</p>

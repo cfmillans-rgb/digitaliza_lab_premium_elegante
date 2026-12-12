@@ -1,0 +1,33 @@
+{#- Fuentes alojadas en el propio sitio (src/assets/fonts), no en Google Fonts: así no se envía la IP de la visita
+    a Google antes del consentimiento (lo que dice la Política de privacidad) y la página carga antes.
+    Uso, en el <head>:  {% set fuentes = "portada" %}{% include "partials/fuentes.njk" %}
+    Juegos (replican lo que cada página pedía antes a Google Fonts; los pesos son rangos de la fuente variable):
+      portada → Inter 300–600 (+ itálica 300–400) y JetBrains Mono 400–500   (index.html)
+      inter   → Inter 400–600 y JetBrains Mono 400–500                         (sercotec, psicólogos, pedido, artículos nuevos)
+      legal   → DM Sans 300–600, Fraunces 300–500 (+ itálica 300–400) y JetBrains Mono 400–500   (legales y 404)
+      blog    → lo de "legal" más Inter 300–700                               (blog.html y artículos antiguos)
+    Solo el subconjunto latino (todo el texto del sitio cabe ahí). Licencias OFL en src/assets/fonts. -#}
+{%- set latino = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" -%}
+{%- set conInter = fuentes == "portada" or fuentes == "inter" or fuentes == "blog" -%}
+{%- set conSerif = fuentes == "legal" or fuentes == "blog" -%}
+{%- if fuentes == "portada" or fuentes == "inter" %}
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+{%- if conSerif %}
+  <link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+  <style>
+{%- if conInter %}
+    @font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: {{ "300 600" if fuentes == "portada" else ("300 700" if fuentes == "blog" else "400 600") }}; src: url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
+{%- endif %}
+{%- if fuentes == "portada" %}
+    @font-face { font-family: 'Inter'; font-style: italic; font-display: swap; font-weight: 300 400; src: url(/assets/fonts/inter-latin-wght-italic.woff2) format('woff2'); unicode-range: {{ latino }}; }
+{%- endif %}
+{%- if conSerif %}
+    @font-face { font-family: 'DM Sans'; font-style: normal; font-display: swap; font-weight: 300 600; src: url(/assets/fonts/dm-sans-latin-wght-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-display: swap; font-weight: 300 500; src: url(/assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
+    @font-face { font-family: 'Fraunces'; font-style: italic; font-display: swap; font-weight: 300 400; src: url(/assets/fonts/fraunces-latin-opsz-italic.woff2) format('woff2'); unicode-range: {{ latino }}; }
+{%- endif %}
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 400 500; src: url(/assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
+  </style>

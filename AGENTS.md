@@ -12,7 +12,7 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
    - **Página de pedido** (`src/pedido.html`, sin indexar y fuera del sitemap): ahí terminan los dos medios de pago. "Pagar por transferencia" lleva a `/pedido.html?servicio=<clave>&pago=transferencia` (datos de la cuenta y envío del comprobante por WhatsApp o correo). Webpay se abre en otra pestaña y la pestaña del sitio no cambia sola (así nadie ve un pedido como pagado sin haber pagado): bajo el botón, el enlace «¿Ya pagaste en Webpay?» lleva a `/pedido.html?servicio=<clave>&pago=webpay` (pago pendiente de confirmación y aviso por WhatsApp). Si agregas un servicio de precio fijo, súmalo en `servicios` de `pedido.html`.
    En las páginas se usan así: `{{ empresa.rut }}`, `{{ precios.landing | clp }}` (→ `$99.990`) y `{{ precios.landing | conIva | clp }}` (→ `$118.988`).
 3. **Los precios publicados deben mostrar el IVA** (Ley 19.496, art. 30): usa `+ IVA` junto al neto y el total con `conIva`.
-4. **No agregues scripts de Google Analytics, Meta Pixel u otros rastreadores directamente en las páginas.** Se cargan solo con consentimiento desde `src/consent.js.njk` (Ley 21.719). Si necesitas otra herramienta de medición, agrégala ahí, en la categoría que corresponda.
+4. **No agregues scripts de Google Analytics, Meta Pixel u otros rastreadores directamente en las páginas.** Se cargan solo con consentimiento desde `src/consent.js.njk` (Ley 21.719). Si necesitas otra herramienta de medición, agrégala ahí, en la categoría que corresponda. Tampoco cargues nada de terceros antes del consentimiento: las fuentes están alojadas en el sitio (`src/assets/fonts`, se cargan con `partials/fuentes.njk`); no agregues enlaces a Google Fonts.
 5. **Mantén las URLs.** Cada archivo `src/x.html` se publica como `/x.html` y `src/blog/x.html` como `/blog/x.html`. No cambies nombres de archivo sin agregar una redirección. Para enlazar la portada usa `/` o `/#seccion`, nunca `index.html` (crea una dirección duplicada). El sitemap (`src/sitemap.xml`) lleva solo páginas indexables: no agregues las que tienen `noindex` (las legales, `pedido.html`, `404.html`). Excepción: el Pack Web Sercotec se enlaza como **`/sercotec`** (sin .html), porque GitHub Pages sirve `sercotec.html` en esa dirección; los links internos, el canonical, el JSON-LD y el sitemap usan `/sercotec`. No le cambies el nombre al archivo.
 6. **Los textos deben coincidir con los Términos y Condiciones** (`src/terminos.html`, `src/entrega-y-reembolso.html`): plazos, correcciones, garantía y precios. Si cambias uno, revisa el otro.
 7. **Diseños de muestra ≠ clientes.** En el portafolio, la sección "Trabajos reales" solo lleva clientes con permiso. Los demos van en "Diseños de muestra" y deben decir que no son clientes.
@@ -62,7 +62,7 @@ src/
   404.html          página de error que GitHub Pages muestra en cualquier dirección inexistente (no se indexa): todas sus rutas empiezan con /
   terminos.html, privacidad.html, entrega-y-reembolso.html, datos-empresa.html
   consent.js.njk    banner de cookies (se publica como /assets/js/consent.js)
-  assets/img, assets/js     archivos que se copian tal cual
+  assets/img, assets/js, assets/fonts     archivos que se copian tal cual (fuentes con licencia OFL)
   styles/tailwind.css       estilos fuente de Tailwind
   sitemap.xml, robots.txt, CNAME
 eleventy.config.js  configuración y filtros (clp, conIva, fechaLarga…)
