@@ -13,7 +13,7 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
    En las páginas se usan así: `{{ empresa.rut }}`, `{{ precios.landing | clp }}` (→ `$99.990`) y `{{ precios.landing | conIva | clp }}` (→ `$118.988`).
 3. **Los precios publicados deben mostrar el IVA** (Ley 19.496, art. 30): usa `+ IVA` junto al neto y el total con `conIva`.
 4. **No agregues scripts de Google Analytics, Meta Pixel u otros rastreadores directamente en las páginas.** Se cargan solo con consentimiento desde `src/consent.js.njk` (Ley 21.719). Si necesitas otra herramienta de medición, agrégala ahí, en la categoría que corresponda.
-5. **Mantén las URLs.** Cada archivo `src/x.html` se publica como `/x.html` y `src/blog/x.html` como `/blog/x.html`. No cambies nombres de archivo sin agregar una redirección. Excepción: el Pack Web Sercotec se enlaza como **`/sercotec`** (sin .html), porque GitHub Pages sirve `sercotec.html` en esa dirección; los links internos, el canonical, el JSON-LD y el sitemap usan `/sercotec`. No le cambies el nombre al archivo.
+5. **Mantén las URLs.** Cada archivo `src/x.html` se publica como `/x.html` y `src/blog/x.html` como `/blog/x.html`. No cambies nombres de archivo sin agregar una redirección. Para enlazar la portada usa `/` o `/#seccion`, nunca `index.html` (crea una dirección duplicada). El sitemap (`src/sitemap.xml`) lleva solo páginas indexables: no agregues las que tienen `noindex` (las legales, `pedido.html`, `404.html`). Excepción: el Pack Web Sercotec se enlaza como **`/sercotec`** (sin .html), porque GitHub Pages sirve `sercotec.html` en esa dirección; los links internos, el canonical, el JSON-LD y el sitemap usan `/sercotec`. No le cambies el nombre al archivo.
 6. **Los textos deben coincidir con los Términos y Condiciones** (`src/terminos.html`, `src/entrega-y-reembolso.html`): plazos, correcciones, garantía y precios. Si cambias uno, revisa el otro.
 7. **Diseños de muestra ≠ clientes.** En el portafolio, la sección "Trabajos reales" solo lleva clientes con permiso. Los demos van en "Diseños de muestra" y deben decir que no son clientes.
 8. **"Cotizar" es solo para proyectos a medida y para actualizar o mantener sitios existentes, propios o de terceros** (tiendas con carrito, APIs, automatizaciones, SaaS…: bloque `#a-medida` y formulario de `#contacto`). Los servicios de precio fijo (sitio web informativo y renovación) se pagan directo con Webpay o transferencia: sus botones llevan a `#servicios` (o a `#precio` en las páginas por rubro), no a cotizar.
@@ -59,6 +59,7 @@ src/
   pagina-web-psicologos.html   página por rubro
   sercotec.html     Pack Web Sercotec (beneficiarias de programas de Sercotec), publicado como /sercotec
   pedido.html       página de pedido: datos para transferir y aviso de pago (no se indexa)
+  404.html          página de error que GitHub Pages muestra en cualquier dirección inexistente (no se indexa): todas sus rutas empiezan con /
   terminos.html, privacidad.html, entrega-y-reembolso.html, datos-empresa.html
   consent.js.njk    banner de cookies (se publica como /assets/js/consent.js)
   assets/img, assets/js     archivos que se copian tal cual
