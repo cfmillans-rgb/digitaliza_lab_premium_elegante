@@ -2,6 +2,7 @@
 module.exports = {
   content: [
     "./src/blog.html",
+    "./src/404.html",
     "./src/blog/**/*.html",
     "./src/terminos.html",
     "./src/privacidad.html",
