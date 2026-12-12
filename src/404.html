@@ -1,0 +1,71 @@
+---
+# Página de error 404. GitHub Pages la muestra sola en cualquier dirección que no existe, incluso dentro de /blog/.
+# Por eso TODAS las rutas de esta página (CSS, favicon, enlaces) empiezan con /. No va en el sitemap (noindex).
+# Estilo de las páginas legales (ver src/privacidad.html). Datos de la empresa en src/_data/empresa.json.
+---
+<!doctype html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "partials/consent.njk" %}
+  <title>Página no encontrada | Digitaliza Lab</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
+  <style>
+    html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
+    ::selection { background: rgba(224,122,58,0.35); color: #fff; }
+
+    .nav-scrolled { background: rgba(10,14,26,0.78); backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 32px -12px rgba(0,0,0,0.4); }
+
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.2rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.85rem; border-radius: 999px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(224,122,58,0.5); }
+
+    /* Botones de esta página: un poco más altos, para tocarlos cómodo en el celular */
+    .error-acciones .btn-primary { padding: 0.85rem 1.4rem; font-size: 0.9rem; }
+    .error-blog { color: #ff8a42; text-decoration: none; transition: color 0.2s; }
+    .error-blog:hover { color: #e07a3a; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- NAV (igual que las páginas legales, con rutas absolutas) -->
+  <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div style="max-width: 80rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+      <a href="/" style="display: flex; align-items: center; gap: 0.6rem;" aria-label="Inicio Digitaliza Lab">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
+        <span style="font-family: 'Fraunces', serif; font-size: 1.1rem; color: #fff;">Digitaliza<span style="color: #ff8a42; font-style: italic; font-weight: 500;"> Lab</span></span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="/" style="font-size: 0.85rem; color: #ff8a42; font-weight: 500;">← Volver al inicio</a>
+        <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <main style="max-width: 48rem; margin: 0 auto; padding: 9rem 1.5rem 5rem; min-height: 72vh;">
+    <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #ff8a42; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.25rem;">Error 404</p>
+    <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; color: #fff; margin-bottom: 1rem;">Esta página no existe</h1>
+    <p style="font-size: 1.15rem; line-height: 1.7; color: #9ca3af; max-width: 36rem; margin-bottom: 2.5rem;">Puede que el enlace esté mal escrito o que la página haya cambiado de dirección.</p>
+
+    <div class="error-acciones" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
+      <a href="/" class="btn-primary">Ir al inicio</a>
+      <a href="/#servicios" class="btn-primary">Ver servicios y precios</a>
+      <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ 'Hola Digitaliza Lab, no encontré lo que buscaba en su sitio. ¿Me pueden ayudar?' | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Escríbenos por WhatsApp</a>
+    </div>
+
+    <p style="font-size: 0.95rem; color: #9ca3af;">¿Buscabas un artículo? <a href="/blog.html" class="error-blog">Revisa el blog →</a></p>
+  </main>
+
+  <!-- FOOTER -->
+  {% include "partials/footer-legal.njk" %}
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40), {passive:true});
+  </script>
+</body>
+</html>
