@@ -46,13 +46,8 @@
 
   <!-- ================== PRELOADS ================== -->
   <link rel="preload" href="/assets/css/styles.min.css?v={{ build.version }}" as="style">
-  <!-- Preconnect to font CDN for faster font loading -->
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-
-  <!-- ================== FONTS ================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- ================== FONTS (alojadas en el sitio, sin Google Fonts) ================== -->
+  {% set fuentes = "portada" %}{% include "partials/fuentes.njk" %}
 
   <!-- ================== COMPILED CSS ================== -->
   <link rel="stylesheet" href="/assets/css/styles.min.css?v={{ build.version }}">
@@ -259,6 +254,13 @@
       background: rgba(255,138,66,0.08);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px -8px rgba(255,138,66,0.3);
+    }
+
+    /* Menú del celular abierto: la cápsula pasa a panel redondeado parejo (antes se estiraba en óvalo y el panel
+       negro quedaba cortado). La clase la pone el script «Mobile menu». */
+    @media (max-width: 1023px) {
+      #mainNav.menu-abierto { border-radius: 1.75rem; background-color: rgb(10, 10, 10); transition-property: background-color, box-shadow; }
+      #mainNav.menu-abierto #mobileMenu { background: transparent; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
 
     .nav-scrolled {
@@ -914,7 +916,7 @@
   </style>
 
   <!-- ================== SECURITY: CSP ================== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'">
   <!-- X-Frame-Options, X-Content-Type-Options y frame-ancestors solo funcionan como cabeceras HTTP (no en <meta>); se configuran en el hosting/CDN -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -1192,6 +1194,7 @@
         <li><a class="relative px-3 py-2 text-mist hover:text-white transition-colors group" href="#proceso">Proceso<span class="absolute inset-x-0 bottom-0 h-[2px] bg-amber-glow scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
         <li><a class="relative px-3 py-2 text-mist hover:text-white transition-colors group" href="#portafolio">Portafolio<span class="absolute inset-x-0 bottom-0 h-[2px] bg-amber-glow scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
         <li><a class="relative px-3 py-2 text-mist hover:text-white transition-colors group" href="#faq">FAQ<span class="absolute inset-x-0 bottom-0 h-[2px] bg-amber-glow scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
+        <li><a class="relative px-3 py-2 text-mist hover:text-white transition-colors group" href="/blog.html">Blog<span class="absolute inset-x-0 bottom-0 h-[2px] bg-amber-glow scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
       </ul>
 
       <div class="flex items-center gap-3">
@@ -2214,7 +2217,7 @@
         <h3 class="font-display text-xl font-light text-white leading-snug group-hover:text-amber-glow transition-colors">
           Lo que realmente importa en un sitio web en Chile en 2026
         </h3>
-        <p class="text-mist text-sm leading-relaxed flex-1">Velocidad, SEO local y redacción en español chileno — los tres factores que marcan la diferencia.</p>
+        <p class="text-mist text-sm leading-relaxed flex-1">Velocidad, SEO local, textos claros, confianza legal y un contacto que funcione: las cinco cosas que marcan la diferencia.</p>
         <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-amber-glow mt-2">
           Leer guía
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -2227,7 +2230,7 @@
         <h3 class="font-display text-xl font-light text-white leading-snug group-hover:text-amber-glow transition-colors">
           Anatomía de una landing page que convierte en el mercado chileno
         </h3>
-        <p class="text-mist text-sm leading-relaxed flex-1">Los seis elementos que comparten todas las campañas exitosas que hemos analizado.</p>
+        <p class="text-mist text-sm leading-relaxed flex-1">Los siete bloques que necesita una landing para convertir y los errores que más se repiten.</p>
         <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-amber-glow mt-2">
           Leer guía
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -2342,6 +2345,9 @@
             <li><a href="#portafolio" class="text-mist hover:text-white transition">Portafolio</a></li>
             <li><a href="#faq" class="text-mist hover:text-white transition">FAQ</a></li>
             <li><a href="#contacto" class="text-mist hover:text-white transition">Contacto</a></li>
+            <li><a href="/blog.html" class="text-mist hover:text-white transition">Blog</a></li>
+            <li><a href="/sercotec" class="text-mist hover:text-white transition">Pack Web Sercotec</a></li>
+            <li><a href="/pagina-web-psicologos.html" class="text-mist hover:text-white transition">Psicólogos</a></li>
           </ul>
         </div>
 
@@ -2356,14 +2362,14 @@
       </div>
 
       <!-- Bottom bar (data-pie-final: al verse, los botones flotantes se esconden en celular y tablet) -->
-      <div data-pie-final class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mist/70">
+      <div data-pie-final class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-mist/80">
         <span>© <span id="currentYear"></span> Digitaliza Lab SpA · <span style="white-space: nowrap;">RUT {{ empresa.rut }}</span></span>
         <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
-          <a href="terminos.html" class="text-mist/70 hover:text-white transition">Términos</a>
-          <a href="privacidad.html" class="text-mist/70 hover:text-white transition">Privacidad</a>
-          <a href="entrega-y-reembolso.html" class="text-mist/70 hover:text-white transition">Entrega y Reembolso</a>
-          <a href="datos-empresa.html" class="text-mist/70 hover:text-white transition">Datos de la empresa</a>
-          <button type="button" data-cookie-settings class="text-mist/70 hover:text-white transition">Configurar cookies</button>
+          <a href="terminos.html" class="text-mist/80 hover:text-white transition">Términos</a>
+          <a href="privacidad.html" class="text-mist/80 hover:text-white transition">Privacidad</a>
+          <a href="entrega-y-reembolso.html" class="text-mist/80 hover:text-white transition">Entrega y Reembolso</a>
+          <a href="datos-empresa.html" class="text-mist/80 hover:text-white transition">Datos de la empresa</a>
+          <button type="button" data-cookie-settings class="text-mist/80 hover:text-white transition">Configurar cookies</button>
           <span class="flex items-center gap-2">
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-glow motion-safe:animate-shimmer"></span>
             Hecho en Chile
@@ -2443,12 +2449,18 @@
       const toggle = document.getElementById('menuToggle');
       const menu = document.getElementById('mobileMenu');
       if (toggle && menu) {
+        const navMenu = document.getElementById('mainNav');
         toggle.addEventListener('click', function () {
           const isOpen = menu.classList.toggle('hidden') === false;
           toggle.setAttribute('aria-expanded', String(isOpen));
+          if (navMenu) navMenu.classList.toggle('menu-abierto', isOpen);
         });
         menu.querySelectorAll('a').forEach((a) => {
-          a.addEventListener('click', () => menu.classList.add('hidden'));
+          a.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+            if (navMenu) navMenu.classList.remove('menu-abierto');
+          });
         });
       }
 

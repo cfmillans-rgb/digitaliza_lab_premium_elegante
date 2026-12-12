@@ -2,6 +2,7 @@
 module.exports = function (eleventyConfig) {
   // Archivos que se copian tal cual al sitio publicado
   eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'assets/img' });
+  eleventyConfig.addPassthroughCopy({ 'src/assets/fonts': 'assets/fonts' }); // fuentes propias (partials/fuentes.njk)
   eleventyConfig.addPassthroughCopy({ 'src/assets/js/micro-interactions.js': 'assets/js/micro-interactions.js' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'assets/css' }); // generado por Tailwind (npm run build:css)
   ['CNAME', 'favicon.svg', 'logo.png', 'robots.txt', 'sitemap.xml'].forEach((f) => eleventyConfig.addPassthroughCopy({ ['src/' + f]: f }));
