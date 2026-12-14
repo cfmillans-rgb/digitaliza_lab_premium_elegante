@@ -1,129 +1,85 @@
 ---
-# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json).
+layout: "layouts/articulo.njk"
+title: "Agencia Digital en Santiago: Qué Preguntar Antes de Contratar | Digitaliza Lab"
+description: "Qué preguntar antes de contratar una agencia web: precio total con IVA, dominio a tu nombre, plazos, correcciones, velocidad y costo del segundo año."
+h1: "Agencia digital en Santiago: qué preguntar antes de contratar"
+crumb: "Agencia digital Santiago"
+kicker: "Agencia digital Santiago"
+published: "2026-08-30"
+modified: "2026-12-14"
+lead: "Contratar una agencia para tu sitio web es fácil; elegir bien es otra cosa. Las diferencias importantes no están en el portafolio, sino en lo que pasa con tu dominio, los plazos, las correcciones y lo que cuesta mantener el sitio desde el segundo año. Estas son las preguntas que conviene hacer antes de pagar, y cómo reconocer una buena respuesta."
+related: ["diseno-web-chile", "landing-page-chile", "seo-local-chile"]
+sources: [{"titulo": "Google Search Central — ¿Necesitas un SEO?", "url": "https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=es"}, {"titulo": "NIC Chile — Procedimiento de gestión para nombres de dominio y contactos en .CL", "url": "https://www.nic.cl/normativa/procedimiento-cuentas-usuario.pdf"}, {"titulo": "web.dev — Cómo se definieron los umbrales de Core Web Vitals", "url": "https://web.dev/articles/defining-core-web-vitals-thresholds?hl=es"}, {"titulo": "Ley 19.496 sobre protección de los derechos de los consumidores, artículo 30 (precio total con impuestos)", "url": "https://iura.cl/19496/30"}, {"titulo": "SERNAC — Estatuto Pyme: los derechos de las micro y pequeñas empresas como consumidoras", "url": "https://www.sernac.cl/portal/604/w3-article-88458.html"}]
 ---
-<!doctype html>
-<html lang="es" class="scroll-smooth">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% include "partials/consent.njk" %}
-  <title>Agencia Digital en Santiago: Qué Preguntar Antes de Contratar | Digitaliza Lab</title>
-  <meta name="description" content="Guía para elegir agencia digital en Santiago. Las 5 preguntas clave que debes hacer antes de firmar y cómo evitar malas experiencias.">
-  <meta name="author" content="Digitaliza Lab">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Digitaliza Lab">
-  <meta property="og:title" content="Agencia Digital en Santiago: Qué Preguntar Antes de Contratar | Digitaliza Lab">
-  <meta property="og:description" content="Guía para elegir agencia digital en Santiago. Las 5 preguntas clave que debes hacer antes de firmar y cómo evitar malas experiencias.">
-  <meta property="og:url" content="https://digitalizalab.cl/blog/agencia-digital-santiago.html">
-  <meta property="og:locale" content="es_CL">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <link rel="canonical" href="https://digitalizalab.cl/blog/agencia-digital-santiago.html">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  {% set fuentes = "blog" %}{% include "partials/fuentes.njk" %}
-  <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@id": "https://digitalizalab.cl/", "name": "Inicio" } },
-          { "@type": "ListItem", "position": 2, "item": { "@id": "https://digitalizalab.cl/blog.html", "name": "Blog" } },
-          { "@type": "ListItem", "position": 3, "item": { "@id": "https://digitalizalab.cl/blog/agencia-digital-santiago.html", "name": "Agencia Digital en Santiago: qué preguntar antes de contratar" } }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "Agencia Digital en Santiago: qué preguntar antes de contratar",
-        "author": { "@type": "Organization", "name": "Digitaliza Lab" },
-        "publisher": { "@type": "Organization", "name": "Digitaliza Lab", "url": "https://digitalizalab.cl/" },
-        "mainEntityOfPage": "https://digitalizalab.cl/blog/agencia-digital-santiago.html"
-      }
-    ]
-  }
-  </script>
-  <style>
-    html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
-    ::selection { background: rgba(224,122,58,0.35); color: #fff; }
-    .nav-scrolled { background: rgba(10,14,26,0.78); backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 32px -12px rgba(0,0,0,0.4); }
-    .seo-kw-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c96a2c; border: 1px solid rgba(201,106,44,0.35); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 1.2rem; }
-    .read-time { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; margin-bottom: 0.8rem; }
-    .read-time::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #e07a3a; }
-    .article-body { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.85; color: #9ca3af; }
-    .article-body p { margin-bottom: 1.2rem; }
-    .article-body strong { color: #e5e7eb; font-weight: 600; }
-    .article-body h4 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; color: #d1d5db; margin: 2rem 0 0.8rem; }
-    .article-body ul { list-style: none; margin-bottom: 1.2rem; padding: 0; }
-    .article-body ul li { padding: 0.35rem 0 0.35rem 1.5rem; position: relative; }
-    .article-body ul li::before { content: '→'; position: absolute; left: 0; color: #e07a3a; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .seo-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2rem; background: rgba(224,122,58,0.05); border: 1px solid rgba(224,122,58,0.2); border-radius: 16px; margin-top: 2.5rem; flex-wrap: wrap; }
-    .seo-inline-cta-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-style: italic; color: #d1d5db; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.9rem; border-radius: 999px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px -8px rgba(224,122,58,0.4); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(224,122,58,0.5); }
-    a { color: inherit; text-decoration: none; }
-    .text-mist { color: #9ca3af; }
-    .text-amber-glow { color: #ff8a42; }
-  </style>
-</head>
-<body>
-  <!-- NAV -->
-  <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;">
-    <div style="max-width: 80rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.6rem;" aria-label="Inicio Digitaliza Lab">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
-        <span style="font-family: 'Fraunces', serif; font-size: 1.1rem; white-space: nowrap;">Digitaliza<span style="color: #ff8a42; font-style: italic; font-weight: 500;"> Lab</span></span>
-      </a>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../blog.html" class="max-[400px]:hidden" style="font-size: 0.85rem; color: #ff8a42; font-weight: 500;">← Blog</a>
-        <a href="/#servicios" class="btn-primary" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">Ver precios</a>
-      </div>
-    </div>
-  </nav>
+<h2 id="antes">Antes de cotizar: define tres cosas</h2>
+<p>Las cotizaciones solo se pueden comparar si todas responden a lo mismo. Antes de escribirle a cualquier agencia, ten claro:</p>
+<ol>
+  <li><strong>Qué quieres que haga el visitante.</strong> Escribirte por WhatsApp, agendar, pedir una cotización o comprar. Esa respuesta define el tipo de sitio: una página bien hecha puede bastar para un profesional o un servicio concreto, mientras que una tienda o un catálogo grande necesitan otra cosa.</li>
+  <li><strong>Tu presupuesto total, incluido el segundo año.</strong> El valor de entrada rara vez es el único costo: dominio, hosting, correo y mantención se renuevan.</li>
+  <li><strong>Qué material tienes.</strong> Logo, textos, fotos, testimonios. Si no tienes textos, pregunta si la agencia los escribe o si te tocará hacerlo a ti.</li>
+</ol>
 
-  <main style="max-width: 48rem; margin: 0 auto; padding: 8rem 1.5rem 4rem;">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
-      <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a;">
-        <li><a href="/" style="color: #71717a; transition: color 0.2s;">Inicio</a></li>
-        <li>→</li>
-        <li><a href="../blog.html" style="color: #71717a; transition: color 0.2s;">Blog</a></li>
-        <li>→</li>
-        <li style="color: #ff8a42;">Agencia Digital Santiago</li>
-      </ol>
-    </nav>
+<h2 id="preguntas">Las preguntas que importan</h2>
+<h3>1. ¿Qué incluye el precio y cuánto cuesta el segundo año?</h3>
+<p>Pide el detalle por escrito: diseño, textos, cantidad de secciones, formulario, dominio, hosting, correo y certificado SSL. Pregunta también si el precio es neto o con IVA. En Chile, el precio que se informa a los consumidores debe incluir los impuestos; entre empresas es habitual cotizar "+ IVA", así que calcula el total antes de comparar.</p>
+<p>Pregunta también por lo que <strong>no</strong> incluye: fotos profesionales, textos en otro idioma, secciones adicionales o cambios después de publicar. Es ahí donde suelen aparecer los cobros que nadie esperaba.</p>
+<p><em>Una buena respuesta:</em> un precio total, la lista de lo que incluye y el valor de la renovación anual.</p>
 
-    <div class="read-time">4 min de lectura</div>
-    <div class="seo-kw-badge">agencia digital santiago</div>
-    <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: #e8eaf0; margin-bottom: 2.5rem;">Agencia Digital en Santiago: qué preguntar antes de contratar</h1>
+<h3>2. ¿A nombre de quién queda el dominio?</h3>
+<p>En los dominios .cl, NIC Chile llama <strong>titular</strong> a la persona natural o jurídica a la que se asigna el nombre. Lo ideal es que el titular seas tú o tu empresa, aunque la agencia figure como uno de los contactos para administrarlo. Si el dominio queda a nombre de la agencia, cambiarte de proveedor puede volverse difícil.</p>
+<p><em>Una buena respuesta:</em> "queda a tu nombre y te entregamos los accesos".</p>
 
-    <article class="article-body">
-      <p>Santiago concentra más del 45% del PIB chileno y una proporción aún mayor del tráfico digital del país. Trabajar con una <strong>agencia digital en Santiago</strong> tiene ventajas concretas: misma zona horaria, conocimiento de la competencia local y la posibilidad de reunirse en persona cuando el proyecto lo requiere.</p>
-<p>Pero hay diferencias enormes entre agencias, y el tamaño o el portafolio visual no son los mejores indicadores de calidad. Lo que importa es la capacidad de medir resultados y acompañarte después del lanzamiento. Un sitio web no es un producto terminado — es un activo digital que necesita mantenimiento y optimización continua.</p>
-<h4>Cinco preguntas que debes hacer antes de firmar</h4>
+<h3>3. ¿Cuál es el plazo y desde cuándo corre?</h3>
+<p>"Entrega en una semana" significa poco si no se sabe desde cuándo se cuenta. En muchos casos, el plazo empieza cuando la agencia recibe el pago y toda la información que necesita. Pregunta qué pasa si tú te demoras en enviar textos o fotos.</p>
+
+<h3>4. ¿Cuántas correcciones incluye?</h3>
+<p>Busca un número concreto de rondas, un plazo para pedirlas y una explicación de qué cuenta como corrección y qué como cambio de alcance. "Las que necesites" suena bien, pero puede terminar en malentendidos.</p>
+
+<h3>5. ¿Puedo ver sitios publicados y medir su velocidad?</h3>
+<p>Pide enlaces a sitios en línea, no solo imágenes. Pásalos por PageSpeed Insights y fíjate en las Core Web Vitals, las métricas con que Google mide la experiencia de visitantes reales. Para considerarse buenas, la carga del contenido principal (LCP) debe tomar 2,5 segundos o menos, la respuesta al interactuar (INP) 200 milisegundos o menos, y la estabilidad visual (CLS) debe ser de 0,1 o menos.</p>
+
+<h3>6. ¿Quién escribe los textos?</h3>
+<p>Los textos son lo que convence. Pregunta si están incluidos, quién los escribe y cuántas revisiones tienen. Un diseño impecable con textos genéricos difícilmente convence a alguien de escribirte.</p>
+
+<h3>7. ¿Cómo voy a saber si funciona?</h3>
+<p>Una agencia seria te dice qué medir: mensajes de WhatsApp, formularios enviados, llamadas. Pregunta si deja instalada la medición, con su aviso de cookies, y quién tendrá acceso a los datos. Sin medición, no hay forma de saber si el sitio cumple su objetivo.</p>
+
+<h3>8. ¿Qué pasa si quiero cambiarme de proveedor?</h3>
+<p>Pregunta qué te entregan: accesos al dominio, archivos del sitio, credenciales del correo. Que esté escrito en los términos evita sorpresas.</p>
+
+<h3>9. ¿Quién va a ser mi contacto y por qué canal?</h3>
+<p>Saber con quién hablas evita que tus mensajes se pierdan entre varias personas. Pregunta quién responde, por qué medio (correo, WhatsApp, videollamada), en qué horario y en cuánto tiempo suele contestar. Si parte del trabajo se subcontrata, también conviene saberlo.</p>
+
+<h2 id="alertas">Señales de alerta</h2>
 <ul>
-<li>¿Qué métricas usas para medir el éxito del proyecto? (si solo dicen "se ve bien", desconfía)</li>
-<li>¿Quién será mi punto de contacto diario? ¿Es parte del equipo interno o subcontratan?</li>
-<li>¿El SEO técnico está incluido o es un servicio aparte con costo adicional?</li>
-<li>¿Puedo ver el PageSpeed Score de tres proyectos recientes entregados?</li>
-<li>¿Qué pasa con el dominio y el hosting si decido cambiar de agencia en el futuro?</li>
+  <li><strong>"Te garantizamos el primer lugar en Google."</strong> La propia documentación de Google advierte que nadie puede asegurar el primer puesto en sus resultados.</li>
+  <li>No hay términos, contrato ni cotización por escrito.</li>
+  <li>El dominio se inscribe a nombre de la agencia sin que te lo digan.</li>
+  <li>El precio no aclara si incluye IVA, o aparece un cobro de renovación que nadie mencionó.</li>
+  <li>No pueden mostrarte sitios publicados, solo diseños.</li>
+  <li>Te presionan para pagar hoy con una oferta que "vence en una hora".</li>
 </ul>
-<p>En Digitaliza Lab operamos con transparencia total: cada cliente tiene acceso a sus propios archivos, dominio y métricas desde el día uno. No bloqueamos activos ni creamos dependencias artificiales.</p>
-      
-    </article>
-  </main>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+<h2 id="resumen">Resumen: buena respuesta o señal de alerta</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tema</th><th>Buena respuesta</th><th>Señal de alerta</th></tr></thead>
+  <tbody>
+    <tr><td>Precio</td><td>Total con IVA y valor de la renovación</td><td>"Depende" o solo el valor neto</td></tr>
+    <tr><td>Dominio</td><td>A tu nombre, con accesos entregados</td><td>A nombre de la agencia</td></tr>
+    <tr><td>Plazo</td><td>Fecha concreta y desde cuándo corre</td><td>"Lo antes posible"</td></tr>
+    <tr><td>Correcciones</td><td>Rondas y plazo definidos</td><td>Sin límite ni plazo</td></tr>
+    <tr><td>Resultados</td><td>Qué se va a medir y cómo</td><td>Te aseguran el primer lugar en Google</td></tr>
+  </tbody>
+</table></div>
 
-  <script>
-    const nav = document.getElementById('mainNav');
-    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40), {passive:true});
-  </script>
-</body>
-</html>
+<h2 id="escrito">Lo que debe quedar por escrito</h2>
+<p>Antes de pagar, pide los términos del servicio y revisa que digan qué incluye y qué no, el plazo y desde cuándo corre, las rondas de corrección, a nombre de quién quedan el dominio y los accesos, el valor de la renovación y la política de reembolso.</p>
+<p>Revisa también la forma de pago. Si pagas todo o parte por adelantado, lee en qué casos se devuelve el dinero y en qué plazo. Y confirma qué documento recibes: boleta o factura electrónica, según lo que necesite tu empresa.</p>
+<p>Si tu empresa es micro o pequeña, el Estatuto Pyme (Ley 20.416) te permite ejercer varios de los derechos de la Ley del Consumidor cuando contratas servicios de otra empresa. Eso sí, el SERNAC no tramita esos reclamos: se ejercen directamente ante el Juzgado de Policía Local.</p>
+
+<h2 id="santiago">¿Importa que la agencia esté en Santiago?</h2>
+<p>Menos de lo que parece. Lo que sí importa es que conozca el contexto chileno: textos en el español que usan tus clientes, precios con IVA bien informados, boleta o factura electrónica, medios de pago locales y las leyes que aplican, como la de protección de datos personales. Casi todo el proceso puede hacerse a distancia, por videollamada y WhatsApp, y compartir zona horaria ayuda a resolver rápido.</p>
+
+<div class="cta-box"><p>En Digitaliza Lab publicamos el precio, lo que incluye y nuestros términos antes de que pagues.</p><a href="/#servicios" class="btn-primary">Ver qué incluye</a></div>
+
+<p>Una vez que elijas, revisa <a href="diseno-web-chile.html">qué importa realmente en el diseño web en Chile</a> para saber qué pedir en tu sitio.</p>

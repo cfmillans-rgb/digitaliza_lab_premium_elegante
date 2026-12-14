@@ -1,130 +1,78 @@
 ---
-# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json).
+layout: "layouts/articulo.njk"
+title: "Ataques DDoS y Bots: Cómo Prevenir Caídas de tu Sitio | Digitaliza Lab"
+description: "Qué es un ataque DDoS, qué dicen las cifras de 2026, qué medidas frenan los ataques y los bots, y qué hacer si tu sitio se cae en plena campaña."
+h1: "Ataques DDoS y bots: cómo prevenir caídas de tu sitio"
+crumb: "Prevención DDoS"
+kicker: "Prevención DDoS · bots"
+published: "2026-08-30"
+modified: "2026-12-14"
+lead: "Un sitio que no carga durante una campaña es plata que se pierde: puedes estar pagando clics de personas que no ven nada. Los ataques DDoS son una de las causas posibles, pero no la única. Aquí está qué son, qué dicen las cifras más recientes, qué medidas los frenan y qué hacer si tu sitio se cae."
+related: ["ciberseguridad-pymes", "certificado-ssl", "landing-page-chile"]
+sources: [{"titulo": "Cloudflare — DDoS threat report for 2026 Q3", "url": "https://blog.cloudflare.com/ddos-threat-report-2026-q3/"}, {"titulo": "Biblioteca del Congreso Nacional — Ley 21.459 sobre delitos informáticos", "url": "https://www.bcn.cl/leychile/navegar?idLey=21459"}, {"titulo": "Diario Oficial — Ley 21.459, texto publicado el 20 de junio de 2022", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2022/06/20/43283/01/2145558.pdf"}, {"titulo": "Biblioteca del Congreso Nacional — Ley 21.663, Ley Marco de Ciberseguridad", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434"}]
 ---
-<!doctype html>
-<html lang="es" class="scroll-smooth">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% include "partials/consent.njk" %}
-  <title>Prevención de Caídas: Cómo Mitigamos Ataques DDoS y Bots | Digitaliza Lab</title>
-  <meta name="description" content="Cómo protegemos tu sitio web de ataques DDoS y bots maliciosos. CDN, WAF y monitoreo 24/7 para mantener tu negocio online sin interrupciones.">
-  <meta name="author" content="Digitaliza Lab">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Digitaliza Lab">
-  <meta property="og:title" content="Prevención de Caídas: Cómo Mitigamos Ataques DDoS y Bots | Digitaliza Lab">
-  <meta property="og:description" content="Cómo protegemos tu sitio web de ataques DDoS y bots maliciosos. CDN, WAF y monitoreo 24/7 para mantener tu negocio online sin interrupciones.">
-  <meta property="og:url" content="https://digitalizalab.cl/blog/prevencion-ddos.html">
-  <meta property="og:locale" content="es_CL">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <link rel="canonical" href="https://digitalizalab.cl/blog/prevencion-ddos.html">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  {% set fuentes = "blog" %}{% include "partials/fuentes.njk" %}
-  <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@id": "https://digitalizalab.cl/", "name": "Inicio" } },
-          { "@type": "ListItem", "position": 2, "item": { "@id": "https://digitalizalab.cl/blog.html", "name": "Blog" } },
-          { "@type": "ListItem", "position": 3, "item": { "@id": "https://digitalizalab.cl/blog/prevencion-ddos.html", "name": "Prevención de caídas: cómo mitigamos ataques DDoS y bots" } }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "Prevención de caídas: cómo mitigamos ataques DDoS y bots",
-        "author": { "@type": "Organization", "name": "Digitaliza Lab" },
-        "publisher": { "@type": "Organization", "name": "Digitaliza Lab", "url": "https://digitalizalab.cl/" },
-        "mainEntityOfPage": "https://digitalizalab.cl/blog/prevencion-ddos.html"
-      }
-    ]
-  }
-  </script>
-  <style>
-    html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
-    ::selection { background: rgba(224,122,58,0.35); color: #fff; }
-    .nav-scrolled { background: rgba(10,14,26,0.78); backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 32px -12px rgba(0,0,0,0.4); }
-    .seo-kw-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c96a2c; border: 1px solid rgba(201,106,44,0.35); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 1.2rem; }
-    .read-time { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; margin-bottom: 0.8rem; }
-    .read-time::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #e07a3a; }
-    .article-body { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.85; color: #9ca3af; }
-    .article-body p { margin-bottom: 1.2rem; }
-    .article-body strong { color: #e5e7eb; font-weight: 600; }
-    .article-body h4 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; color: #d1d5db; margin: 2rem 0 0.8rem; }
-    .article-body ul { list-style: none; margin-bottom: 1.2rem; padding: 0; }
-    .article-body ul li { padding: 0.35rem 0 0.35rem 1.5rem; position: relative; }
-    .article-body ul li::before { content: '→'; position: absolute; left: 0; color: #e07a3a; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .seo-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2rem; background: rgba(224,122,58,0.05); border: 1px solid rgba(224,122,58,0.2); border-radius: 16px; margin-top: 2.5rem; flex-wrap: wrap; }
-    .seo-inline-cta-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-style: italic; color: #d1d5db; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.9rem; border-radius: 999px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px -8px rgba(224,122,58,0.4); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(224,122,58,0.5); }
-    a { color: inherit; text-decoration: none; }
-    .text-mist { color: #9ca3af; }
-    .text-amber-glow { color: #ff8a42; }
-  </style>
-</head>
-<body>
-  <!-- NAV -->
-  <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;">
-    <div style="max-width: 80rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.6rem;" aria-label="Inicio Digitaliza Lab">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
-        <span style="font-family: 'Fraunces', serif; font-size: 1.1rem; white-space: nowrap;">Digitaliza<span style="color: #ff8a42; font-style: italic; font-weight: 500;"> Lab</span></span>
-      </a>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../blog.html" class="max-[400px]:hidden" style="font-size: 0.85rem; color: #ff8a42; font-weight: 500;">← Blog</a>
-        <a href="/#servicios" class="btn-primary" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">Ver precios</a>
-      </div>
-    </div>
-  </nav>
-
-  <main style="max-width: 48rem; margin: 0 auto; padding: 8rem 1.5rem 4rem;">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
-      <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a;">
-        <li><a href="/" style="color: #71717a; transition: color 0.2s;">Inicio</a></li>
-        <li>→</li>
-        <li><a href="../blog.html" style="color: #71717a; transition: color 0.2s;">Blog</a></li>
-        <li>→</li>
-        <li style="color: #ff8a42;">Prevención DDoS</li>
-      </ol>
-    </nav>
-
-    <div class="read-time">5 min de lectura</div>
-    <div class="seo-kw-badge">prevención de hackeo · ddos</div>
-    <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: #e8eaf0; margin-bottom: 2.5rem;">Prevención de caídas: cómo mitigamos ataques DDoS y bots</h1>
-
-    <article class="article-body">
-      <p>Un ataque de Denegación de Servicio Distribuido (DDoS) ocurre cuando una red de computadoras infectadas (botnet) envía miles de solicitudes falsas a tu sitio web por segundo, colapsando el servidor y dejando tu página inaccesible para clientes reales. Una sola hora fuera de línea durante una campaña de Google Ads puede significar cientos de miles de pesos perdidos en clics inútiles.</p>
-<p>Para negocios profesionales y clínicas que dependen de su presencia online 24/7, la estabilidad es innegociable. No basta con tener un buen hosting; necesitas una capa perimetral de seguridad que filtre el tráfico malicioso antes de que siquiera toque tu servidor.</p>
-<h4>Nuestra infraestructura de defensa</h4>
+<h2 id="que-es">Qué es un ataque DDoS</h2>
+<p>DDoS significa "denegación de servicio distribuida". El atacante usa miles de equipos, muchas veces cámaras, routers o computadores infectados que forman una <em>botnet</em>, para enviar a tu sitio más tráfico del que puede atender. El objetivo no es robar información, sino que el sitio deje de responder a los clientes reales.</p>
+<p>Piénsalo como una fila falsa en la puerta de tu local: cientos de personas que no van a comprar nada, pero que no dejan entrar a quienes sí.</p>
+<p>Hay dos grandes familias:</p>
 <ul>
-<li><strong>Red Global de Entrega (CDN):</strong> Distribuimos tu sitio web en servidores alrededor del mundo. Si un nodo es atacado, el tráfico es absorbido y mitigado automáticamente.</li>
-<li><strong>Firewall de Aplicaciones Web (WAF):</strong> Bloqueamos direcciones IP sospechosas, tráfico de bots automatizados y escáneres de vulnerabilidades en tiempo real.</li>
-<li><strong>Monitoreo 24/7:</strong> Si detectamos anomalías en el volumen de tráfico, activamos modos de defensa avanzados para mantener tu negocio online sin interrupciones.</li>
+  <li><strong>Ataques de red (volumétricos):</strong> saturan la conexión con un volumen enorme de paquetes. Su tamaño se mide en gigabits por segundo (Gbps).</li>
+  <li><strong>Ataques de aplicación (HTTP):</strong> imitan visitas normales, pero piden una y otra vez las partes más pesadas del sitio, como búsquedas, formularios o el inicio de sesión. Necesitan menos tráfico y cuesta más distinguirlos de una visita real.</li>
 </ul>
-      
-<div class="seo-inline-cta">
-  <span class="seo-inline-cta-text">Migra tu web a una infraestructura sólida, rápida e inquebrantable.</span>
-  <a href="/#contacto" class="btn-primary">Migrar con seguridad</a>
-</div>
-    </article>
-  </main>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+<h2 id="cifras">Qué tan comunes son: las cifras de 2026</h2>
+<p>Cloudflare, una de las redes que protege más sitios en el mundo, publica cada trimestre un informe de los ataques que mitiga. Para el tercer trimestre de 2026 reportó:</p>
+<ul>
+  <li><strong>18,2 millones</strong> de ataques DDoS de red, un 208% más que en el mismo trimestre de 2025. Son unos 8.226 ataques por hora.</li>
+  <li><strong>14,4 billones</strong> de solicitudes HTTP de ataque bloqueadas.</li>
+  <li>Entre los ataques de red, el <strong>96% terminó en menos de 10 minutos</strong> y el <strong>98% no superó 1 Gbps</strong>.</li>
+</ul>
+<p>El informe vincula el alza a ataques breves y numerosos, la huella típica de los servicios que alquilan ataques DDoS por encargo, y advierte que la mayoría termina mucho antes de que una persona alcance a ver la alerta.</p>
+<p>De ahí salen dos conclusiones prácticas. Primero, la protección tiene que ser automática: si el ataque dura cinco minutos, no hay tiempo para que alguien reaccione a mano. Segundo, el informe no entrega cifras para Chile, así que desconfía de quien te asegure cuántos ataques reciben las pymes chilenas sin decir de dónde sale el número.</p>
 
-  <script>
-    const nav = document.getElementById('mainNav');
-    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40), {passive:true});
-  </script>
-</body>
-</html>
+<h2 id="bots">No todo es DDoS: bots y otras caídas</h2>
+<p>Un sitio pequeño también recibe tráfico automatizado que no busca botarlo, sino otras cosas. Son bots que:</p>
+<ul>
+  <li>Llenan formularios con spam o enlaces sospechosos.</li>
+  <li>Prueban combinaciones de correo y clave en las páginas de inicio de sesión.</li>
+  <li>Recorren el sitio buscando versiones antiguas de plugins o archivos expuestos.</li>
+  <li>Copian contenido o precios.</li>
+</ul>
+<p>Y una caída no siempre es un ataque. También puede deberse a un dominio o un plan de hosting que venció, a un DNS mal configurado, a una actualización que rompió algo o a un aumento legítimo de visitas, como una campaña que funcionó mejor de lo esperado o una mención en prensa.</p>
+
+<h2 id="medidas">Las medidas que sí funcionan</h2>
+<h3>Un sitio liviano y con caché</h3>
+<p>Un sitio que entrega páginas ya generadas, en lugar de armarlas en cada visita con consultas a una base de datos, gasta muy pocos recursos por visita. Eso le permite aguantar mucho más tráfico, legítimo o no, antes de saturarse. Es una de las razones para que un sitio informativo sea simple.</p>
+<h3>Una red de distribución (CDN) con mitigación</h3>
+<p>Una CDN guarda copias de tu sitio en servidores repartidos por el mundo y responde desde el más cercano a cada visitante. Las que incluyen mitigación DDoS filtran el tráfico de ataque antes de que llegue a tu servidor. Algunos proveedores de hosting la incluyen en sus planes: pregunta si el tuyo lo hace y qué tipo de ataques cubre.</p>
+<h3>Límites de velocidad y firewall de aplicaciones</h3>
+<p>Un firewall de aplicaciones web (WAF) bloquea patrones de ataque conocidos, y los límites de velocidad (<em>rate limiting</em>) frenan a quien hace demasiadas solicitudes en poco tiempo, por ejemplo cien intentos de inicio de sesión en un minuto. Son especialmente útiles en formularios y paneles de administración.</p>
+<h3>Formularios que no se dejan abusar</h3>
+<p>Pide solo los campos necesarios, valida los datos en el servidor y agrega una protección contra spam. Un campo trampa, invisible para las personas pero no para los bots (<em>honeypot</em>), suele ser el primer paso. Las verificaciones tipo CAPTCHA pueden dificultar el uso a algunas personas, así que conviene dejarlas para cuando lo anterior no baste.</p>
+<h3>Un aviso si el sitio deja de responder</h3>
+<p>Existen servicios de monitoreo de disponibilidad, varios con planes gratuitos, que revisan cada pocos minutos si tu sitio responde y te avisan por correo o mensaje. Configurar uno toma unos minutos y evita que te enteres de una caída por un cliente.</p>
+<h3>Dominio y hosting al día</h3>
+<p>Anota las fechas de vencimiento y activa la renovación o los recordatorios. Un dominio vencido deja el sitio y el correo fuera de línea igual que un ataque, y además puede quedar libre para que otra persona lo registre.</p>
+
+<h2 id="campanas">Antes de lanzar una campaña</h2>
+<ul>
+  <li>Prueba la página con datos móviles y desde otra red, no solo desde la oficina.</li>
+  <li>Revisa el peso y la velocidad en PageSpeed Insights: una página liviana consume menos recursos por visita.</li>
+  <li>Confirma que el formulario y el botón de WhatsApp funcionan, y que los mensajes llegan.</li>
+  <li>Ten a mano el contacto de soporte de tu proveedor de hosting.</li>
+  <li>Define quién pausa los anuncios si el sitio se cae, y cómo se va a enterar.</li>
+</ul>
+
+<h2 id="si-se-cae">Qué hacer si tu sitio se cae</h2>
+<ol>
+  <li><strong>Confirma que no es solo tu conexión.</strong> Abre el sitio desde el celular con datos móviles o pídele a otra persona que lo pruebe.</li>
+  <li><strong>Revisa lo básico:</strong> que el dominio y el hosting estén vigentes y que no tengas un aviso de tu proveedor en el correo.</li>
+  <li><strong>Pausa los anuncios</strong> mientras dure el problema, para no pagar clics que no llevan a ninguna parte.</li>
+  <li><strong>Contacta al soporte del hosting</strong> con la hora en que empezó, capturas de pantalla y el mensaje de error. Si es un ataque, pueden activar filtros más estrictos.</li>
+  <li><strong>Guarda la evidencia.</strong> La Ley 21.459 castiga a quien obstaculice o impida el funcionamiento normal de un sistema informático mediante el envío o la alteración de datos, así que un ataque de este tipo se puede denunciar ante la PDI, Carabineros o la Fiscalía.</li>
+</ol>
+<p>La Ley Marco de Ciberseguridad (Ley 21.663) obliga a reportar incidentes al CSIRT Nacional a las instituciones que prestan servicios esenciales y a los operadores de importancia vital. La mayoría de las pymes no está en ese grupo, pero si tu empresa le presta servicios a una de esas instituciones, revisa qué exige tu contrato.</p>
+
+<div class="cta-box"><p>¿Necesitas un sitio nuevo para tu negocio? El Sitio Web Informativo incluye dominio, hosting, certificado SSL y correo corporativo por el primer año.</p><a href="/#servicios" class="btn-primary">Ver qué incluye</a></div>
+
+<p>Que el sitio esté disponible es una parte de la seguridad. Para el resto (cuentas, correo, respaldos y datos de clientes), revisa la <a href="ciberseguridad-pymes.html">guía de ciberseguridad para pymes</a>.</p>
