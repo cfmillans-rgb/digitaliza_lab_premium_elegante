@@ -1,130 +1,85 @@
 ---
-# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json).
+layout: "layouts/articulo.njk"
+title: "Ciberseguridad para Pymes: Protege los Datos de tus Clientes | Digitaliza Lab"
+description: "Las medidas de ciberseguridad con más impacto para una pyme en Chile: verificación en dos pasos, correo protegido, respaldos 3-2-1 y lo que exige la ley."
+h1: "Ciberseguridad para pymes: protege los datos de tus clientes"
+crumb: "Ciberseguridad pymes"
+kicker: "Seguridad web Chile"
+published: "2026-08-30"
+modified: "2026-12-14"
+lead: "Muchos ataques a pequeñas empresas no son personales: son automáticos y buscan lo mismo en miles de lugares a la vez, como una clave filtrada, un correo sin protección o un sistema sin actualizar. La buena noticia es que unas pocas medidas, bien hechas, cierran muchas de esas puertas. Esta es la lista, ordenada por impacto, junto con lo que exige la ley en Chile."
+related: ["certificado-ssl", "prevencion-ddos", "webs-abogados-medicos"]
+sources: [{"titulo": "Microsoft Security Blog — One simple action you can take to prevent 99.9 percent of attacks on your accounts (2019)", "url": "https://www.microsoft.com/en-us/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/"}, {"titulo": "Ayuda de Gmail — Directrices para remitentes de correo electrónico", "url": "https://support.google.com/mail/answer/81126?hl=es"}, {"titulo": "CISA — Back Up Business Data (regla 3-2-1)", "url": "https://www.cisa.gov/back-business-data"}, {"titulo": "Biblioteca del Congreso Nacional — Ley 21.719 sobre protección de datos personales", "url": "https://www.bcn.cl/leychile/navegar?i=1209272"}, {"titulo": "Biblioteca del Congreso Nacional — Ley 21.855, que posterga la entrada en vigencia de la Ley 21.719", "url": "https://www.bcn.cl/leychile/navegar?idLey=21855"}, {"titulo": "Biblioteca del Congreso Nacional — Ley 21.663, Ley Marco de Ciberseguridad", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434"}, {"titulo": "Biblioteca del Congreso Nacional — Ley 21.459 sobre delitos informáticos", "url": "https://www.bcn.cl/leychile/navegar?idLey=21459"}]
 ---
-<!doctype html>
-<html lang="es" class="scroll-smooth">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% include "partials/consent.njk" %}
-  <title>Ciberseguridad para PyMEs en Chile: Protege los Datos de tus Clientes | Digitaliza Lab</title>
-  <meta name="description" content="Guía de ciberseguridad web para pequeñas empresas en Chile. JAMstack, formularios seguros y copias de seguridad para proteger tu negocio online.">
-  <meta name="author" content="Digitaliza Lab">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Digitaliza Lab">
-  <meta property="og:title" content="Ciberseguridad para PyMEs en Chile: Protege los Datos de tus Clientes | Digitaliza Lab">
-  <meta property="og:description" content="Guía de ciberseguridad web para pequeñas empresas en Chile. JAMstack, formularios seguros y copias de seguridad para proteger tu negocio online.">
-  <meta property="og:url" content="https://digitalizalab.cl/blog/ciberseguridad-pymes.html">
-  <meta property="og:locale" content="es_CL">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <link rel="canonical" href="https://digitalizalab.cl/blog/ciberseguridad-pymes.html">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  {% set fuentes = "blog" %}{% include "partials/fuentes.njk" %}
-  <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@id": "https://digitalizalab.cl/", "name": "Inicio" } },
-          { "@type": "ListItem", "position": 2, "item": { "@id": "https://digitalizalab.cl/blog.html", "name": "Blog" } },
-          { "@type": "ListItem", "position": 3, "item": { "@id": "https://digitalizalab.cl/blog/ciberseguridad-pymes.html", "name": "Ciberseguridad para PyMEs: protege los datos de tus clientes" } }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "Ciberseguridad para PyMEs: protege los datos de tus clientes",
-        "author": { "@type": "Organization", "name": "Digitaliza Lab" },
-        "publisher": { "@type": "Organization", "name": "Digitaliza Lab", "url": "https://digitalizalab.cl/" },
-        "mainEntityOfPage": "https://digitalizalab.cl/blog/ciberseguridad-pymes.html"
-      }
-    ]
-  }
-  </script>
-  <style>
-    html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
-    ::selection { background: rgba(224,122,58,0.35); color: #fff; }
-    .nav-scrolled { background: rgba(10,14,26,0.78); backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 32px -12px rgba(0,0,0,0.4); }
-    .seo-kw-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c96a2c; border: 1px solid rgba(201,106,44,0.35); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 1.2rem; }
-    .read-time { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; margin-bottom: 0.8rem; }
-    .read-time::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #e07a3a; }
-    .article-body { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.85; color: #9ca3af; }
-    .article-body p { margin-bottom: 1.2rem; }
-    .article-body strong { color: #e5e7eb; font-weight: 600; }
-    .article-body h4 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; color: #d1d5db; margin: 2rem 0 0.8rem; }
-    .article-body ul { list-style: none; margin-bottom: 1.2rem; padding: 0; }
-    .article-body ul li { padding: 0.35rem 0 0.35rem 1.5rem; position: relative; }
-    .article-body ul li::before { content: '→'; position: absolute; left: 0; color: #e07a3a; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .seo-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2rem; background: rgba(224,122,58,0.05); border: 1px solid rgba(224,122,58,0.2); border-radius: 16px; margin-top: 2.5rem; flex-wrap: wrap; }
-    .seo-inline-cta-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-style: italic; color: #d1d5db; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.9rem; border-radius: 999px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px -8px rgba(224,122,58,0.4); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(224,122,58,0.5); }
-    a { color: inherit; text-decoration: none; }
-    .text-mist { color: #9ca3af; }
-    .text-amber-glow { color: #ff8a42; }
-  </style>
-</head>
-<body>
-  <!-- NAV -->
-  <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;">
-    <div style="max-width: 80rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.6rem;" aria-label="Inicio Digitaliza Lab">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
-        <span style="font-family: 'Fraunces', serif; font-size: 1.1rem; white-space: nowrap;">Digitaliza<span style="color: #ff8a42; font-style: italic; font-weight: 500;"> Lab</span></span>
-      </a>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../blog.html" class="max-[400px]:hidden" style="font-size: 0.85rem; color: #ff8a42; font-weight: 500;">← Blog</a>
-        <a href="/#servicios" class="btn-primary" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">Ver precios</a>
-      </div>
-    </div>
-  </nav>
-
-  <main style="max-width: 48rem; margin: 0 auto; padding: 8rem 1.5rem 4rem;">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
-      <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a;">
-        <li><a href="/" style="color: #71717a; transition: color 0.2s;">Inicio</a></li>
-        <li>→</li>
-        <li><a href="../blog.html" style="color: #71717a; transition: color 0.2s;">Blog</a></li>
-        <li>→</li>
-        <li style="color: #ff8a42;">Ciberseguridad PyMEs</li>
-      </ol>
-    </nav>
-
-    <div class="read-time">4 min de lectura</div>
-    <div class="seo-kw-badge">seguridad web chile</div>
-    <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: #e8eaf0; margin-bottom: 2.5rem;">Ciberseguridad para PyMEs: protege los datos de tus clientes</h1>
-
-    <article class="article-body">
-      <p>En los últimos años, los ciberataques a pequeñas y medianas empresas en Chile han aumentado drásticamente. Muchos emprendedores creen que, al no ser grandes corporaciones, no son blanco de hackers. La realidad es que los ataques suelen ser automatizados, buscando vulnerabilidades comunes en sitios web desactualizados.</p>
-<p>Una vulnerabilidad en tu sitio web no solo significa una posible caída del servicio, sino que pone en riesgo los datos personales de tus clientes (nombres, correos, teléfonos). Con las actualizaciones a la <strong>Ley de Protección de Datos Personales en Chile</strong>, ser responsable del resguardo de esta información es una obligación legal.</p>
-<h4>Principios básicos de seguridad que aplicamos</h4>
+<h2 id="por-que">Por qué una pyme sí es un blanco</h2>
+<p>Es común pensar "a quién le va a interesar mi negocio". El problema es que muchos ataques no eligen a sus víctimas: hay programas que recorren internet probando claves filtradas en otros sitios, buscando sistemas sin actualizar y enviando correos falsos a miles de direcciones a la vez. Si encuentran una puerta abierta, entran, sin importar el tamaño de la empresa.</p>
+<p>Y una pyme tiene cosas valiosas para un delincuente:</p>
 <ul>
-<li><strong>Despliegue Estático (JAMstack):</strong> Al no usar bases de datos expuestas o gestores como WordPress, el riesgo de inyección SQL o hackeo de plugins se reduce a casi cero.</li>
-<li><strong>Formularios Seguros:</strong> Procesamos los contactos mediante validaciones estrictas y protección contra spam (CAPTCHA invisible) para evitar inyecciones maliciosas.</li>
-<li><strong>Copias de Seguridad Automatizadas:</strong> Todo el código y los activos de tu sitio web están respaldados en repositorios seguros con control de versiones.</li>
+  <li><strong>Su correo:</strong> desde una cuenta tomada se pueden enviar facturas falsas o avisos de "cambio de cuenta bancaria" a clientes y proveedores que confían en ti.</li>
+  <li><strong>Los datos de sus clientes:</strong> nombres, RUT, teléfonos y correos sirven para estafas o se venden.</li>
+  <li><strong>Su sitio web:</strong> un sitio comprometido puede usarse para alojar páginas de phishing o enviar spam con tu dominio y tu reputación.</li>
 </ul>
-      
-<div class="seo-inline-cta">
-  <span class="seo-inline-cta-text">¿Tu sitio web actual es vulnerable a ataques?</span>
-  <a href="/#contacto" class="btn-primary">Auditar mi sitio</a>
-</div>
-    </article>
-  </main>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+<h2 id="cuentas">1. Cuentas: verificación en dos pasos y claves únicas</h2>
+<p>Es la medida que más protege por el esfuerzo que exige. La verificación en dos pasos (también llamada MFA o 2FA) pide algo más que la clave al iniciar sesión: un código en una app, una llave física o una confirmación en el celular. Según Microsoft, puede bloquear más del 99,9% de los ataques que buscan tomar el control de una cuenta.</p>
+<p>Actívala primero donde más duele perder el acceso: el correo, el banco, el panel de tu dominio y hosting, las redes sociales del negocio y cualquier herramienta donde guardes datos de clientes.</p>
+<ul>
+  <li>Usa un <strong>gestor de contraseñas</strong> para tener una clave larga y distinta en cada servicio.</li>
+  <li>No compartas cuentas: crea un usuario por persona, para poder quitar un acceso sin cambiar todo.</li>
+  <li>Cuando alguien deja la empresa, revoca sus accesos el mismo día.</li>
+</ul>
 
-  <script>
-    const nav = document.getElementById('mainNav');
-    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40), {passive:true});
-  </script>
-</body>
-</html>
+<h2 id="correo">2. Correo: SPF, DKIM y DMARC</h2>
+<p>Son tres registros que se configuran en el DNS de tu dominio y que dificultan que alguien envíe correos haciéndose pasar por ti:</p>
+<ul>
+  <li><strong>SPF</strong> indica qué servidores pueden enviar correo con tu dominio.</li>
+  <li><strong>DKIM</strong> agrega una firma digital que demuestra que el mensaje salió de tu dominio y no fue alterado.</li>
+  <li><strong>DMARC</strong> le dice al servidor que recibe qué hacer con los mensajes que no pasan esas pruebas, y puede enviarte reportes.</li>
+</ul>
+<p>Además de protegerte, influyen en que tus correos lleguen. Desde febrero de 2024, Gmail exige que todo remitente que escriba a cuentas personales de Gmail tenga SPF o DKIM, y a quienes envían más de 5.000 mensajes al día les pide SPF, DKIM y DMARC. Sin ellos, aumenta la probabilidad de que tus correos terminen en spam o sean rechazados.</p>
+<div class="note"><p><strong>Una regla simple contra el fraude:</strong> si un proveedor o un cliente te avisa por correo que cambió su cuenta bancaria, confírmalo por teléfono, a un número que ya tenías, antes de transferir.</p></div>
+
+<h2 id="actualizar">3. Actualizaciones y menos puertas abiertas</h2>
+<p>Muchos ataques automáticos aprovechan fallas que ya tienen solución, en equipos que nadie actualizó. Activa las actualizaciones automáticas en computadores, celulares y navegadores, y no postergues los reinicios que piden.</p>
+<p>En el sitio web aplica lo mismo. Si usa un gestor de contenidos como WordPress, mantén al día el núcleo, el tema y los plugins, y elimina los que no usas: cada componente instalado es una puerta más que vigilar. Un sitio con menos piezas, sin panel de administración expuesto ni base de datos, tiene menos superficie de ataque, aunque ningún sitio es invulnerable.</p>
+<p>Revisa también quién tiene acceso al panel del dominio, al hosting y al sitio. Los accesos de proveedores o colaboradores antiguos son puertas que se olvidan con facilidad.</p>
+
+<h2 id="respaldos">4. Respaldos con la regla 3-2-1</h2>
+<p>Un respaldo es lo que te permite volver a trabajar después de un ransomware, un computador robado o un error humano. La agencia de ciberseguridad de Estados Unidos (CISA) recomienda la regla 3-2-1:</p>
+<ul>
+  <li><strong>3 copias</strong> de la información importante,</li>
+  <li>en <strong>2 tipos de almacenamiento</strong> distintos, por ejemplo un disco externo y la nube,</li>
+  <li>con <strong>1 copia fuera de la oficina</strong>.</li>
+</ul>
+<p>Lo que más se olvida es probar la restauración. Cada cierto tiempo, intenta recuperar un archivo o una carpeta: un respaldo que nunca se probó es solo una esperanza. Y respalda también lo que vive en la nube, como el correo, las planillas y los documentos compartidos.</p>
+
+<h2 id="sitio">5. El sitio web y sus formularios</h2>
+<ul>
+  <li><strong>HTTPS en todo el sitio</strong>, sin advertencias. Lo explicamos paso a paso en la <a href="certificado-ssl.html">guía de SSL y HTTPS</a>.</li>
+  <li><strong>Pide solo los datos que necesitas.</strong> Para responder una consulta basta con un nombre y un medio de contacto. Lo que no recolectas no se puede filtrar.</li>
+  <li><strong>Protección contra spam</strong> en los formularios, partiendo por la opción menos invasiva.</li>
+  <li><strong>Sabe adónde van los datos:</strong> a tu correo, a una planilla o a una herramienta externa. Lo ideal es que tu política de privacidad diga qué proveedores los reciben.</li>
+  <li><strong>Medición con consentimiento:</strong> si usas analítica o píxeles de publicidad, informa y deja que cada visitante acepte o rechace.</li>
+</ul>
+
+<h2 id="ley">Lo que exige la ley en Chile</h2>
+<p><strong>Ley 21.719 de protección de datos personales.</strong> Modifica la Ley 19.628 y entra en vigencia el 15 de octubre de 2027, según la Ley 21.855. Exige que quien trata datos personales adopte medidas de seguridad apropiadas y que, si una vulneración genera un riesgo razonable para las personas, la reporte a la Agencia de Protección de Datos Personales por los medios más expeditos posibles y sin dilaciones indebidas. En ciertos casos también hay que avisar a los afectados. La ley prevé exigencias diferenciadas para empresas de menor tamaño, que definirá la Agencia.</p>
+<p><strong>Ley 21.663, Ley Marco de Ciberseguridad.</strong> Obliga a reportar incidentes al CSIRT Nacional a las instituciones que prestan servicios esenciales y a los operadores de importancia vital. La mayoría de las pymes no está obligada, pero la Agencia Nacional de Ciberseguridad (ANCI) publica recomendaciones útiles para cualquier organización.</p>
+<p><strong>Ley 21.459 sobre delitos informáticos.</strong> Tipifica, entre otros, el acceso ilícito a un sistema, el ataque a su integridad y el fraude informático. Si eres víctima, guarda la evidencia y haz la denuncia ante la PDI, Carabineros o la Fiscalía.</p>
+<p>Esto es información general, no asesoría legal. Si manejas datos sensibles, como información de salud, conviene revisar tu caso con un abogado.</p>
+
+<div class="cta-box"><p>El Sitio Web Informativo incluye certificado SSL, formulario de contacto y botón de WhatsApp, con dominio, hosting y correo corporativo por el primer año.</p><a href="/#servicios" class="btn-primary">Ver qué incluye</a></div>
+
+<h2 id="checklist">Checklist para una tarde</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Tarea</th><th>Dónde</th></tr></thead>
+  <tbody>
+    <tr><td>Activar la verificación en dos pasos</td><td>Correo, banco, dominio, hosting y redes sociales</td></tr>
+    <tr><td>Instalar un gestor de contraseñas</td><td>Computadores y celulares del equipo</td></tr>
+    <tr><td>Revisar SPF, DKIM y DMARC</td><td>DNS del dominio</td></tr>
+    <tr><td>Activar las actualizaciones automáticas</td><td>Equipos, navegador y sitio web</td></tr>
+    <tr><td>Configurar y probar un respaldo 3-2-1</td><td>Archivos, correo y documentos en la nube</td></tr>
+    <tr><td>Quitar los accesos que ya no se usan</td><td>Dominio, hosting, sitio y herramientas</td></tr>
+  </tbody>
+</table></div>
+<p>¿Te preocupa que el sitio se caiga? Revisa también la guía de <a href="prevencion-ddos.html">prevención de ataques DDoS y bots</a>.</p>

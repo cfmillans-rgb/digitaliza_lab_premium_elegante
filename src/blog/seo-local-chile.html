@@ -1,133 +1,91 @@
 ---
-# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json).
+layout: "layouts/articulo.njk"
+title: "SEO Local en Chile: Aparecer Primero Cuando Más Importa | Digitaliza Lab"
+description: "SEO local en Chile: los tres factores que usa Google, cómo optimizar tu Perfil de Empresa, pedir reseñas sin romper las reglas y qué aporta tu sitio web."
+h1: "SEO local en Chile: aparecer primero cuando más importa"
+crumb: "SEO local Chile"
+kicker: "SEO local Chile"
+published: "2026-08-30"
+modified: "2026-12-14"
+lead: "Cuando alguien busca “dentista en Ñuñoa” o “contador cerca de mí”, Google muestra un mapa con algunos negocios antes de los resultados de siempre. Ese lugar no se compra: depende de tres factores que Google explica abiertamente. Esta guía muestra cómo trabajar cada uno con tu Perfil de Empresa, tus reseñas y tu sitio web."
+related: ["diseno-web-chile", "landing-page-chile", "agencia-digital-santiago"]
+sources: [{"titulo": "Ayuda de Perfil de Empresa en Google — Cómo mejorar tu posicionamiento local", "url": "https://support.google.com/business/answer/7091?hl=es"}, {"titulo": "Ayuda de Perfil de Empresa en Google — Directrices para representar tu empresa", "url": "https://support.google.com/business/answer/3038177?hl=es"}, {"titulo": "Ayuda de Perfil de Empresa en Google — Cómo conseguir más reseñas", "url": "https://support.google.com/business/answer/3474122?hl=es"}, {"titulo": "Ayuda de Perfil de Empresa en Google — Restricciones por infringir las políticas", "url": "https://support.google.com/business/answer/14114287?hl=es"}, {"titulo": "Google Maps — Contenido prohibido y restringido (interacciones falsas)", "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=es"}, {"titulo": "Google Search Central — Políticas de spam de la Búsqueda de Google", "url": "https://developers.google.com/search/docs/essentials/spam-policies?hl=es"}, {"titulo": "Google Search Central — Datos estructurados de empresa local (LocalBusiness)", "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=es"}]
 ---
-<!doctype html>
-<html lang="es" class="scroll-smooth">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% include "partials/consent.njk" %}
-  <title>SEO Local en Chile: Aparecer Primero Cuando Más Importa | Digitaliza Lab</title>
-  <meta name="description" content="Guía de SEO local en Chile. Estrategias para Google Business, keywords chilenas y cómo aparecer primero en tu zona sin depender de publicidad.">
-  <meta name="author" content="Digitaliza Lab">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Digitaliza Lab">
-  <meta property="og:title" content="SEO Local en Chile: Aparecer Primero Cuando Más Importa | Digitaliza Lab">
-  <meta property="og:description" content="Guía de SEO local en Chile. Estrategias para Google Business, keywords chilenas y cómo aparecer primero en tu zona sin depender de publicidad.">
-  <meta property="og:url" content="https://digitalizalab.cl/blog/seo-local-chile.html">
-  <meta property="og:locale" content="es_CL">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <link rel="canonical" href="https://digitalizalab.cl/blog/seo-local-chile.html">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  {% set fuentes = "blog" %}{% include "partials/fuentes.njk" %}
-  <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@id": "https://digitalizalab.cl/", "name": "Inicio" } },
-          { "@type": "ListItem", "position": 2, "item": { "@id": "https://digitalizalab.cl/blog.html", "name": "Blog" } },
-          { "@type": "ListItem", "position": 3, "item": { "@id": "https://digitalizalab.cl/blog/seo-local-chile.html", "name": "SEO Local en Chile: aparecer primero cuando más importa" } }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "SEO Local en Chile: aparecer primero cuando más importa",
-        "author": { "@type": "Organization", "name": "Digitaliza Lab" },
-        "publisher": { "@type": "Organization", "name": "Digitaliza Lab", "url": "https://digitalizalab.cl/" },
-        "mainEntityOfPage": "https://digitalizalab.cl/blog/seo-local-chile.html"
-      }
-    ]
-  }
-  </script>
-  <style>
-    html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
-    ::selection { background: rgba(224,122,58,0.35); color: #fff; }
-    .nav-scrolled { background: rgba(10,14,26,0.78); backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 32px -12px rgba(0,0,0,0.4); }
-    .seo-kw-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c96a2c; border: 1px solid rgba(201,106,44,0.35); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 1.2rem; }
-    .read-time { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; margin-bottom: 0.8rem; }
-    .read-time::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #e07a3a; }
-    .article-body { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.85; color: #9ca3af; }
-    .article-body p { margin-bottom: 1.2rem; }
-    .article-body strong { color: #e5e7eb; font-weight: 600; }
-    .article-body h4 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; color: #d1d5db; margin: 2rem 0 0.8rem; }
-    .article-body ul { list-style: none; margin-bottom: 1.2rem; padding: 0; }
-    .article-body ul li { padding: 0.35rem 0 0.35rem 1.5rem; position: relative; }
-    .article-body ul li::before { content: '→'; position: absolute; left: 0; color: #e07a3a; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .seo-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2rem; background: rgba(224,122,58,0.05); border: 1px solid rgba(224,122,58,0.2); border-radius: 16px; margin-top: 2.5rem; flex-wrap: wrap; }
-    .seo-inline-cta-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-style: italic; color: #d1d5db; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.9rem; border-radius: 999px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px -8px rgba(224,122,58,0.4); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(224,122,58,0.5); }
-    a { color: inherit; text-decoration: none; }
-    .text-mist { color: #9ca3af; }
-    .text-amber-glow { color: #ff8a42; }
-  </style>
-</head>
-<body>
-  <!-- NAV -->
-  <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;">
-    <div style="max-width: 80rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.6rem;" aria-label="Inicio Digitaliza Lab">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
-        <span style="font-family: 'Fraunces', serif; font-size: 1.1rem; white-space: nowrap;">Digitaliza<span style="color: #ff8a42; font-style: italic; font-weight: 500;"> Lab</span></span>
-      </a>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../blog.html" class="max-[400px]:hidden" style="font-size: 0.85rem; color: #ff8a42; font-weight: 500;">← Blog</a>
-        <a href="/#servicios" class="btn-primary" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">Ver precios</a>
-      </div>
-    </div>
-  </nav>
+<h2 id="que-es">Qué es el SEO local</h2>
+<p>Es el trabajo para aparecer cuando alguien busca un servicio en un lugar: "abogado laboral en Providencia", "peluquería canina cerca de mí", "kinesiólogo en Viña del Mar". En esas búsquedas, Google suele mostrar un mapa con fichas de negocios, los Perfiles de Empresa, y debajo los resultados web habituales.</p>
+<p>A diferencia del SEO a nivel nacional, aquí no compites con todo el país, sino con los negocios de tu rubro en tu zona. Eso lo vuelve alcanzable para un profesional o una pyme, siempre que tenga lo básico bien hecho.</p>
 
-  <main style="max-width: 48rem; margin: 0 auto; padding: 8rem 1.5rem 4rem;">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
-      <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a;">
-        <li><a href="/" style="color: #71717a; transition: color 0.2s;">Inicio</a></li>
-        <li>→</li>
-        <li><a href="../blog.html" style="color: #71717a; transition: color 0.2s;">Blog</a></li>
-        <li>→</li>
-        <li style="color: #ff8a42;">SEO Local Chile</li>
-      </ol>
-    </nav>
+<h2 id="factores">Los tres factores que usa Google</h2>
+<p>Según el centro de ayuda de Google, los resultados locales dependen principalmente de tres factores:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Factor</th><th>Qué significa</th><th>Qué puedes hacer</th></tr></thead>
+  <tbody>
+    <tr><td>Relevancia</td><td>Cuánto coincide tu perfil con lo que la persona buscó</td><td>Completar el perfil: categoría, servicios, descripción y atributos</td></tr>
+    <tr><td>Distancia</td><td>Qué tan lejos estás de quien busca</td><td>Poco: tener bien definida la dirección o la zona de servicio</td></tr>
+    <tr><td>Prominencia</td><td>Qué tan conocido es tu negocio</td><td>Reseñas, menciones y enlaces desde otros sitios</td></tr>
+  </tbody>
+</table></div>
+<p>Google aclara además que no se puede pagar para mejorar la posición local. Los anuncios existen, pero ocupan un espacio aparte.</p>
 
-    <div class="read-time">5 min de lectura</div>
-    <div class="seo-kw-badge">seo local chile</div>
-    <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: #e8eaf0; margin-bottom: 2.5rem;">SEO Local en Chile: aparecer primero cuando más importa</h1>
+<h2 id="perfil">Tu Perfil de Empresa, paso a paso</h2>
+<ol>
+  <li><strong>Reclámalo y verifícalo.</strong> La verificación le confirma a Google que puedes representar al negocio y te permite administrar la ficha.</li>
+  <li><strong>Usa tu nombre real</strong>, el mismo de tu letrero, tu sitio y tus documentos. Las directrices de Google no permiten agregarle información innecesaria, como eslóganes, servicios o ubicaciones. Sumarle "Dentista Ñuñoa – Urgencias" al nombre de tu clínica es justo lo que esas reglas prohíben.</li>
+  <li><strong>Elige bien la categoría principal</strong>: le dice a Google qué haces. Agrega categorías secundarias solo si de verdad corresponden.</li>
+  <li><strong>Dirección o zona de servicio.</strong> Si atiendes en tu local, publica la dirección. Si vas donde el cliente y no recibes gente en tu dirección, Google pide ocultarla y definir una zona de servicio. Las oficinas virtuales no pueden tener perfil.</li>
+  <li><strong>Horarios completos</strong>, incluidos los especiales de feriados.</li>
+  <li><strong>Fotos reales</strong> del lugar, del equipo o de trabajos terminados, y una descripción clara de tus servicios.</li>
+  <li><strong>Enlace a tu sitio web</strong> y un teléfono o WhatsApp que alguien conteste.</li>
+</ol>
 
-    <article class="article-body">
-      <p>El <strong>SEO local en Chile</strong> es la inversión digital con mejor retorno a largo plazo para negocios con presencia física o cobertura geográfica definida. A diferencia de la publicidad pagada, el tráfico orgánico no desaparece cuando pausas el presupuesto — sigue llegando mes a mes, y con el tiempo su costo efectivo por lead se vuelve imbatible.</p>
-<p>La estrategia parte de tres pilares: primero, optimización del perfil de Google Business — reseñas, categorías, fotos y atributos determinan si apareces en el mapa cuando alguien busca tu servicio en tu zona. Segundo, contenido relevante para búsquedas locales: páginas con la ciudad o comuna incluida y artículos que responden preguntas frecuentes de tu audiencia. Tercero, menciones y backlinks desde directorios chilenos confiables, medios locales y asociaciones del rubro.</p>
-<h4>¿Cuánto tarda el SEO local en dar resultados en Chile?</h4>
-<p>En mercados como Santiago, donde la competencia digital sigue siendo moderada comparada con España o México, es posible ver mejoras significativas entre tres y seis meses para keywords de cola larga. Para términos más competitivos el horizonte realista es seis a doce meses. La clave es entender el SEO como una inversión acumulativa: cada artículo publicado, cada reseña obtenida y cada backlink construido suma y permanece.</p>
+<h2 id="resenas">Reseñas: cómo pedirlas sin romper las reglas</h2>
+<p>Las reseñas pesan en la prominencia: según Google, más reseñas y valoraciones positivas pueden mejorar el posicionamiento local. Además, son lo primero que mira alguien que no te conoce.</p>
 <ul>
-<li>Auditoría técnica completa: rastreabilidad, velocidad e indexación</li>
-<li>Investigación de keywords con datos reales de búsquedas en Chile</li>
-<li>Páginas de servicio + artículos optimizados para búsquedas locales</li>
-<li>Gestión del perfil de Google Business: posts, reseñas y atributos</li>
-<li>Reportes mensuales con ranking de keywords y evolución de tráfico orgánico</li>
+  <li><strong>Pídelas a todos tus clientes</strong>, con un enlace directo o un código QR que puedes generar desde tu perfil.</li>
+  <li><strong>Responde</strong>, sobre todo a las negativas, con calma y sin exponer datos del cliente.</li>
+  <li><strong>No ofrezcas nada a cambio.</strong> Descuentos, regalos o productos gratis a cambio de una reseña están prohibidos.</li>
+  <li><strong>No se las pidas solo a los clientes contentos.</strong> Las políticas de Google Maps también prohíben solicitar reseñas positivas de forma selectiva o desincentivar las negativas.</li>
 </ul>
-      
-<div class="seo-inline-cta">
-  <span class="seo-inline-cta-text">¿Quieres aparecer primero en Google Chile sin depender de publicidad?</span>
-  <a href="/#contacto" class="btn-primary">Ver plan SEO</a>
-</div>
-    </article>
-  </main>
+<div class="note"><p><strong>Las sanciones existen.</strong> Si Google detecta reseñas falsas o incentivadas, además de borrarlas puede impedir que el perfil reciba reseñas nuevas por un tiempo, ocultar las que ya tiene o mostrar un aviso de que se eliminaron reseñas falsas.</p></div>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+<h2 id="sitio">Lo que aporta tu sitio web</h2>
+<p>Tu sitio ayuda de dos formas: le da a Google información coherente sobre tu negocio y es donde la gente confirma que eres serio antes de escribirte.</p>
+<ul>
+  <li><strong>Nombre, dirección y teléfono idénticos</strong> en el sitio, el perfil y los directorios.</li>
+  <li><strong>Una sección por servicio</strong>, con el nombre de la comuna o ciudad donde realmente atiendes.</li>
+  <li><strong>Nada de "páginas puerta".</strong> Google considera spam crear varias páginas casi iguales, cambiando solo la ciudad, para capturar búsquedas y llevar a la gente a un mismo destino.</li>
+  <li><strong>Datos estructurados LocalBusiness:</strong> un bloque de código que le indica a Google tu nombre, dirección, teléfono y horario. Los únicos obligatorios son el nombre y la dirección.</li>
+  <li><strong>Rápido en celular:</strong> revísalo con PageSpeed Insights. En la <a href="diseno-web-chile.html">guía de diseño web en Chile</a> explicamos cómo leer el resultado.</li>
+</ul>
 
-  <script>
-    const nav = document.getElementById('mainNav');
-    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40), {passive:true});
-  </script>
-</body>
-</html>
+<h2 id="menciones">Menciones y enlaces en tu zona</h2>
+<p>La prominencia también se construye fuera de Google: el centro de ayuda menciona, por ejemplo, la cantidad de sitios web que enlazan a tu empresa. Busca que tu negocio aparezca, con los mismos datos, en:</p>
+<ul>
+  <li>Directorios de tu rubro y asociaciones gremiales o colegios profesionales.</li>
+  <li>Cámaras de comercio o agrupaciones de tu comuna.</li>
+  <li>Medios y blogs locales, por ejemplo con una nota o una colaboración.</li>
+  <li>Sitios de proveedores o socios que puedan enlazarte con naturalidad.</li>
+</ul>
+<p>No compres paquetes de enlaces: las políticas de spam de Google incluyen la compra y venta de enlaces para manipular el posicionamiento.</p>
+
+<h2 id="errores">Errores comunes que frenan tu ficha</h2>
+<ul>
+  <li><strong>Datos distintos en cada lugar:</strong> cambiaste de teléfono o de dirección y lo actualizaste en el perfil, pero no en el sitio ni en los directorios.</li>
+  <li><strong>Una dirección donde no atiendes</strong>, como una oficina virtual. Las directrices de Google no lo permiten.</li>
+  <li><strong>Relleno de palabras clave</strong> en la descripción del perfil o en el sitio, repitiendo "dentista Ñuñoa" en cada frase. Las políticas de spam de Google lo consideran una práctica prohibida, y además se lee mal.</li>
+  <li><strong>Una ficha abandonada:</strong> horarios de feriados sin actualizar, fotos de hace años y reseñas sin respuesta.</li>
+  <li><strong>Respuestas con datos del cliente:</strong> al contestar una reseña, nunca menciones diagnósticos, montos o detalles de su caso.</li>
+</ul>
+
+<h2 id="medir">Cómo medir avances</h2>
+<ul>
+  <li><strong>Rendimiento del Perfil de Empresa:</strong> búsquedas, vistas, llamadas, clics al sitio y solicitudes de cómo llegar.</li>
+  <li><strong>Search Console:</strong> con qué búsquedas apareces en los resultados web y cuántos clics recibes.</li>
+  <li><strong>Contactos reales:</strong> cuántos mensajes y llamadas llegan cada mes, y de dónde vienen.</li>
+</ul>
+<p>Un truco útil: agrega parámetros UTM al enlace de tu sitio en el Perfil de Empresa, por ejemplo <code>utm_source=google</code>, <code>utm_medium=organic</code> y <code>utm_campaign=perfil</code>. Así, en Google Analytics podrás separar las visitas que llegan desde tu ficha de las que llegan desde los resultados web.</p>
+<p>¿Cuánto se demora? Depende de la competencia en tu rubro y tu zona, y de cómo estaba tu presencia antes de empezar. Desconfía de plazos o posiciones garantizadas: nadie controla cómo ordena Google sus resultados.</p>
+
+<div class="cta-box"><p>El Sitio Web Informativo incluye SEO técnico, diseño adaptado a celular, formulario y botón de WhatsApp: una buena base para enlazar desde tu Perfil de Empresa.</p><a href="/#servicios" class="btn-primary">Ver qué incluye</a></div>
+
+<p>Si vas a contratar ayuda externa, revisa antes <a href="agencia-digital-santiago.html">qué preguntar a una agencia digital en Santiago</a>.</p>

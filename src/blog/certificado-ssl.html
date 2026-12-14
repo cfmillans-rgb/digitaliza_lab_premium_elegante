@@ -1,126 +1,80 @@
 ---
-# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json).
+layout: "layouts/articulo.njk"
+title: "SSL y HTTPS en 2026: Por Qué Ya No Son Opcionales | Digitaliza Lab"
+description: "Qué es un certificado SSL, qué cambió en 2026 con los avisos de Chrome y los certificados más cortos, cuánto pesa HTTPS en Google y cómo revisar tu sitio."
+h1: "SSL y HTTPS en 2026: por qué ya no son opcionales"
+crumb: "SSL y HTTPS"
+kicker: "Certificado SSL · HTTPS"
+published: "2026-08-30"
+modified: "2026-12-14"
+lead: "El candado junto a la dirección de un sitio indica que la conexión va cifrada y que el sitio es quien dice ser. En 2026 los navegadores se pusieron más estrictos con los sitios que no lo tienen, y los certificados empezaron a durar menos. Aquí está qué significa cada cambio y cómo revisar el tuyo en pocos minutos."
+related: ["ciberseguridad-pymes", "prevencion-ddos", "diseno-web-chile"]
+sources: [{"titulo": "Google — Chrome Now Warns Before Insecure HTTP Connections (21 de octubre de 2026)", "url": "https://blog.google/security/chrome-now-warns-before-insecure-http-connections/"}, {"titulo": "Google — HTTPS by default: anuncio del cambio en Chrome 154", "url": "https://blog.google/security/https-by-defau/"}, {"titulo": "Chromium Blog — A secure web is here to stay (Chrome 68, 2018)", "url": "https://blog.chromium.org/2018/02/a-secure-web-is-here-to-stay.html"}, {"titulo": "Google Search Central — HTTPS como factor de posicionamiento (2014)", "url": "https://developers.google.com/search/blog/2014/08/https-as-ranking-signal?hl=es"}, {"titulo": "DigiCert — Calendario de vigencia máxima de los certificados TLS/SSL", "url": "https://www.digicert.com/faq/tls-ssl-certificate-validity"}, {"titulo": "Let's Encrypt — Decreasing Certificate Lifetimes to 45 Days", "url": "https://letsencrypt.org/2025/12/02/from-90-to-45"}, {"titulo": "MDN Web Docs — Mixed content (contenido mixto)", "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content"}, {"titulo": "Qualys SSL Labs — SSL Server Test", "url": "https://www.ssllabs.com/ssltest/"}]
 ---
-<!doctype html>
-<html lang="es" class="scroll-smooth">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% include "partials/consent.njk" %}
-  <title>SSL y HTTPS: Por Qué Son Obligatorios en 2026 | Digitaliza Lab</title>
-  <meta name="description" content="Todo sobre certificados SSL y HTTPS para sitios web en Chile. Por qué Google penaliza los sitios sin SSL y cómo proteger a tus visitantes.">
-  <meta name="author" content="Digitaliza Lab">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Digitaliza Lab">
-  <meta property="og:title" content="SSL y HTTPS: Por Qué Son Obligatorios en 2026 | Digitaliza Lab">
-  <meta property="og:description" content="Todo sobre certificados SSL y HTTPS para sitios web en Chile. Por qué Google penaliza los sitios sin SSL y cómo proteger a tus visitantes.">
-  <meta property="og:url" content="https://digitalizalab.cl/blog/certificado-ssl.html">
-  <meta property="og:locale" content="es_CL">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
-  <link rel="canonical" href="https://digitalizalab.cl/blog/certificado-ssl.html">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  {% set fuentes = "blog" %}{% include "partials/fuentes.njk" %}
-  <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@id": "https://digitalizalab.cl/", "name": "Inicio" } },
-          { "@type": "ListItem", "position": 2, "item": { "@id": "https://digitalizalab.cl/blog.html", "name": "Blog" } },
-          { "@type": "ListItem", "position": 3, "item": { "@id": "https://digitalizalab.cl/blog/certificado-ssl.html", "name": "SSL y HTTPS: por qué son obligatorios en 2026" } }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "SSL y HTTPS: por qué son obligatorios en 2026",
-        "author": { "@type": "Organization", "name": "Digitaliza Lab" },
-        "publisher": { "@type": "Organization", "name": "Digitaliza Lab", "url": "https://digitalizalab.cl/" },
-        "mainEntityOfPage": "https://digitalizalab.cl/blog/certificado-ssl.html"
-      }
-    ]
-  }
-  </script>
-  <style>
-    html, body { background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
-    ::selection { background: rgba(224,122,58,0.35); color: #fff; }
-    .nav-scrolled { background: rgba(10,14,26,0.78); backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid rgba(255,255,255,0.07); box-shadow: 0 8px 32px -12px rgba(0,0,0,0.4); }
-    .seo-kw-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c96a2c; border: 1px solid rgba(201,106,44,0.35); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 1.2rem; }
-    .read-time { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; margin-bottom: 0.8rem; }
-    .read-time::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #e07a3a; }
-    .article-body { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.85; color: #9ca3af; }
-    .article-body p { margin-bottom: 1.2rem; }
-    .article-body strong { color: #e5e7eb; font-weight: 600; }
-    .article-body h4 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; color: #d1d5db; margin: 2rem 0 0.8rem; }
-    .article-body ul { list-style: none; margin-bottom: 1.2rem; padding: 0; }
-    .article-body ul li { padding: 0.35rem 0 0.35rem 1.5rem; position: relative; }
-    .article-body ul li::before { content: '→'; position: absolute; left: 0; color: #e07a3a; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .seo-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2rem; background: rgba(224,122,58,0.05); border: 1px solid rgba(224,122,58,0.2); border-radius: 16px; margin-top: 2.5rem; flex-wrap: wrap; }
-    .seo-inline-cta-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-style: italic; color: #d1d5db; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.9rem; border-radius: 999px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 10px 30px -8px rgba(224,122,58,0.4); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(224,122,58,0.5); }
-    a { color: inherit; text-decoration: none; }
-    .text-mist { color: #9ca3af; }
-    .text-amber-glow { color: #ff8a42; }
-  </style>
-</head>
-<body>
-  <!-- NAV -->
-  <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;">
-    <div style="max-width: 80rem; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/" style="display: flex; align-items: center; gap: 0.6rem;" aria-label="Inicio Digitaliza Lab">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
-        <span style="font-family: 'Fraunces', serif; font-size: 1.1rem; white-space: nowrap;">Digitaliza<span style="color: #ff8a42; font-style: italic; font-weight: 500;"> Lab</span></span>
-      </a>
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <a href="../blog.html" class="max-[400px]:hidden" style="font-size: 0.85rem; color: #ff8a42; font-weight: 500;">← Blog</a>
-        <a href="/#servicios" class="btn-primary" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">Ver precios</a>
-      </div>
-    </div>
-  </nav>
+<h2 id="que-es">Qué es un certificado SSL y qué protege</h2>
+<p>Cuando alguien abre tu sitio, su navegador y tu servidor intercambian información: la página, las imágenes y, si hay un formulario, lo que esa persona escribe. Un <strong>certificado SSL</strong> permite que ese intercambio viaje cifrado. Técnicamente hoy se usa TLS, el sucesor de SSL, pero el nombre antiguo se quedó. La dirección que empieza con <strong>https://</strong> es la señal de que está funcionando.</p>
+<p>El cifrado cumple tres funciones:</p>
+<ul>
+  <li><strong>Confidencialidad:</strong> nadie en el camino puede leer lo que se envía, por ejemplo en el wifi de una cafetería o de un aeropuerto.</li>
+  <li><strong>Integridad:</strong> nadie puede alterar la página en tránsito para meter publicidad, enlaces falsos o código malicioso.</li>
+  <li><strong>Autenticidad:</strong> el certificado acredita que el sitio corresponde al dominio que aparece en la barra de direcciones.</li>
+</ul>
+<div class="note"><p><strong>Lo que el candado no dice:</strong> que la empresa detrás del sitio sea confiable. Un sitio fraudulento también puede tener HTTPS. El candado protege la conexión; la seguridad del sitio en sí (claves, actualizaciones, respaldos) es otro tema, que tratamos en la <a href="ciberseguridad-pymes.html">guía de ciberseguridad para pymes</a>.</p></div>
 
-  <main style="max-width: 48rem; margin: 0 auto; padding: 8rem 1.5rem 4rem;">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" style="margin-bottom: 2rem;">
-      <ol style="display: flex; gap: 0.5rem; list-style: none; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: #71717a;">
-        <li><a href="/" style="color: #71717a; transition: color 0.2s;">Inicio</a></li>
-        <li>→</li>
-        <li><a href="../blog.html" style="color: #71717a; transition: color 0.2s;">Blog</a></li>
-        <li>→</li>
-        <li style="color: #ff8a42;">SSL y HTTPS</li>
-      </ol>
-    </nav>
+<h2 id="cambios-2026">Qué cambió en 2026</h2>
+<h3>Chrome ahora pregunta antes de abrir un sitio sin HTTPS</h3>
+<p>Desde la versión 68, de julio de 2018, Chrome marca como "No seguro" las páginas que se cargan sin HTTPS. Ese aviso aparecía en la barra de direcciones, pero el sitio se abría igual.</p>
+<p>A fines de 2025, Google anunció que con Chrome 154, en octubre de 2026, activaría por defecto la opción <em>Usar siempre conexiones seguras</em> para los sitios públicos. El 21 de octubre de 2026 informó que el cambio ya llegó a todos los usuarios: la primera vez que alguien intenta abrir un sitio sin HTTPS, Chrome muestra una advertencia y le pide permiso para continuar. Si la persona acepta, no vuelve a preguntar, salvo que pasen dos semanas o más sin que visite ese sitio.</p>
+<p>En la práctica, un sitio sin HTTPS ahora recibe a muchos de sus visitantes nuevos con una pantalla de advertencia. Para alguien que llega desde un anuncio o desde Google, esa pantalla es un motivo fácil para volver atrás.</p>
 
-    <div class="read-time">3 min de lectura</div>
-    <div class="seo-kw-badge">certificado ssl · https</div>
-    <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; color: #e8eaf0; margin-bottom: 2.5rem;">SSL y HTTPS: por qué son obligatorios en 2026</h1>
+<h3>Los certificados duran cada vez menos</h3>
+<p>En 2025, el CA/Browser Forum, que reúne a las autoridades que emiten certificados y a los fabricantes de navegadores, aprobó un calendario para acortar la vigencia máxima de los certificados públicos. Let's Encrypt, la autoridad gratuita que usan muchos proveedores de hosting, publicó además su propio calendario, más exigente:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Desde</th><th>Vigencia máxima permitida</th><th>Let's Encrypt (perfil por defecto)</th></tr></thead>
+  <tbody>
+    <tr><td>15 mar. 2026</td><td>200 días</td><td>90 días</td></tr>
+    <tr><td>10 feb. 2027</td><td>200 días</td><td>64 días</td></tr>
+    <tr><td>15 mar. 2027</td><td>100 días</td><td>64 días</td></tr>
+    <tr><td>16 feb. 2028</td><td>100 días</td><td>45 días</td></tr>
+    <tr><td>15 mar. 2029</td><td>47 días</td><td>45 días</td></tr>
+  </tbody>
+</table></div>
+<p>La consecuencia es simple: renovar a mano dejó de ser una opción razonable. Con certificados de 45 días, una renovación olvidada significa un sitio con advertencia de seguridad en pocas semanas. La renovación tiene que ser automática (el protocolo estándar se llama ACME), y alguien debe recibir un aviso si falla, tal como recomienda la propia Let's Encrypt.</p>
 
-    <article class="article-body">
-      <p>Si al entrar a tu sitio web, navegadores como Google Chrome o Safari muestran un candado rojo o el mensaje de <strong>"Sitio no seguro"</strong>, estás perdiendo clientes antes de que lean tu propuesta. Un certificado SSL encripta la comunicación entre tu visitante y el servidor, garantizando que nadie pueda interceptar la información.</p>
-<p>Hoy en día, el HTTPS ya no es un "lujo" técnico; es un requisito fundamental. Google penaliza severamente en sus rankings de búsqueda a los sitios web que todavía operan bajo el protocolo HTTP, considerándolos obsoletos y peligrosos.</p>
-<h4>El impacto de un SSL en tu negocio</h4>
-<p>Al contar con un SSL válido, incrementas inmediatamente la confianza del usuario. En Digitaliza Lab, <strong>incluimos certificados SSL de grado bancario (Let's Encrypt / Cloudflare) en todos nuestros planes</strong>. Nos encargamos de la renovación automática para que tu sitio jamás muestre advertencias de seguridad, asegurando que el tráfico orgánico y pagado convierta sin barreras de desconfianza.</p>
-      
-<div class="seo-inline-cta">
-  <span class="seo-inline-cta-text">Asegura tu presencia digital con encriptación de nivel corporativo.</span>
-  <a href="/#contacto" class="btn-primary">Renovar mi sitio</a>
-</div>
-    </article>
-  </main>
+<h2 id="google">¿HTTPS te sube en Google?</h2>
+<p>Un poco, y conviene no exagerarlo. En 2014, Google anunció que empezaría a usar HTTPS como señal de posicionamiento y aclaró que era una señal liviana: en ese momento influía en menos del 1% de las búsquedas y pesaba menos que la calidad del contenido.</p>
+<p>Así que HTTPS por sí solo no te lleva al primer lugar, y no tenerlo tampoco te hunde de un día para otro. Lo que sí cuesta es lo que pasa después del clic: la advertencia de Chrome, la desconfianza al ver "No seguro" junto a un formulario y las visitas que se van antes de leer tu propuesta. Si pagas por cada clic en una campaña, ese abandono sale caro.</p>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+<h2 id="revisar">Cómo revisar tu sitio en cinco minutos</h2>
+<ol>
+  <li><strong>Escribe tu dirección con http://</strong> (por ejemplo, http://tusitio.cl). Debería llevarte sola a la versión https://. Si se queda en http, falta una redirección.</li>
+  <li><strong>Prueba con y sin www.</strong> Las dos variantes deben terminar en la misma dirección segura, sin errores.</li>
+  <li><strong>Toca el ícono a la izquierda de la dirección</strong> y revisa el certificado: debe estar emitido para tu dominio y vigente. Anota la fecha de vencimiento.</li>
+  <li><strong>Busca contenido mixto.</strong> Ocurre cuando una página segura carga imágenes, scripts u hojas de estilo por http. Los navegadores actuales cambian algunos de esos recursos a https y bloquean otros, así que pueden desaparecer partes del diseño. Lo verás como advertencias en la consola del navegador (en el computador: clic derecho, "Inspeccionar", pestaña "Consola").</li>
+  <li><strong>Pasa tu dominio por el SSL Server Test de Qualys SSL Labs.</strong> Es gratuito y califica la configuración del servidor con notas de la A+ a la F. Para el sitio de una empresa, la meta es A o A+.</li>
+  <li><strong>Envía tu propio formulario de contacto</strong> y confirma que tanto la página como la dirección a la que envía los datos usan https.</li>
+</ol>
 
-  <script>
-    const nav = document.getElementById('mainNav');
-    if (nav) window.addEventListener('scroll', () => nav.classList.toggle('nav-scrolled', window.scrollY > 40), {passive:true});
-  </script>
-</body>
-</html>
+<h2 id="errores">Errores comunes y cómo se corrigen</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr></thead>
+  <tbody>
+    <tr><td>Aviso de certificado vencido</td><td>La renovación era manual o la automática falló</td><td>Automatizar la renovación y activar avisos de vencimiento</td></tr>
+    <tr><td>Error al entrar con o sin www</td><td>El certificado cubre solo una de las dos variantes</td><td>Emitirlo para ambas y redirigir una a la otra</td></tr>
+    <tr><td>Candado con advertencia o imágenes que no cargan</td><td>Contenido mixto</td><td>Cambiar a https las direcciones de imágenes, scripts y fuentes</td></tr>
+    <tr><td>El sitio abre en http sin avisar</td><td>Falta la redirección permanente</td><td>Configurar una redirección 301 de http a https</td></tr>
+  </tbody>
+</table></div>
+<p>Cuando todo funciona bien en https, el paso siguiente es activar HSTS, una instrucción que le indica al navegador que use siempre la versión segura de tu sitio. Conviene dejarlo para el final, porque una vez activo es difícil volver atrás si algo quedó mal configurado.</p>
+
+<h2 id="tipos">¿Certificado gratuito o pagado?</h2>
+<p>El cifrado es el mismo. Lo que cambia es cuánto verifica la autoridad sobre quién solicita el certificado:</p>
+<ul>
+  <li><strong>Validación de dominio (DV):</strong> solo comprueba que controlas el dominio. Es el tipo que emiten Let's Encrypt y muchos proveedores de hosting, y alcanza para un sitio informativo, una página de servicios o un formulario de contacto.</li>
+  <li><strong>Validación de organización (OV) o extendida (EV):</strong> además verifican la existencia legal de la empresa. Tienen sentido cuando un cliente, una licitación o una política interna lo exigen.</li>
+</ul>
+<p>Si tu sitio cobra a través de una pasarela externa, como Webpay, el pago se hace en el sitio de la pasarela, que tiene su propio certificado. Tu sitio igual necesita HTTPS, para que el camino hasta ese pago no muestre advertencias.</p>
+
+<div class="cta-box"><p>El Sitio Web Informativo incluye dominio, hosting, certificado SSL y correo corporativo por el primer año.</p><a href="/#servicios" class="btn-primary">Ver qué incluye</a></div>
+
+<p>HTTPS es solo una capa. Para revisar las demás (claves, correo, respaldos y lo que exige la ley en Chile), sigue con la <a href="ciberseguridad-pymes.html">guía de ciberseguridad para pymes</a>.</p>
