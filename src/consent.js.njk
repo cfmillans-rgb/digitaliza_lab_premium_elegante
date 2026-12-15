@@ -90,32 +90,35 @@ eleventyExcludeFromCollections: true
   }
 
   /* ---------- Interfaz ---------- */
+  /* Colores: los tokens de partials/tema.css. El banner lleva la clase .bloque-negro, como el menú y el pie;
+     cada var() trae un valor de respaldo por si alguna página no cargara tema.css. */
   var CSS = '' +
     '#dl-consent{position:fixed;left:10px;right:10px;bottom:10px;z-index:10000;' +
-    'background:rgba(10,10,10,.97);border:1px solid rgba(255,138,66,.25);border-radius:18px;color:#e5e7eb;' +
+    'background:var(--color-bg,#111);border:1px solid var(--color-border,#2e2e2e);border-radius:16px;color:var(--color-text-2,#d1d5db);' +
     'font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.5;' +
-    'box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.04) inset;padding:14px 16px;' +
-    '-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:10px}' +
+    'box-shadow:0 10px 30px -14px rgba(17,17,17,.45);padding:14px 16px;' +
+    'display:flex;flex-direction:column;gap:10px}' +
     '#dl-consent[hidden]{display:none}' +
     '#dl-consent .dlc-text{margin:0}' +
-    '#dl-consent h2{display:inline;margin:0 4px 0 0;font-size:inherit;font-weight:600;color:#fff;letter-spacing:-.01em}' +
-    '#dl-consent p{display:inline;margin:0;color:#b6bcc6}' +
-    '#dl-consent a{color:#ff8a42;text-decoration:underline;text-underline-offset:2px}' +
+    '#dl-consent h2{display:inline;margin:0 4px 0 0;font-size:inherit;font-weight:600;color:var(--color-text,#fff);letter-spacing:-.01em}' +
+    '#dl-consent p{display:inline;margin:0;color:var(--color-text-2,#d1d5db)}' +
+    '#dl-consent a{color:var(--color-text,#fff);text-decoration:underline;text-decoration-color:var(--color-accent,#e07a3a);text-decoration-thickness:2px;text-underline-offset:3px}' +
     '#dl-consent .dlc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}' +
     '#dl-consent button{font:inherit;font-weight:600;font-size:13px;cursor:pointer;border-radius:999px;padding:9px 16px;' +
-    'border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;transition:background .2s,border-color .2s}' +
-    '#dl-consent button:hover{border-color:rgba(255,138,66,.6);background:rgba(255,138,66,.1)}' +
-    '#dl-consent button.dlc-primary{background:#ff8a42;border-color:#ff8a42;color:#0a0a0a}' +
-    '#dl-consent button.dlc-primary:hover{background:#ff9a5c}' +
-    '#dl-consent button.dlc-link{background:none;border-color:transparent;color:#b6bcc6;text-decoration:underline;padding:9px 6px}' +
+    'border:1.5px solid var(--color-border-strong,#444);background:transparent;color:var(--color-text,#fff);transition:background-color .2s,border-color .2s,color .2s}' +
+    '#dl-consent button:hover{border-color:var(--color-text,#fff)}' +
+    '#dl-consent button.dlc-primary{background:var(--color-accent,#e07a3a);border-color:var(--color-accent,#e07a3a);color:var(--color-on-accent,#111)}' +
+    '#dl-consent button.dlc-primary:hover{background:var(--color-accent-hover,#eb8a4f);border-color:var(--color-accent-hover,#eb8a4f)}' +
+    '#dl-consent button.dlc-link{background:none;border-color:transparent;color:var(--color-text-2,#d1d5db);text-decoration:underline;text-underline-offset:3px;padding:9px 6px}' +
+    '#dl-consent button.dlc-link:hover{color:var(--color-text,#fff)}' +
     '#dl-consent [data-dlc="reject"],#dl-consent [data-dlc="accept"]{flex:1 1 auto}' +
-    '#dl-consent button:focus-visible,#dl-consent input:focus-visible{outline:2px solid #ff8a42;outline-offset:3px}' +
-    '#dl-consent .dlc-prefs{border-top:1px solid rgba(255,255,255,.08);padding-top:4px}' +
-    '#dl-consent .dlc-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}' +
+    '#dl-consent button:focus-visible,#dl-consent input:focus-visible{outline:2px solid var(--color-focus,#e07a3a);outline-offset:3px}' +
+    '#dl-consent .dlc-prefs{border-top:1px solid var(--color-border,#2e2e2e);padding-top:4px}' +
+    '#dl-consent .dlc-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-border,#2e2e2e)}' +
     '#dl-consent .dlc-row:last-child{border-bottom:0}' +
-    '#dl-consent .dlc-row input{margin-top:3px;width:18px;height:18px;accent-color:#ff8a42;flex-shrink:0}' +
-    '#dl-consent .dlc-row strong{color:#fff;font-weight:600;display:block}' +
-    '#dl-consent .dlc-row span{color:#9ca3af;font-size:13px}' +
+    '#dl-consent .dlc-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--color-accent,#e07a3a);flex-shrink:0}' +
+    '#dl-consent .dlc-row strong{color:var(--color-text,#fff);font-weight:600;display:block}' +
+    '#dl-consent .dlc-row span{color:var(--color-text-3,#9ca3af);font-size:13px}' +
     /* Mientras el banner está abierto, los botones flotantes no se le montan encima. */
     'html.dl-consent-open #waFloat,html.dl-consent-open #backToTop,html.dl-consent-open #stickyCta{visibility:hidden}' +
     '@media (min-width:768px){' +
@@ -139,6 +142,7 @@ eleventyExcludeFromCollections: true
 
     banner = document.createElement('div');
     banner.id = 'dl-consent';
+    banner.className = 'bloque-negro';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-labelledby', 'dlc-title');
     banner.setAttribute('aria-describedby', 'dlc-desc');
