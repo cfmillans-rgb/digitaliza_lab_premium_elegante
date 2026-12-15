@@ -20,6 +20,7 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
    **Excepción: Pack Web Sercotec** (`src/sercotec.html`). Tiene precio fijo (`precios.sercotec`), pero se vende con una cotización formal para el Agente Operador Sercotec y se paga por transferencia (compra asistida o reembolso), sin Webpay ni cuotas. Sus botones llevan al formulario de precalificación `#cotizar` de esa página. Sus condiciones están en el punto 19 de `terminos.html` y el punto 8 de `entrega-y-reembolso.html`: si cambias plazos, documentos o formas de pago, cambia los tres archivos.
 9. **Nombre del servicio:** en los textos comerciales y legales el servicio se llama **Sitio Web Informativo** (de una sola página). "Landing page" queda solo como término técnico en el contenido educativo del blog y en las llaves internas (`precios.landing`). Los testimonios de clientes no se editan. El servicio para beneficiarias de Sercotec se llama **Pack Web Sercotec** (línea «Digitaliza Lab · Sercotec»): no uses el logo de Sercotec y mantén visible el aviso de que Digitaliza Lab es un proveedor independiente, que no forma parte de Sercotec ni de los Agentes Operadores.
 10. **Sintaxis de plantillas:** las páginas se procesan con Nunjucks. Si necesitas escribir `{{`, `{%` o `{#` literalmente (por ejemplo en CSS o JS), envuélvelo en `{% raw %}…{% endraw %}`.
+11. **Colores y tema (claro en todo el sitio).** Los colores están solo en `src/_includes/partials/tema.css`, como variables (`--color-bg`, `--color-text`, `--color-accent`…). En Tailwind se usan con las clases que apuntan a esas variables, definidas en `tailwind.config.js` (`bg-page`, `bg-subtle`, `bg-surface`, `border-line`, `text-fg`, `text-fg-2`, `text-fg-3`, `bg-brand`, `text-on-brand`…); en el CSS propio de una página, con `var(--color-…)`. No escribas colores hexadecimales ni `rgba()` en las páginas. Los bloques negros (barra superior, menú, franja de llamada a la acción, pie y aviso de cookies) llevan la clase `bloque-negro`, que da a esas mismas variables sus valores sobre negro: dentro se usan las mismas clases. Botones: `btn-primary` (naranja, uno por bloque, para la acción principal) y `btn-secondary` (contorno); enlaces dentro de un texto: `enlace`. El naranja no va en textos chicos sobre blanco, porque no alcanza el contraste mínimo: se usa en botones, subrayados y detalles. Todo el sitio usa Inter; JetBrains Mono queda solo en la franja «Ideal para» de la portada.
 
 ## Campañas y UTM
 
@@ -52,7 +53,7 @@ src/
   _data/            datos compartidos (empresa.json, precios.json, pagos.json, articulos.json…)
   _includes/
     layouts/articulo.njk     plantilla de los artículos del blog (formato nuevo)
-    partials/               piezas repetidas: pies de página, menú, banner de cookies, estilos
+    partials/               piezas repetidas: pies de página, menú, banner de cookies, estilos (colores en tema.css)
   index.html        página principal
   blog.html         índice del blog
   blog/             artículos
