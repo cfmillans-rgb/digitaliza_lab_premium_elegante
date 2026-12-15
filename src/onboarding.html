@@ -27,19 +27,21 @@ formulario: "https://docs.google.com/forms/d/e/1FAIpQLSd-KCzUZgtKYoNN17NLSUu4Vlx
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script>location.replace({{ formulario | dump | safe }});</script>
   <meta http-equiv="refresh" content="0; url={{ formulario }}">
-  {% set fuentes = "legal" %}{% include "partials/fuentes.njk" %}
+  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
   <style>
-    html, body { margin: 0; background: #000; color: #e5e7eb; font-family: 'DM Sans', system-ui, sans-serif; }
+{% include "partials/tema.css" %}
+  </style>
+  <style>
+    html, body { margin: 0; background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     main { max-width: 36rem; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
     .logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-bottom: 3.5rem; }
-    .logo span { font-family: 'Fraunces', serif; font-size: 1.1rem; color: #fff; white-space: nowrap; }
-    .logo em { color: #ff8a42; font-weight: 500; }
-    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #ff8a42; text-transform: uppercase; letter-spacing: 0.15em; margin: 0 0 1rem; }
-    h1 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; color: #fff; margin: 0 0 1rem; }
-    p { font-size: 1.05rem; line-height: 1.7; color: #9ca3af; margin: 0 0 2rem; }
-    .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.4rem; background: linear-gradient(135deg, #e07a3a, #ff8a42); color: #0a0e1a; font-weight: 600; font-size: 0.95rem; border-radius: 999px; text-decoration: none; }
-    .nota { font-size: 0.9rem; color: #9ca3af; margin: 2rem 0 0; }
-    .nota a { color: #ff8a42; }
+    .logo span { font-size: 1.1rem; font-weight: 500; color: var(--color-text); white-space: nowrap; }
+    .logo em { color: var(--color-accent); font-weight: 500; }
+    .kicker { font-size: 0.95rem; font-weight: 600; color: var(--color-text-2); margin: 0 0 1rem; }
+    h1 { font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; color: var(--color-text); margin: 0 0 1rem; }
+    p { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-2); margin: 0 0 2rem; }
+    .nota { font-size: 0.9rem; margin: 2rem 0 0; }
+    .nota a { color: var(--color-text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -51,7 +53,7 @@ formulario: "https://docs.google.com/forms/d/e/1FAIpQLSd-KCzUZgtKYoNN17NLSUu4Vlx
     <p class="kicker">Sitio Web Informativo</p>
     <h1>Te llevamos al formulario de inicio</h1>
     <p>Si no se abre solo en unos segundos, toca el botón.</p>
-    <a href="{{ formulario }}" class="btn">Abrir el formulario</a>
+    <a href="{{ formulario }}" class="btn-primary">Abrir el formulario</a>
     <p class="nota">Es un formulario de Google: no necesitas iniciar sesión, y nunca te pediremos contraseñas. ¿No se abre? <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>.</p>
   </main>
 </body>

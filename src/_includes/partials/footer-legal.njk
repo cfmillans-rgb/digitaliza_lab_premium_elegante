@@ -1,14 +1,14 @@
-{#- Pie de página de las páginas legales y de la 404 -#}
-<footer style="border-top: 1px solid rgba(255,255,255,0.05); padding: 3rem 1.5rem; text-align: center;">
-    <div style="max-width: 48rem; margin: 0 auto;">
-      <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; font-size: 0.9rem;">
-        <a href="/terminos.html" style="color: #9ca3af; text-decoration: none;">Términos y condiciones</a>
-        <a href="/privacidad.html" style="color: #9ca3af; text-decoration: none;">Política de privacidad</a>
-        <a href="/entrega-y-reembolso.html" style="color: #9ca3af; text-decoration: none;">Entrega y reembolso</a>
-        <a href="/datos-empresa.html" style="color: #9ca3af; text-decoration: none;">Datos de la empresa</a>
-        <button type="button" data-cookie-settings style="color: #9ca3af; background: none; border: 0; padding: 0; font: inherit; cursor: pointer;">Configurar cookies</button>
+{#- Pie de página de las páginas legales y de la 404 (bloque negro, como el de la portada) -#}
+<footer class="bloque-negro px-6 py-12 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex justify-center gap-x-6 gap-y-2 flex-wrap mb-8 text-[0.9rem]">
+        <a href="/terminos.html" class="py-1 text-fg-2 hover:text-fg transition-colors">Términos y condiciones</a>
+        <a href="/privacidad.html" class="py-1 text-fg-2 hover:text-fg transition-colors">Política de privacidad</a>
+        <a href="/entrega-y-reembolso.html" class="py-1 text-fg-2 hover:text-fg transition-colors">Entrega y reembolso</a>
+        <a href="/datos-empresa.html" class="py-1 text-fg-2 hover:text-fg transition-colors">Datos de la empresa</a>
+        <button type="button" data-cookie-settings class="py-1 text-fg-2 hover:text-fg transition-colors">Configurar cookies</button>
       </div>
-      <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #9ca3af; letter-spacing: 0.1em; margin-bottom: 0.5rem;">© {{ anio }} {{ empresa.razonSocialMayus }} · <span style="white-space: nowrap;">RUT {{ empresa.rut }}</span></p>
-      <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #9ca3af; letter-spacing: 0.05em;">{{ empresa.direccion }}, {{ empresa.comuna }}, {{ empresa.ciudad }}, Chile</p>
+      <p class="text-[13px] text-fg-3 mb-2">© {{ anio }} {{ empresa.razonSocialMayus }} · <span class="whitespace-nowrap">RUT {{ empresa.rut }}</span></p>
+      <p class="text-[13px] text-fg-3">{{ empresa.direccion }}, {{ empresa.comuna }}, {{ empresa.ciudad }}, Chile</p>
     </div>
   </footer>

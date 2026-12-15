@@ -85,11 +85,5 @@
 
   {% include "partials/footer-simple.njk" %}
 
-  <script>
-    (function () {
-      var nav = document.getElementById('mainNav');
-      if (nav) window.addEventListener('scroll', function () { nav.classList.toggle('nav-scrolled', window.scrollY > 40); }, { passive: true });
-    })();
-  </script>
 </body>
 </html>

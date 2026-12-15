@@ -1,4 +1,7 @@
 /** @type {import('tailwindcss').Config} */
+// Mismos colores y fuentes que la portada (tailwind.config.js): el blog y las páginas legales usan el mismo tema.
+const { colores } = require('./tailwind.config.js');
+
 module.exports = {
   content: [
     "./src/blog.html",
@@ -10,28 +13,15 @@ module.exports = {
     "./src/datos-empresa.html",
     "./src/assets/js/**/*.js",
     "./src/consent.js.njk",
+    "./src/_includes/**/*.njk",
   ],
   theme: {
     extend: {
-      colors: {
-        'ink': { 950:'#07080a', 900:'#0a0e1a', 800:'#0e1320', 700:'#141b2d' },
-        'amber-glow': '#ff8a42',
-        'brand': { DEFAULT: '#e07a3a', hover: '#c96a2c', glow: '#ff8a42' },
-        'mist': '#8a95a3',
-      },
-      animation: {
-        'shimmer': 'shimmer 3s ease-in-out infinite',
-      },
-      keyframes: {
-        shimmer: {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '1' },
-        },
-      },
+      colors: colores,
       fontFamily: {
-        display: ['"Fraunces"','serif'],
-        sans:    ['"DM Sans"','sans-serif'],
-        mono:    ['"JetBrains Mono"','monospace'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
     },
   },

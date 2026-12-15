@@ -1,0 +1,68 @@
+    /* === TEMA: los colores del sitio (partials/tema.css) =========================================
+       Un solo lugar para los colores. Tema claro: fondo blanco, el negro como segundo color de la
+       marca (menú, bloques destacados y pie) y el naranja solo para actuar (botón principal, «Desde»,
+       la tarjeta destacada y el subrayado de los enlaces).
+       Usa estas variables, o las clases de Tailwind que apuntan a ellas (bg-page, bg-subtle,
+       bg-surface, border-line, text-fg, text-fg-2, text-fg-3, bg-brand…). No escribas colores a mano.
+       Dentro de un bloque negro, la clase .bloque-negro cambia las variables y todo lo de adentro se adapta.
+       Se incluye antes de los estilos de cada página, para que las clases de Tailwind y las reglas
+       propias de la página manden sobre los botones de aquí. */
+    :root {
+      color-scheme: light;
+      --color-bg: #ffffff;            /* fondo de la página */
+      --color-bg-subtle: #f7f7f8;     /* secciones alternas */
+      --color-surface: #ffffff;       /* tarjetas y formularios */
+      --color-surface-2: #f3f4f6;     /* cajas dentro de tarjetas */
+      --color-border: #e5e7eb;        /* bordes y separadores */
+      --color-border-strong: #d1d5db;
+      --color-border-input: #878d96;  /* contorno de los campos: 3,3:1 sobre blanco */
+      --color-field: #ffffff;         /* fondo de los campos */
+      --color-text: #111111;          /* 18,9:1 sobre blanco */
+      --color-text-2: #4b5563;        /* 7,6:1 */
+      --color-text-3: #6b7280;        /* 4,8:1 (4,5:1 sobre el fondo alterno) */
+      --color-accent: #e07a3a;        /* naranja de marca: siempre de relleno, con texto #111 (6,3:1) */
+      --color-accent-hover: #c96a2c;
+      --color-on-accent: #111111;
+      --color-focus: #c96a2c;         /* anillo de foco: 3,8:1 sobre blanco */
+      --color-success: #15803d;       /* «Recomendado»: 5:1 sobre blanco */
+      --color-block: #111111;         /* el negro de la marca */
+    }
+    .bloque-negro {
+      color-scheme: dark;
+      --color-bg: #111111;
+      --color-bg-subtle: #111111;
+      --color-surface: #1a1a1a;
+      --color-surface-2: #242424;
+      --color-border: #2e2e2e;
+      --color-border-strong: #444444;
+      --color-border-input: #737373;
+      --color-field: #1a1a1a;
+      --color-text: #ffffff;
+      --color-text-2: #d1d5db;
+      --color-text-3: #9ca3af;
+      --color-accent-hover: #eb8a4f;
+      --color-focus: #e07a3a;
+      --color-success: #4ade80;
+      background-color: var(--color-bg);
+      color: var(--color-text-2);
+    }
+    ::selection { background: var(--color-accent); color: var(--color-on-accent); }
+    /* Foco visible al navegar con teclado, igual en todo el sitio */
+    :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+    /* Botones: uno naranja por bloque (principal); los demás, con contorno (secundario) */
+    /* .btn-ghost es el nombre antiguo del secundario: lo usan pago-webpay.njk y algunas páginas */
+    .btn-primary, .btn-secondary, .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 3rem; padding: 0.75rem 1.5rem; border-radius: 999px; box-sizing: border-box;
+      font-size: 0.95rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;
+      text-decoration: none; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-primary { background: var(--color-accent); border: 1.5px solid var(--color-accent); color: var(--color-on-accent); }
+    .btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+    .btn-secondary, .btn-ghost { background: transparent; border: 1.5px solid var(--color-text); color: var(--color-text); }
+    .btn-secondary:hover, .btn-ghost:hover { background: var(--color-text); color: var(--color-bg); }
+    .btn-sm { min-height: 2.5rem; padding: 0.5rem 1.1rem; font-size: 0.85rem; }
+    /* Enlace dentro de un texto: del color del texto, con subrayado naranja */
+    .enlace { color: var(--color-text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .enlace:hover { text-decoration-color: currentColor; }
