@@ -3,27 +3,16 @@
 # Auditoría Web Integral: precio NETO en precios.auditoria (se muestra + IVA y el total con conIva).
 # Sigue la estructura de pagina-web-psicologos.html (hero, qué incluye, precio, pasos, preguntas, cierre).
 #
-# BORRADOR con dos marcas:
-#  - «Por confirmar» (conf() y .confirmar-bloque): texto tomado del borrador anterior (rama
-#    claude/landing-auditoria-web), que sale del Doc «Auditoría Web Integral: metodología y prompt maestro v1».
-#    Ese Doc NO está aprobado: Cami confirma, corrige o borra cada uno.
-#  - «Pendiente» (pend()): no hay texto en ninguna parte; lo escribe Cami. No se inventó nada.
-# Cami aprobó (18-12-2026) todo lo que viene del Doc de metodología v1, y que el plazo corre desde que el cliente
-# envía la información. Lo único que no está en el Doc sigue «Por confirmar».
-# Confirmado por Cami (18-12-2026): portada + hasta 8 páginas, 40 criterios en 8 áreas; PDF con puntaje,
-# hasta 15 hallazgos y plan de acción; 5 días hábiles; precio final $54.990 + IVA; sin garantía ni testimonios.
+# Contenido aprobado por Cami (18-12-2026): sale del Doc «Auditoría Web Integral: metodología y prompt maestro v1»,
+# con plazo de 5 días hábiles desde que el cliente envía la información, una ronda de correcciones por errores
+# de hecho y devolución si el informe se entrega fuera de plazo. Sin garantía ni testimonios.
+# Debe coincidir con el punto 20 de terminos.html y el punto 9 de entrega-y-reembolso.html (AGENTS.md, regla 6).
 # Pago: transferencia y Webpay (link en pagos.auditoria). El monto del link en Transbank debe ser el total con IVA.
-# Antes de publicar: reemplazar cada pendiente por el texto definitivo, borrar el aviso de borrador
-# (bloque .aviso-borrador) y revisar que terminos.html y entrega-y-reembolso.html tengan las mismas
-# condiciones (AGENTS.md, regla 6).
 ---
 {%- set neto = precios.auditoria -%}
 {%- set total = precios.auditoria | conIva -%}
 {%- set ivaMonto = total - neto -%}
 {%- set waDuda = "Hola, tengo una consulta sobre la Auditoría Web Integral" | urlencode -%}
-{%- macro conf(texto) -%}<span class="pendiente confirmar"><span class="pendiente-tag">Por confirmar</span> {{ texto }}</span>{%- endmacro -%}
-{%- macro pend(texto) -%}<span class="pendiente"><span class="pendiente-tag">Pendiente</span> {{ texto }}</span>{%- endmacro -%}
-{#- FAQ: las que tienen pendiente: true se muestran marcadas y NO van al JSON-LD hasta tener respuesta. -#}
 {%- set faqs = [
   { q: "¿Cómo pago la auditoría?",
     a: "Por transferencia bancaria o con Webpay (crédito, débito o prepago). Si eliges transferencia, al tocar «Pagar por transferencia» te mostramos los datos de la cuenta y cómo enviarnos el comprobante por WhatsApp o correo." },
@@ -39,8 +28,10 @@
     a: "Tú eliges hasta 8 páginas, por ejemplo contacto, tu servicio principal o tu catálogo. Si no sabes cuáles elegir, te proponemos una lista y te la confirmamos antes de empezar." },
   { q: "¿Necesitan mis contraseñas o acceso al panel?",
     a: "No. Revisamos lo mismo que ve cualquier visitante de tu sitio. Nunca te vamos a pedir contraseñas ni accesos." },
-  { q: "¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?", confirmar: true,
+  { q: "¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?",
     a: "Sí. Como revisamos el sitio publicado, desde afuera, la auditoría funciona para cualquier plataforma." },
+  { q: "¿Y si el informe tiene un error?",
+    a: "Tienes una ronda de correcciones por errores de hecho, por ejemplo si un hallazgo dice que una página no tiene formulario y sí lo tiene. Pídela dentro de los 5 días hábiles siguientes a la entrega. No cubre páginas nuevas." },
   { q: "¿Ustedes arreglan lo que encuentren?",
     a: "La auditoría no incluye implementar cambios. El informe dice qué cambiar, dónde y cómo, para que lo hagas tú, tu proveedor o, si prefieres, te cotizamos la actualización de tu sitio." }
 ] -%}
@@ -100,7 +91,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-{%- for f in faqs | rejectattr("pendiente") | rejectattr("confirmar") %}
+{%- for f in faqs %}
         { "@type": "Question", "name": {{ f.q | json | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | striptags | json | safe }} } }{% if not loop.last %},{% endif %}
 {%- endfor %}
       ]
@@ -152,18 +143,6 @@
     .final .actions { justify-content: center; }
 
 {% include "partials/pago-webpay.css" %}
-    /* === BORRADOR: marcas de lo que falta completar. Borrar este bloque cuando no quede ningún pendiente. === */
-    .pendiente { display: inline; background: var(--color-bg-subtle); outline: 2px dashed var(--color-accent); outline-offset: 2px; border-radius: 4px; padding: 0 0.3rem; color: var(--color-text); font-style: italic; }
-    .pendiente-tag { font-style: normal; font-size: 0.7em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--color-accent); color: var(--color-on-accent); border-radius: 3px; padding: 0.05rem 0.35rem; margin-right: 0.2rem; vertical-align: 0.1em; }
-    div.pendiente, section .pendiente-bloque { display: block; font-style: normal; padding: 1.25rem 1.4rem; border-radius: 16px; outline-offset: 0; }
-    .pendiente-bloque { background: var(--color-bg-subtle); outline: 2px dashed var(--color-accent); border-radius: 16px; padding: 1.25rem 1.4rem; color: var(--color-text-2); line-height: 1.65; }
-    .pendiente-bloque strong { color: var(--color-text); }
-    .pendiente-bloque ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
-    .confirmar { outline-color: var(--color-text-3); }
-    .confirmar .pendiente-tag, .confirmar-bloque .pendiente-tag { background: var(--color-text); color: var(--color-bg); }
-    .confirmar-bloque { outline: 2px dashed var(--color-text-3); outline-offset: 6px; border-radius: 16px; }
-    .confirmar-bloque > .pendiente-tag { display: inline-block; margin-bottom: 0.75rem; }
-    .aviso-borrador { position: sticky; bottom: 0; z-index: 40; text-align: center; font-size: 0.9rem; font-weight: 600; padding: 0.7rem 1rem; }
   </style>
 </head>
 <body>
@@ -261,6 +240,7 @@
               <li>Informe en PDF con tu puntaje</li>
               <li>Hasta 15 hallazgos y un plan de acción</li>
               <li>Entrega en 5 días hábiles</li>
+              <li>Una ronda de correcciones del informe</li>
               <li>Boleta o factura electrónica</li>
             </ul>
             {% set pago = { clave: "auditoria", nombre: "Auditoría Web Integral", clasePrincipal: "btn-primary", claseSecundaria: "btn-ghost" } %}
@@ -285,7 +265,7 @@
           <p class="eyebrow">Preguntas frecuentes</p>
           <h2 class="sec" id="t-faq">Antes de pedir tu auditoría</h2>
           {%- for f in faqs %}
-          <details class="faq"{% if f.pendiente or f.confirmar %} open{% endif %}><summary>{{ f.q }}</summary><p>{% if f.pendiente %}{{ pend("Respuesta: " + f.a) }}{% elif f.confirmar %}{{ conf(f.a) }}{% else %}{{ f.a }}{% endif %}</p></details>
+          <details class="faq"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
           {%- endfor %}
         </div>
       </section>
@@ -303,15 +283,10 @@
 
   {% include "partials/footer-simple.njk" %}
 
-  <div class="aviso-borrador bloque-negro" role="note" data-aviso-borrador>Borrador para revisión: <span data-n-pendientes>quedan puntos marcados</span> «Por confirmar» o «Pendiente». No publicar hasta completarlos.</div>
 
   <script>
     (function () {
       var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
-      /* BORRADOR: cuenta los pendientes. Borrar junto con el aviso cuando no quede ninguno. */
-      var n = document.querySelectorAll('.pendiente-tag').length;
-      var el = document.querySelector('[data-n-pendientes]'); if (el) el.textContent = n === 1 ? 'queda 1 punto marcado' : 'quedan ' + n + ' puntos marcados';
-      if (!n) { var av = document.querySelector('[data-aviso-borrador]'); if (av) av.remove(); }
     })();
   </script>
   {% include "partials/pago-webpay-js.njk" %}
