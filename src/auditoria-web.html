@@ -1,0 +1,306 @@
+---
+# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json, pagos.json).
+# Auditoría Web Integral: precio NETO en precios.auditoria (se muestra + IVA y el total con conIva).
+# Sigue la estructura de pagina-web-psicologos.html (hero, qué incluye, precio, pasos, preguntas, cierre).
+#
+# BORRADOR: todo lo que está dentro de pend() o de un bloque con class="pendiente" lo debe completar Cami
+# (qué incluye, plazos, garantía, testimonios y algunas respuestas). No se inventó nada de eso.
+# Antes de publicar: reemplazar cada pendiente por el texto definitivo, borrar el aviso de borrador
+# (bloque .aviso-borrador) y revisar que terminos.html y entrega-y-reembolso.html tengan las mismas
+# condiciones (AGENTS.md, regla 6).
+---
+{%- set neto = precios.auditoria -%}
+{%- set total = precios.auditoria | conIva -%}
+{%- set ivaMonto = total - neto -%}
+{%- set waDuda = "Hola, tengo una consulta sobre la Auditoría Web Integral" | urlencode -%}
+{%- macro pend(texto) -%}<span class="pendiente"><span class="pendiente-tag">Pendiente</span> {{ texto }}</span>{%- endmacro -%}
+{#- FAQ: las que tienen pendiente: true se muestran marcadas y NO van al JSON-LD hasta tener respuesta. -#}
+{%- set faqs = [
+  { q: "¿Cómo pago la auditoría?",
+    a: "Por transferencia bancaria: al tocar «Pagar por transferencia» te mostramos los datos de la cuenta y cómo enviarnos el comprobante por WhatsApp o correo." },
+  { q: "¿Me entregan boleta o factura?",
+    a: "Sí. Cuando confirmamos tu pago te enviamos tu boleta o factura electrónica." },
+  { q: "¿Qué partes de mi sitio revisan?", pendiente: true,
+    a: "Cuántas páginas se revisan, quién las elige y si se revisa en celular y computador." },
+  { q: "¿Cuánto se demora el informe y en qué formato llega?", pendiente: true,
+    a: "Plazo de entrega (y desde cuándo corre) y formato del entregable." },
+  { q: "¿Necesitan mis contraseñas o acceso al panel de mi sitio?", pendiente: true,
+    a: "Si la auditoría requiere accesos o se hace solo desde afuera." },
+  { q: "¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?", pendiente: true,
+    a: "Plataformas que se pueden auditar." },
+  { q: "¿Ustedes arreglan lo que encuentren?", pendiente: true,
+    a: "Si la auditoría incluye implementar cambios o si eso se cotiza aparte (en ese caso, enlazar a /#a-medida)." },
+  { q: "¿Qué pasa si no quedo conforme?", pendiente: true,
+    a: "Garantía o política de reembolso de la auditoría (debe coincidir con entrega-y-reembolso.html)." }
+] -%}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "partials/consent.njk" %}
+  <title>Auditoría Web Integral para pymes en Chile | Digitaliza Lab</title>
+  <meta name="description" content="Auditoría Web Integral: revisamos tu sitio web y te decimos qué mejorar para que te escriban, coticen o compren más. {{ neto | clp }} + IVA, pago único.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://digitalizalab.cl/auditoria-web.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digitaliza Lab">
+  <meta property="og:title" content="Auditoría Web Integral para pymes en Chile">
+  <meta property="og:description" content="Revisamos tu sitio web y te decimos qué mejorar. {{ neto | clp }} + IVA, pago único.">
+  <meta property="og:url" content="https://digitalizalab.cl/auditoria-web.html">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://digitalizalab.cl/" },
+        { "@type": "ListItem", "position": 2, "name": "Auditoría Web Integral", "item": "https://digitalizalab.cl/auditoria-web.html" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Auditoría Web Integral",
+      "serviceType": "Auditoría de sitio web",
+      "areaServed": { "@type": "Country", "name": "Chile" },
+      "provider": { "@id": "https://digitalizalab.cl/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "{{ neto }}",
+        "priceCurrency": "CLP",
+        "url": "https://digitalizalab.cl/auditoria-web.html",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "{{ neto }}",
+          "priceCurrency": "CLP",
+          "valueAddedTaxIncluded": false
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+{%- for f in faqs | rejectattr("pendiente") %}
+        { "@type": "Question", "name": {{ f.q | json | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | striptags | json | safe }} } }{% if not loop.last %},{% endif %}
+{%- endfor %}
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+{% include "partials/estilos-articulo.css" %}
+    main.lp { padding: 6.5rem 1.25rem 2rem; }
+    .wrap { max-width: 68rem; margin: 0 auto; }
+    .narrow { max-width: 46rem; margin: 0 auto; }
+    .hero { padding: 2.5rem 0 3rem; }
+    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; color: var(--color-text); margin: 0 0 1.25rem; max-width: 46rem; }
+    .hero h1 span { color: inherit; }
+    .hero p { font-size: 1.15rem; line-height: 1.6; color: var(--color-text-2); max-width: 40rem; margin: 0 0 1.75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.75rem; font-size: 0.9rem; color: var(--color-text-2); }
+    .pill-row > span::before { content: '✓ '; color: var(--color-success); }
+    section.block { padding: 3.5rem 0; border-top: 1px solid var(--color-border); scroll-margin-top: 5.5rem; }
+    .eyebrow { font-size: 0.95rem; font-weight: 600; color: var(--color-text-2); margin: 0 0 0.75rem; }
+    h2.sec { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 600; letter-spacing: -0.025em; color: var(--color-text); line-height: 1.15; margin: 0 0 1rem; }
+    .sec-lead { color: var(--color-text-2); font-size: 1.05rem; line-height: 1.7; max-width: 44rem; margin: 0 0 2rem; }
+    .grid { display: grid; gap: 1rem; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.4rem; }
+    .card h3 { color: var(--color-text); font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
+    .card p { color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; margin: 0; }
+    .card .n { font-size: 0.85rem; font-weight: 600; color: var(--color-text-3); margin-bottom: 0.6rem; display: block; }
+    .price { border: 1.5px solid var(--color-accent); background: var(--color-surface); border-radius: 16px; padding: 1.75rem; }
+    .price .amount { font-size: 2.8rem; font-weight: 600; color: var(--color-text); letter-spacing: -0.035em; }
+    .price .amount small { font-size: 1rem; color: var(--color-text); font-weight: 600; }
+    .price .total { color: var(--color-text-2); font-size: 0.9rem; margin: 0.2rem 0 1.25rem; }
+    .price ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .price li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; color: var(--color-text-2); font-size: 0.95rem; }
+    .price li::before { content: '✓'; position: absolute; left: 0; color: var(--color-text); }
+    details.faq { border-bottom: 1px solid var(--color-border); }
+    details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 500; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; color: var(--color-text); font-size: 1.3rem; line-height: 1; }
+    details.faq[open] summary::after { content: '–'; }
+    details.faq p { color: var(--color-text-2); line-height: 1.7; margin: -0.25rem 0 1rem; }
+    .final { text-align: center; padding: 4rem 0 2rem; }
+    .final p { color: var(--color-text-2); margin: 0 auto 1.75rem; max-width: 34rem; }
+    .final .actions { justify-content: center; }
+
+    /* === BORRADOR: marcas de lo que falta completar. Borrar este bloque cuando no quede ningún pendiente. === */
+    .pendiente { display: inline; background: var(--color-bg-subtle); outline: 2px dashed var(--color-accent); outline-offset: 2px; border-radius: 4px; padding: 0 0.3rem; color: var(--color-text); font-style: italic; }
+    .pendiente-tag { font-style: normal; font-size: 0.7em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--color-accent); color: var(--color-on-accent); border-radius: 3px; padding: 0.05rem 0.35rem; margin-right: 0.2rem; vertical-align: 0.1em; }
+    div.pendiente, section .pendiente-bloque { display: block; font-style: normal; padding: 1.25rem 1.4rem; border-radius: 16px; outline-offset: 0; }
+    .pendiente-bloque { background: var(--color-bg-subtle); outline: 2px dashed var(--color-accent); border-radius: 16px; padding: 1.25rem 1.4rem; color: var(--color-text-2); line-height: 1.65; }
+    .pendiente-bloque strong { color: var(--color-text); }
+    .pendiente-bloque ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .aviso-borrador { position: sticky; bottom: 0; z-index: 40; text-align: center; font-size: 0.9rem; font-weight: 600; padding: 0.7rem 1rem; }
+  </style>
+</head>
+<body>
+  <nav id="mainNav" class="nav bloque-negro" aria-label="Principal">
+    <div class="nav-inner">
+      <a href="/" class="brand" aria-label="Inicio Digitaliza Lab">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
+        <span>Digitaliza <em>Lab</em></span>
+      </a>
+      <div class="nav-links">
+        <a class="link" href="#incluye">Qué incluye</a>
+        <a class="link" href="#precio">Precio</a>
+        <a class="link" href="#preguntas">Preguntas</a>
+        <a href="#precio" class="btn-primary btn-sm">Contratar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="lp" id="main-content">
+    <div class="wrap">
+      <nav aria-label="Ruta de navegación"><ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-hidden="true">→</li><li aria-current="page">Auditoría Web Integral</li></ol></nav>
+
+      <header class="hero">
+        <p class="eyebrow">Auditoría Web Integral</p>
+        <h1>¿Tu sitio web está ayudando a tu negocio? <span>Lo revisamos por ti</span></h1>
+        <p>Si ya tienes sitio, pero no sabes si está haciendo su trabajo, revisamos tu sitio y te decimos qué mejorar para que más visitas te escriban, coticen o compren. {{ pend("Una frase con lo principal que se revisa y qué recibe la persona.") }}</p>
+        <div class="actions">
+          <a href="#precio" class="btn-primary">Contratar mi auditoría</a>
+          <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ waDuda }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Conversemos por WhatsApp</a>
+        </div>
+        <div class="pill-row"><span>{{ neto | clp }} + IVA, pago único</span>{{ pend("Plazo de entrega") }}{{ pend("Tercer atributo: formato del informe, garantía u otro") }}</div>
+      </header>
+
+      <section class="block" aria-labelledby="t-para-quien">
+        <p class="eyebrow">Para quién es</p>
+        <h2 class="sec" id="t-para-quien">Para negocios que ya tienen sitio web y quieren sacarle más provecho</h2>
+        <div class="grid grid-3" style="margin-top:1.5rem">
+          <div class="card"><h3>Tienes visitas, pero pocas consultas</h3><p>La gente entra a tu sitio y no escribe, no cotiza ni compra, y no sabes por qué.</p></div>
+          <div class="card"><h3>Vas a invertir en publicidad</h3><p>Antes de pagar anuncios que lleven gente a tu sitio, conviene saber si tu sitio está listo para recibirla.</p></div>
+          <div class="card"><h3>Quieres una segunda opinión</h3><p>Alguien te hizo el sitio y no sabes si está bien hecho. Te damos una mirada externa y en lenguaje simple.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="incluye" aria-labelledby="t-incluye">
+        <p class="eyebrow">Qué incluye</p>
+        <h2 class="sec" id="t-incluye">Qué revisamos en tu sitio</h2>
+        <p class="sec-lead">{{ pend("Una frase que explique el alcance: cuántas páginas, en qué dispositivos y cómo se hace la revisión.") }}</p>
+        <div class="pendiente-bloque">
+          <strong><span class="pendiente-tag">Pendiente</span> Las áreas que revisa la auditoría.</strong> Una tarjeta por área, con un título corto y una o dos líneas de qué se mira. Se arman con el mismo formato que «Qué incluye» de la página de psicólogos (3 o 4 por fila). Ejemplos de lo que hay que definir:
+          <ul>
+            <li>Qué áreas o criterios se revisan (y cuántos).</li>
+            <li>Si se revisa en celular y computador.</li>
+            <li>Qué herramientas o mediciones se usan, si se quieren nombrar.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-recibes">
+        <div class="narrow">
+          <p class="eyebrow">Qué recibes</p>
+          <h2 class="sec" id="t-recibes">El resultado de la auditoría</h2>
+          <div class="pendiente-bloque">
+            <strong><span class="pendiente-tag">Pendiente</span> El entregable.</strong> Qué recibe la persona al final y en qué formato (informe, reunión, video, puntaje, plan de acción…). Lista corta, una línea por punto.
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="precio" aria-labelledby="t-precio">
+        <div class="grid grid-2" style="align-items:start; gap:2rem;">
+          <div>
+            <p class="eyebrow">Precio</p>
+            <h2 class="sec" id="t-precio">Un pago, sin mensualidades</h2>
+            <p class="sec-lead">Pagas una vez y recibes tu auditoría. {{ pend("Desde cuándo corre el plazo de entrega (por ejemplo, desde el pago confirmado o desde que recibimos tus datos).") }}</p>
+            <div class="pendiente-bloque">
+              <strong><span class="pendiente-tag">Pendiente</span> Qué no incluye.</strong> Lo que queda fuera de la auditoría (por ejemplo, si implementar los cambios se cotiza aparte). Si después se pueden pedir los cambios, enlazar a <a href="/#a-medida" class="enlace">cotizar la actualización del sitio</a>.
+            </div>
+          </div>
+          <div class="price">
+            <div class="amount">{{ neto | clp }} <small>+ IVA</small></div>
+            <p class="total">Total {{ total | clp }} con IVA · pago único</p>
+            <ul>
+              <li>{{ pend("Qué incluye, punto 1") }}</li>
+              <li>{{ pend("Qué incluye, punto 2") }}</li>
+              <li>{{ pend("Qué incluye, punto 3") }}</li>
+              <li>{{ pend("Entrega en … (plazo)") }}</li>
+              <li>Boleta o factura electrónica</li>
+            </ul>
+            {% set pago = { clave: "auditoria", nombre: "Auditoría Web Integral", clasePrincipal: "btn-primary", claseSecundaria: "btn-ghost" } %}
+            {% include "partials/pago-webpay.njk" %}
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-proceso">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2 class="sec" id="t-proceso">Paso a paso</h2>
+        <div class="grid grid-4" style="margin-top:1.5rem">
+          <div class="card"><span class="n">PASO 01</span><h3>Pagas tu auditoría</h3><p>Por transferencia. Confirmamos tu pago y te enviamos tu boleta o factura electrónica.</p></div>
+          <div class="card"><span class="n">PASO 02</span><h3>{{ pend("Título") }}</h3><p>{{ pend("Qué datos nos envía la persona y por dónde (formulario, WhatsApp…).") }}</p></div>
+          <div class="card"><span class="n">PASO 03</span><h3>Revisamos tu sitio</h3><p>{{ pend("Cómo se hace la revisión.") }}</p></div>
+          <div class="card"><span class="n">PASO 04</span><h3>Recibes tu auditoría</h3><p>{{ pend("Plazo y forma de entrega.") }}</p></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-testimonios">
+        <div class="narrow">
+          <p class="eyebrow">Lo que dicen nuestros clientes</p>
+          <h2 class="sec" id="t-testimonios">Testimonios</h2>
+          <div class="pendiente-bloque">
+            <strong><span class="pendiente-tag">Pendiente</span> Testimonios reales.</strong> Solo de clientes que hayan dado permiso, copiados tal cual (no se editan). Si todavía no hay testimonios de la auditoría, se puede borrar esta sección completa.
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-garantia">
+        <div class="narrow">
+          <p class="eyebrow">Garantía</p>
+          <h2 class="sec" id="t-garantia">Nuestra garantía</h2>
+          <div class="pendiente-bloque">
+            <strong><span class="pendiente-tag">Pendiente</span> Garantía o política de reembolso de la auditoría.</strong> Tiene que coincidir con lo que digan <a href="/terminos.html" class="enlace">Términos y Condiciones</a> y la <a href="/entrega-y-reembolso.html" class="enlace">Política de Entrega y Reembolso</a> (hoy no mencionan la auditoría). Si no hay garantía especial, se puede borrar esta sección.
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="preguntas" aria-labelledby="t-faq">
+        <div class="narrow">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="sec" id="t-faq">Antes de pedir tu auditoría</h2>
+          {%- for f in faqs %}
+          <details class="faq"{% if f.pendiente %} open{% endif %}><summary>{{ f.q }}</summary><p>{% if f.pendiente %}{{ pend("Respuesta: " + f.a) }}{% else %}{{ f.a }}{% endif %}</p></details>
+          {%- endfor %}
+        </div>
+      </section>
+
+      <section class="final" aria-labelledby="t-final">
+        <h2 class="sec" id="t-final">¿No sabes si la necesitas?</h2>
+        <p>Agenda una asesoría gratuita de {{ empresa.asesoriaDuracion }} por videollamada y vemos juntos si tu sitio necesita una auditoría o algo distinto.</p>
+        <div class="actions">
+          <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Agendar asesoría gratuita</a>
+          <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ waDuda }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Escríbenos por WhatsApp</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {% include "partials/footer-simple.njk" %}
+
+  <div class="aviso-borrador bloque-negro" role="note" data-aviso-borrador>Borrador para revisión: quedan <span data-n-pendientes>varios</span> puntos marcados «Pendiente». No publicar hasta completarlos.</div>
+
+  <script>
+    (function () {
+      var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+      /* BORRADOR: cuenta los pendientes. Borrar junto con el aviso cuando no quede ninguno. */
+      var n = document.querySelectorAll('.pendiente-tag').length;
+      var el = document.querySelector('[data-n-pendientes]'); if (el) el.textContent = n;
+    })();
+  </script>
+  {% include "partials/pago-webpay-js.njk" %}
+</body>
+</html>

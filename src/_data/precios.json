@@ -4,5 +4,7 @@
   "landing": 99990,
   "renovacion": 49990,
   "_notaSercotec": "Pack Web Sercotec (src/sercotec.html): no tiene link de Webpay; se cotiza formalmente y se paga por transferencia. Debe ser de al menos $100.000 neto para que califique para compra asistida.",
-  "sercotec": 149990
+  "sercotec": 149990,
+  "_notaAuditoria": "Auditoría Web Integral (src/auditoria-web.html). Precio NETO, como el resto (el total con IVA lo calcula conIva). Por ahora no tiene link de Webpay en pagos.json: se paga solo por transferencia. PENDIENTE: Cami confirma si $54.990 es neto o ya incluye IVA.",
+  "auditoria": 54990
 }
