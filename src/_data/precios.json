@@ -5,6 +5,6 @@
   "renovacion": 49990,
   "_notaSercotec": "Pack Web Sercotec (src/sercotec.html): no tiene link de Webpay; se cotiza formalmente y se paga por transferencia. Debe ser de al menos $100.000 neto para que califique para compra asistida.",
   "sercotec": 149990,
-  "_notaAuditoria": "Auditoría Web Integral (src/auditoria-web.html). Precio NETO, como el resto (el total con IVA lo calcula conIva). Link de Webpay en pagos.json (auditoria): su monto fijo en Transbank debe ser el total con IVA que muestra el sitio. PENDIENTE: Cami confirma si $54.990 es neto o ya incluye IVA.",
+  "_notaAuditoria": "Auditoría Web Integral (src/auditoria-web.html). Precio NETO, como el resto (el total con IVA lo calcula conIva). Link de Webpay en pagos.json (auditoria): su monto fijo en Transbank debe ser el total con IVA que muestra el sitio. Confirmado: $54.990 neto + IVA = $65.438, el monto del link de Webpay.",
   "auditoria": 54990
 }
