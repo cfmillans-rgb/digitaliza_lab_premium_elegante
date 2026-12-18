@@ -32,6 +32,8 @@
     a: "Sí. Como revisamos el sitio publicado, desde afuera, la auditoría funciona para cualquier plataforma." },
   { q: "¿Y si el informe tiene un error?",
     a: "Tienes una ronda de correcciones por errores de hecho, por ejemplo si un hallazgo dice que una página no tiene formulario y sí lo tiene. Pídela dentro de los 5 días hábiles siguientes a la entrega. No cubre páginas nuevas." },
+  { q: "¿Puedo arrepentirme después de pagar?",
+    a: "La auditoría no tiene derecho a retracto, porque el informe se hace a medida de tu sitio. Si te lo entregamos fuera del plazo de 5 días hábiles, te devolvemos el pago." },
   { q: "¿Ustedes arreglan lo que encuentren?",
     a: "La auditoría no incluye implementar cambios. El informe dice qué cambiar, dónde y cómo, para que lo hagas tú, tu proveedor o, si prefieres, te cotizamos la actualización de tu sitio." }
 ] -%}
@@ -243,7 +245,7 @@
               <li>Una ronda de correcciones del informe</li>
               <li>Boleta o factura electrónica</li>
             </ul>
-            {% set pago = { clave: "auditoria", nombre: "Auditoría Web Integral", clasePrincipal: "btn-primary", claseSecundaria: "btn-ghost" } %}
+            {% set pago = { clave: "auditoria", nombre: "Auditoría Web Integral", clasePrincipal: "btn-primary", claseSecundaria: "btn-ghost", aviso: '<strong>Antes de pagar:</strong> la auditoría no tiene derecho a retracto, porque el informe se hace a medida de tu sitio (<a href="/terminos.html#auditoria" target="_blank" rel="noopener">punto 20.7 de los Términos</a>).' } %}
             {% include "partials/pago-webpay.njk" %}
           </div>
         </div>
