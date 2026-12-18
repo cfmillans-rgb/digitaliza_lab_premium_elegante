@@ -10,6 +10,8 @@
     - clasePrincipal:  clases del botón de transferencia, que va primero (btn-primary)
     - claseSecundaria: clases del botón de Webpay, que va después (btn-secondary o btn-ghost, según la página)
     - nota:            frase opcional sobre qué pasa después del pago
+    - aviso:           frase opcional que se muestra ANTES de los botones (por ejemplo, la exclusión del
+                       derecho a retracto de la Auditoría Web Integral). Puede llevar HTML.
 
     Orden: primero la transferencia (botón principal, marcada "Recomendado") y después Webpay (botón secundario).
     La transferencia no pide casilla: la página de pedido avisa que al transferir se aceptan los Términos.
@@ -27,6 +29,9 @@
     solo se muestra la opción de transferencia. -#}
 {%- set totalPago = precios[pago.clave] | conIva -%}
 <div class="pago-opciones">
+  {%- if pago.aviso %}
+  <p class="pago-aviso-previo">{{ pago.aviso | safe }}</p>
+  {%- endif %}
   <div class="pago-transferencia">
     <a href="/pedido.html?servicio={{ pago.clave }}&amp;pago=transferencia" class="{{ pago.clasePrincipal }} pago-btn" data-pago-transferencia data-servicio="{{ pago.nombre }}" data-valor="{{ totalPago }}">Pagar por transferencia</a>
     <p class="pago-nota"><span class="pago-recomendado">Recomendado</span> · te mostramos los datos de la cuenta al instante.</p>

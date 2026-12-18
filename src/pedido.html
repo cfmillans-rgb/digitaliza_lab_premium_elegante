@@ -1,7 +1,7 @@
 ---
 # Página de pedido (/pedido.html): la ven quienes eligen pagar un servicio de precio fijo.
 # - Transferencia: el botón "Pagar por transferencia" (partials/pago-webpay.njk) trae aquí con
-#   ?servicio=landing|renovacion&pago=transferencia. Muestra los datos de la cuenta y pide el comprobante.
+#   ?servicio=landing|renovacion|auditoria&pago=transferencia. Muestra los datos de la cuenta y pide el comprobante.
 # - Webpay: el link abre Webpay en otra pestaña. Se llega aquí con ?servicio=...&pago=webpay desde el
 #   enlace "¿Ya pagaste en Webpay?" (partials/pago-webpay.njk): el pago queda pendiente de confirmación.
 # Datos de la cuenta: pagos.transferencia + empresa.json. No se indexa ni va en el sitemap.
@@ -20,6 +20,13 @@
     netoTxt: (precios.renovacion | clp),
     total: (precios.renovacion | conIva),
     totalTxt: (precios.renovacion | conIva | clp)
+  },
+  auditoria: {
+    nombre: "Auditoría Web Integral",
+    articulo: "la Auditoría Web Integral",
+    netoTxt: (precios.auditoria | clp),
+    total: (precios.auditoria | conIva),
+    totalTxt: (precios.auditoria | conIva | clp)
   }
 } -%}
 {%- set s = servicios.landing -%}
@@ -151,6 +158,7 @@
           <p class="fine">Pégalos en la app de tu banco para agregarnos como destinatario.</p>
         </div>
         <p class="acepta">Al transferir aceptas los <a href="/terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/entrega-y-reembolso.html" target="_blank" rel="noopener">Política de Entrega y Reembolso</a>.</p>
+        <p class="acepta" data-solo-servicio="auditoria" hidden><strong>La Auditoría Web Integral no tiene derecho a retracto</strong>, porque el informe se hace a medida de tu sitio (<a href="/terminos.html#auditoria" target="_blank" rel="noopener">punto 20.7 de los Términos</a>).</p>
         <p class="aviso"><span><strong>Esta es nuestra única cuenta.</strong> Nunca te pediremos transferir a otra cuenta ni a nombre de otra persona.</span></p>
       </section>
 
@@ -195,6 +203,11 @@
           <li><strong>Te escribimos para coordinar</strong> la renovación de tu dominio y hosting.</li>
           <li><strong>Revisamos que tu sitio funcione bien</strong> y siga publicado sin interrupciones.</li>
         </ol>
+        <ol class="sigue" data-solo-servicio="auditoria" hidden>
+          <li><strong>Confirmamos tu pago</strong> y te enviamos tu boleta o factura electrónica.</li>
+          <li><strong>Nos envías la información de tu sitio:</strong> la dirección, tu rubro, el objetivo del sitio, qué quieres mejorar y hasta 8 páginas que te importan. Nunca te pedimos contraseñas.</li>
+          <li><strong>Te entregamos tu informe en PDF en 5 días hábiles</strong>, contados desde que recibimos tu información completa.</li>
+        </ol>
         <p class="small-note">Confirmamos pagos y respondemos de {{ empresa.horario | lower }}. ¿Dudas? Escríbenos por WhatsApp al <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" rel="noopener noreferrer">{{ empresa.whatsappVisible }}</a> o a <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>.</p>
       </section>
 
@@ -207,7 +220,7 @@
   <script>
     (function () {
 
-      /* Servicio y medio de pago vienen en la URL: ?servicio=landing|renovacion&pago=transferencia|webpay */
+      /* Servicio y medio de pago vienen en la URL: ?servicio=landing|renovacion|auditoria&pago=transferencia|webpay */
       var SERVICIOS = {{ servicios | json | safe }};
       var WA = '{{ empresa.whatsapp }}';
       var CORREO = '{{ empresa.email }}';
@@ -229,7 +242,10 @@
       document.title = 'Tu pedido: ' + s.nombre + ' | Digitaliza Lab';
 
       /* Mensajes para avisar el pago (la persona completa sus datos antes de enviar). */
-      var datos = esRenovacion ? ['Nombre o razón social', 'RUT', 'Correo', 'Dominio de mi sitio'] : ['Nombre o razón social', 'RUT', 'Correo'];
+      var esAuditoria = clave === 'auditoria';
+      var datos = ['Nombre o razón social', 'RUT', 'Correo'];
+      if (esRenovacion) datos.push('Dominio de mi sitio');
+      if (esAuditoria) datos.push('Dirección del sitio a auditar');
       var msgWa = medio === 'webpay'
         ? 'Hola, acabo de pagar ' + s.articulo + ' con Webpay (' + s.totalTxt + ').\n\nMi nombre es: ' + (esRenovacion ? '\nDominio de mi sitio: ' : '')
         : 'Hola, hice la transferencia de ' + s.totalTxt + ' por ' + s.articulo + '. Te envío el comprobante.\n\n' + datos.join(': \n') + ': ';
