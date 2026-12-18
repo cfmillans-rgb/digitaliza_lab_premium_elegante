@@ -1,0 +1,22 @@
+{
+  "name": "digitaliza-lab-whatsapp-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agente de WhatsApp de Digitaliza Lab: WhatsApp Cloud API de Meta + IA (Gemini u OpenAI) + SQLite.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "simular": "node scripts/simular-mensaje.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
