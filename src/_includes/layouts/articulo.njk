@@ -77,6 +77,21 @@
       </section>
     </article>
 
+    {#- CTA según el tema del artículo: seguridad y SEO llevan a la Auditoría; el resto, al Sitio Web Informativo.
+        Un artículo puede cambiarlo con `cta: "auditoria"` o `cta: "sitio"` en su ficha. -#}
+    {%- set ctaTipo = cta or ("auditoria" if page.fileSlug in ["seo-local-chile", "certificado-ssl", "ciberseguridad-pymes", "prevencion-ddos"] else "sitio") %}
+    <aside class="cta-articulo" aria-labelledby="cta-articulo-t">
+      {%- if ctaTipo == "auditoria" %}
+      <h2 id="cta-articulo-t">¿Quieres saber cómo está tu sitio?</h2>
+      <p>La Auditoría Web Integral revisa tu portada y hasta 8 páginas más con 40 criterios en 8 áreas, incluidos SEO básico, velocidad y funcionamiento técnico. {{ precios.auditoria | clp }} + IVA (total {{ precios.auditoria | conIva | clp }}).</p>
+      <div class="cta-acciones"><a href="/auditoria-web.html" class="btn-primary btn-sm">Ver la Auditoría Web</a><a href="/#contacto" class="btn-secondary btn-sm">Cuéntanos tu proyecto</a></div>
+      {%- else %}
+      <h2 id="cta-articulo-t">¿Necesitas un sitio web para tu negocio?</h2>
+      <p>El Sitio Web Informativo cuesta {{ precios.landing | clp }} + IVA (total {{ precios.landing | conIva | clp }}) e incluye dominio, hosting, SSL y correo el primer año. Para tiendas, automatizaciones o desarrollos a medida, te enviamos una propuesta.</p>
+      <div class="cta-acciones"><a href="/#servicios" class="btn-primary btn-sm">Ver Sitio Web Informativo</a><a href="/#contacto" class="btn-secondary btn-sm">Cuéntanos tu proyecto</a></div>
+      {%- endif %}
+    </aside>
+
     <section class="related" aria-labelledby="relacionados">
       <h2 id="relacionados">Sigue leyendo</h2>
       <div class="related-grid">{% for r in related %}<a href="{{ r }}.html"><span>Guía</span> {{ articulos[r] }}</a>{% endfor %}</div>

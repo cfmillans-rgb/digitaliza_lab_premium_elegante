@@ -66,4 +66,10 @@
     footer.site a:hover, footer.site button:hover { color: var(--color-text); }
     footer.site button { background: none; border: 0; font: inherit; cursor: pointer; }
     footer.site .legal { font-size: 0.8rem; color: var(--color-text-3); margin: 0.3rem 0; }
-    @media (max-width: 560px) { .nav-links a.link { display: none; } .lead { font-size: 1.1rem; } }
+    @media (max-width: 900px) { .nav-links a.link { display: none; } }
+    @media (max-width: 560px) { .lead { font-size: 1.1rem; } }
+    /* CTA del final de cada artículo (layouts/articulo.njk) */
+    .cta-articulo { margin: 3rem 0 0; padding: 1.75rem; border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); border-radius: 0 16px 16px 0; background: var(--color-bg-subtle); }
+    .cta-articulo h2 { margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--color-text); }
+    .cta-articulo p { margin: 0 0 1.25rem; color: var(--color-text-2); line-height: 1.65; }
+    .cta-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
