@@ -3,8 +3,13 @@
 # Auditoría Web Integral: precio NETO en precios.auditoria (se muestra + IVA y el total con conIva).
 # Sigue la estructura de pagina-web-psicologos.html (hero, qué incluye, precio, pasos, preguntas, cierre).
 #
-# BORRADOR: todo lo que está dentro de pend() o de un bloque con class="pendiente" lo debe completar Cami
-# (qué incluye, plazos, garantía, testimonios y algunas respuestas). No se inventó nada de eso.
+# BORRADOR con dos marcas:
+#  - «Por confirmar» (conf() y .confirmar-bloque): texto tomado del borrador anterior (rama
+#    claude/landing-auditoria-web), que sale del Doc «Auditoría Web Integral: metodología y prompt maestro v1».
+#    Ese Doc NO está aprobado: Cami confirma, corrige o borra cada uno.
+#  - «Pendiente» (pend() y .pendiente-bloque): no hay texto en ninguna parte; lo escribe Cami
+#    (garantía, testimonios). No se inventó nada.
+# Pago: por ahora solo transferencia (sin link de Webpay en pagos.json).
 # Antes de publicar: reemplazar cada pendiente por el texto definitivo, borrar el aviso de borrador
 # (bloque .aviso-borrador) y revisar que terminos.html y entrega-y-reembolso.html tengan las mismas
 # condiciones (AGENTS.md, regla 6).
@@ -13,6 +18,7 @@
 {%- set total = precios.auditoria | conIva -%}
 {%- set ivaMonto = total - neto -%}
 {%- set waDuda = "Hola, tengo una consulta sobre la Auditoría Web Integral" | urlencode -%}
+{%- macro conf(texto) -%}<span class="pendiente confirmar"><span class="pendiente-tag">Por confirmar</span> {{ texto }}</span>{%- endmacro -%}
 {%- macro pend(texto) -%}<span class="pendiente"><span class="pendiente-tag">Pendiente</span> {{ texto }}</span>{%- endmacro -%}
 {#- FAQ: las que tienen pendiente: true se muestran marcadas y NO van al JSON-LD hasta tener respuesta. -#}
 {%- set faqs = [
@@ -20,16 +26,16 @@
     a: "Por transferencia bancaria: al tocar «Pagar por transferencia» te mostramos los datos de la cuenta y cómo enviarnos el comprobante por WhatsApp o correo." },
   { q: "¿Me entregan boleta o factura?",
     a: "Sí. Cuando confirmamos tu pago te enviamos tu boleta o factura electrónica." },
-  { q: "¿Qué partes de mi sitio revisan?", pendiente: true,
-    a: "Cuántas páginas se revisan, quién las elige y si se revisa en celular y computador." },
-  { q: "¿Cuánto se demora el informe y en qué formato llega?", pendiente: true,
-    a: "Plazo de entrega (y desde cuándo corre) y formato del entregable." },
-  { q: "¿Necesitan mis contraseñas o acceso al panel de mi sitio?", pendiente: true,
-    a: "Si la auditoría requiere accesos o se hace solo desde afuera." },
-  { q: "¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?", pendiente: true,
-    a: "Plataformas que se pueden auditar." },
-  { q: "¿Ustedes arreglan lo que encuentren?", pendiente: true,
-    a: "Si la auditoría incluye implementar cambios o si eso se cotiza aparte (en ese caso, enlazar a /#a-medida)." },
+  { q: "¿Necesitan mis contraseñas o acceso al panel?", confirmar: true,
+    a: "No. Revisamos lo mismo que ve cualquier visitante de tu sitio. Nunca te vamos a pedir contraseñas ni accesos." },
+  { q: "¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?", confirmar: true,
+    a: "Sí. Como revisamos el sitio publicado, desde afuera, la auditoría funciona para cualquier plataforma." },
+  { q: "¿Ustedes arreglan lo que encuentren?", confirmar: true,
+    a: "La auditoría no incluye implementar cambios. El informe dice qué cambiar, dónde y cómo, para que lo hagas tú, tu proveedor o, si prefieres, te cotizamos la actualización de tu sitio." },
+  { q: "¿Me garantizan más ventas o salir primero en Google?", confirmar: true,
+    a: "No. Nadie serio puede prometer eso. Lo que sí te entregamos es un diagnóstico con evidencia y un plan de acción ordenado por prioridad." },
+  { q: "¿Qué páginas de mi sitio revisan?", confirmar: true,
+    a: "La portada y hasta 8 páginas internas que tú elijas, por ejemplo contacto, tu servicio principal o tu catálogo. Si no sabes cuáles elegir, te proponemos una lista antes de empezar." },
   { q: "¿Qué pasa si no quedo conforme?", pendiente: true,
     a: "Garantía o política de reembolso de la auditoría (debe coincidir con entrega-y-reembolso.html)." }
 ] -%}
@@ -89,7 +95,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-{%- for f in faqs | rejectattr("pendiente") %}
+{%- for f in faqs | rejectattr("pendiente") | rejectattr("confirmar") %}
         { "@type": "Question", "name": {{ f.q | json | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | striptags | json | safe }} } }{% if not loop.last %},{% endif %}
 {%- endfor %}
       ]
@@ -132,6 +138,10 @@
     details.faq summary::after { content: '+'; color: var(--color-text); font-size: 1.3rem; line-height: 1; }
     details.faq[open] summary::after { content: '–'; }
     details.faq p { color: var(--color-text-2); line-height: 1.7; margin: -0.25rem 0 1rem; }
+    .no-incluye { background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.4rem; margin-top: 2rem; color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; }
+    .no-incluye strong { color: var(--color-text); }
+    .lista li { margin: 0.6rem 0; color: var(--color-text-2); line-height: 1.7; }
+    .lista li strong { color: var(--color-text); }
     .final { text-align: center; padding: 4rem 0 2rem; }
     .final p { color: var(--color-text-2); margin: 0 auto 1.75rem; max-width: 34rem; }
     .final .actions { justify-content: center; }
@@ -143,6 +153,10 @@
     .pendiente-bloque { background: var(--color-bg-subtle); outline: 2px dashed var(--color-accent); border-radius: 16px; padding: 1.25rem 1.4rem; color: var(--color-text-2); line-height: 1.65; }
     .pendiente-bloque strong { color: var(--color-text); }
     .pendiente-bloque ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .confirmar { outline-color: var(--color-text-3); }
+    .confirmar .pendiente-tag, .confirmar-bloque .pendiente-tag { background: var(--color-text); color: var(--color-bg); }
+    .confirmar-bloque { outline: 2px dashed var(--color-text-3); outline-offset: 6px; border-radius: 16px; }
+    .confirmar-bloque > .pendiente-tag { display: inline-block; margin-bottom: 0.75rem; }
     .aviso-borrador { position: sticky; bottom: 0; z-index: 40; text-align: center; font-size: 0.9rem; font-weight: 600; padding: 0.7rem 1rem; }
   </style>
 </head>
@@ -169,12 +183,12 @@
       <header class="hero">
         <p class="eyebrow">Auditoría Web Integral</p>
         <h1>¿Tu sitio web está ayudando a tu negocio? <span>Lo revisamos por ti</span></h1>
-        <p>Si ya tienes sitio, pero no sabes si está haciendo su trabajo, revisamos tu sitio y te decimos qué mejorar para que más visitas te escriban, coticen o compren. {{ pend("Una frase con lo principal que se revisa y qué recibe la persona.") }}</p>
+        <p>Si ya tienes sitio, pero no sabes si está haciendo su trabajo, revisamos tu sitio y te decimos qué mejorar para que más visitas te escriban, coticen o compren. {{ conf("Revisamos tu sitio en celular y computador con 40 criterios en 8 áreas: diseño, navegación, celular, conversión, contenido, SEO básico, velocidad y funcionamiento técnico. Recibes un informe en PDF con tu puntaje, cada hallazgo con su evidencia y un plan de acción ordenado por prioridad.") }}</p>
         <div class="actions">
           <a href="#precio" class="btn-primary">Contratar mi auditoría</a>
           <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ waDuda }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Conversemos por WhatsApp</a>
         </div>
-        <div class="pill-row"><span>{{ neto | clp }} + IVA, pago único</span>{{ pend("Plazo de entrega") }}{{ pend("Tercer atributo: formato del informe, garantía u otro") }}</div>
+        <div class="pill-row"><span>{{ neto | clp }} + IVA, pago único</span>{{ conf("Informe en 5 días hábiles") }}{{ conf("Sin pedirte contraseñas") }}</div>
       </header>
 
       <section class="block" aria-labelledby="t-para-quien">
@@ -190,23 +204,35 @@
       <section class="block" id="incluye" aria-labelledby="t-incluye">
         <p class="eyebrow">Qué incluye</p>
         <h2 class="sec" id="t-incluye">Qué revisamos en tu sitio</h2>
-        <p class="sec-lead">{{ pend("Una frase que explique el alcance: cuántas páginas, en qué dispositivos y cómo se hace la revisión.") }}</p>
-        <div class="pendiente-bloque">
-          <strong><span class="pendiente-tag">Pendiente</span> Las áreas que revisa la auditoría.</strong> Una tarjeta por área, con un título corto y una o dos líneas de qué se mira. Se arman con el mismo formato que «Qué incluye» de la página de psicólogos (3 o 4 por fila). Ejemplos de lo que hay que definir:
-          <ul>
-            <li>Qué áreas o criterios se revisan (y cuántos).</li>
-            <li>Si se revisa en celular y computador.</li>
-            <li>Qué herramientas o mediciones se usan, si se quieren nombrar.</li>
-          </ul>
+        <p class="sec-lead">{{ conf("Revisamos la portada y hasta 8 páginas internas que tú elijas, en celular y en computador. Cada criterio se marca con su evidencia: si algo no se pudo comprobar, el informe lo dice.") }}</p>
+        <div class="confirmar-bloque">
+          <span class="pendiente-tag">Por confirmar · las 8 áreas</span>
+          <div class="grid grid-4">
+            <div class="card"><span class="n">01</span><h3>Diseño e identidad</h3><p>Logo, colores y tipografías coherentes, jerarquía clara, contraste del texto e imágenes nítidas.</p></div>
+            <div class="card"><span class="n">02</span><h3>Navegación</h3><p>Menú claro, enlaces que funcionan y cuántos clics le toma a alguien contactarte, cotizar o comprar.</p></div>
+            <div class="card"><span class="n">03</span><h3>Celular</h3><p>Que nada se salga de la pantalla, que se lea sin zoom y que llamar o escribir por WhatsApp sea un toque.</p></div>
+            <div class="card"><span class="n">04</span><h3>Conversión</h3><p>Botón principal visible, formulario simple, prueba social e información para decidir: precios, plazos y medios de pago.</p></div>
+            <div class="card"><span class="n">05</span><h3>Contenido</h3><p>Que se entienda en segundos qué ofreces y para quién, quién está detrás del negocio y dónde están tus políticas.</p></div>
+            <div class="card"><span class="n">06</span><h3>SEO básico</h3><p>Títulos y descripciones de cada página, encabezados, sitemap, textos alternativos y si Google puede mostrar tu sitio.</p></div>
+            <div class="card"><span class="n">07</span><h3>Velocidad</h3><p>Medición de tu portada en PageSpeed Insights, con fecha y hora, y qué imágenes o archivos la hacen lenta.</p></div>
+            <div class="card"><span class="n">08</span><h3>Funcionamiento técnico</h3><p>HTTPS, errores en la página, imágenes rotas, enlaces a WhatsApp, mapas y redes, y cómo se ve tu sitio al compartirlo.</p></div>
+          </div>
         </div>
       </section>
 
       <section class="block" aria-labelledby="t-recibes">
         <div class="narrow">
           <p class="eyebrow">Qué recibes</p>
-          <h2 class="sec" id="t-recibes">El resultado de la auditoría</h2>
-          <div class="pendiente-bloque">
-            <strong><span class="pendiente-tag">Pendiente</span> El entregable.</strong> Qué recibe la persona al final y en qué formato (informe, reunión, video, puntaje, plan de acción…). Lista corta, una línea por punto.
+          <h2 class="sec" id="t-recibes">{{ conf("Un informe en PDF que puedes usar de inmediato") }}</h2>
+          <div class="confirmar-bloque">
+            <span class="pendiente-tag">Por confirmar · el entregable</span>
+            <ul class="lista">
+              <li><strong>Tu puntaje de 0 a 100,</strong> general y para cada una de las 8 áreas.</li>
+              <li><strong>Hasta 15 hallazgos con evidencia:</strong> la página, una captura, qué pasa, por qué le importa a tu negocio y qué cambiar, dónde y cómo.</li>
+              <li><strong>Lo que ya funciona bien,</strong> para que no lo toques.</li>
+              <li><strong>Un plan de acción priorizado,</strong> que parte por las 5 acciones que más ayudan con menos esfuerzo.</li>
+              <li><strong>Las limitaciones,</strong> dichas con claridad: lo que no se pudo revisar no se inventa.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -216,19 +242,21 @@
           <div>
             <p class="eyebrow">Precio</p>
             <h2 class="sec" id="t-precio">Un pago, sin mensualidades</h2>
-            <p class="sec-lead">Pagas una vez y recibes tu auditoría. {{ pend("Desde cuándo corre el plazo de entrega (por ejemplo, desde el pago confirmado o desde que recibimos tus datos).") }}</p>
-            <div class="pendiente-bloque">
-              <strong><span class="pendiente-tag">Pendiente</span> Qué no incluye.</strong> Lo que queda fuera de la auditoría (por ejemplo, si implementar los cambios se cotiza aparte). Si después se pueden pedir los cambios, enlazar a <a href="/#a-medida" class="enlace">cotizar la actualización del sitio</a>.
+            <p class="sec-lead">Pagas una vez y recibes tu auditoría. {{ conf("El plazo de 5 días hábiles corre desde que el pago está confirmado y tenemos tus datos completos.") }}</p>
+            <div class="no-incluye">
+              <strong>Qué no incluye</strong><br>{{ conf("Implementar los cambios, rediseñar el sitio, reuniones, pruebas de seguridad, enviar formularios o hacer compras de prueba, auditoría SEO avanzada, certificación de accesibilidad y revisión legal.") }} Si después quieres que hagamos los cambios, te <a href="/#a-medida" class="enlace">cotizamos la actualización de tu sitio</a>.
             </div>
           </div>
           <div class="price">
             <div class="amount">{{ neto | clp }} <small>+ IVA</small></div>
             <p class="total">Total {{ total | clp }} con IVA · pago único</p>
             <ul>
-              <li>{{ pend("Qué incluye, punto 1") }}</li>
-              <li>{{ pend("Qué incluye, punto 2") }}</li>
-              <li>{{ pend("Qué incluye, punto 3") }}</li>
-              <li>{{ pend("Entrega en … (plazo)") }}</li>
+              <li>{{ conf("Portada y hasta 8 páginas internas") }}</li>
+              <li>{{ conf("Revisión en celular y computador") }}</li>
+              <li>{{ conf("40 criterios en 8 áreas") }}</li>
+              <li>{{ conf("Medición de velocidad en PageSpeed Insights") }}</li>
+              <li>{{ conf("Informe en PDF con capturas y plan de acción") }}</li>
+              <li>{{ conf("Entrega en 5 días hábiles") }}</li>
               <li>Boleta o factura electrónica</li>
             </ul>
             {% set pago = { clave: "auditoria", nombre: "Auditoría Web Integral", clasePrincipal: "btn-primary", claseSecundaria: "btn-ghost" } %}
@@ -242,9 +270,9 @@
         <h2 class="sec" id="t-proceso">Paso a paso</h2>
         <div class="grid grid-4" style="margin-top:1.5rem">
           <div class="card"><span class="n">PASO 01</span><h3>Pagas tu auditoría</h3><p>Por transferencia. Confirmamos tu pago y te enviamos tu boleta o factura electrónica.</p></div>
-          <div class="card"><span class="n">PASO 02</span><h3>{{ pend("Título") }}</h3><p>{{ pend("Qué datos nos envía la persona y por dónde (formulario, WhatsApp…).") }}</p></div>
-          <div class="card"><span class="n">PASO 03</span><h3>Revisamos tu sitio</h3><p>{{ pend("Cómo se hace la revisión.") }}</p></div>
-          <div class="card"><span class="n">PASO 04</span><h3>Recibes tu auditoría</h3><p>{{ pend("Plazo y forma de entrega.") }}</p></div>
+          <div class="card"><span class="n">PASO 02</span><h3>Completas tus datos</h3><p>{{ conf("Tu rubro, el objetivo de tu sitio, qué quieres mejorar y hasta 8 páginas que te importan, en orden.") }}</p></div>
+          <div class="card"><span class="n">PASO 03</span><h3>Revisamos tu sitio</h3><p>{{ conf("Lo recorremos en celular y computador, medimos su velocidad y anotamos la evidencia de cada criterio.") }}</p></div>
+          <div class="card"><span class="n">PASO 04</span><h3>Recibes tu auditoría</h3><p>{{ conf("En 5 días hábiles te llega el PDF con tu puntaje, los hallazgos y el plan de acción.") }}</p></div>
         </div>
       </section>
 
@@ -273,7 +301,7 @@
           <p class="eyebrow">Preguntas frecuentes</p>
           <h2 class="sec" id="t-faq">Antes de pedir tu auditoría</h2>
           {%- for f in faqs %}
-          <details class="faq"{% if f.pendiente %} open{% endif %}><summary>{{ f.q }}</summary><p>{% if f.pendiente %}{{ pend("Respuesta: " + f.a) }}{% else %}{{ f.a }}{% endif %}</p></details>
+          <details class="faq"{% if f.pendiente or f.confirmar %} open{% endif %}><summary>{{ f.q }}</summary><p>{% if f.pendiente %}{{ pend("Respuesta: " + f.a) }}{% elif f.confirmar %}{{ conf(f.a) }}{% else %}{{ f.a }}{% endif %}</p></details>
           {%- endfor %}
         </div>
       </section>
@@ -291,7 +319,7 @@
 
   {% include "partials/footer-simple.njk" %}
 
-  <div class="aviso-borrador bloque-negro" role="note" data-aviso-borrador>Borrador para revisión: quedan <span data-n-pendientes>varios</span> puntos marcados «Pendiente». No publicar hasta completarlos.</div>
+  <div class="aviso-borrador bloque-negro" role="note" data-aviso-borrador>Borrador para revisión: quedan <span data-n-pendientes>varios</span> puntos marcados «Por confirmar» o «Pendiente». No publicar hasta completarlos.</div>
 
   <script>
     (function () {
