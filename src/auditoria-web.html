@@ -1,0 +1,264 @@
+---
+# Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json).
+# Los datos marcados con class="dato" salen de la metodología borrador del 12 de diciembre: confírmalos antes de publicar.
+---
+{%- set neto = (precios.auditoriaTotal / (1 + precios.iva)) | round -%}
+{%- set ivaMonto = precios.auditoriaTotal - neto -%}
+{%- set waPedir = "Hola, quiero pedir la Auditoría Web Integral para mi sitio: " | urlencode -%}
+{%- set waDuda = "Hola, tengo una consulta sobre la Auditoría Web Integral" | urlencode -%}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "partials/consent.njk" %}
+  <title>Auditoría Web Integral para pymes en Chile | Digitaliza Lab</title>
+  <meta name="description" content="Revisamos tu sitio web en celular y computador: diseño, navegación, conversión, SEO básico, velocidad y funcionamiento. Informe en PDF con plan de acción. {{ precios.auditoriaTotal | clp }} IVA incluido.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://digitalizalab.cl/auditoria-web.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digitaliza Lab">
+  <meta property="og:title" content="Auditoría Web Integral para pymes en Chile">
+  <meta property="og:description" content="Descubre qué está frenando a tu sitio web. Informe en PDF con puntaje, hallazgos y plan de acción.">
+  <meta property="og:url" content="https://digitalizalab.cl/auditoria-web.html">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://digitalizalab.cl/" },
+        { "@type": "ListItem", "position": 2, "name": "Auditoría Web Integral", "item": "https://digitalizalab.cl/auditoria-web.html" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Auditoría Web Integral",
+      "serviceType": "Auditoría de sitio web",
+      "areaServed": { "@type": "Country", "name": "Chile" },
+      "provider": { "@id": "https://digitalizalab.cl/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "{{ precios.auditoriaTotal }}",
+        "priceCurrency": "CLP",
+        "url": "https://digitalizalab.cl/auditoria-web.html",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "{{ precios.auditoriaTotal }}",
+          "priceCurrency": "CLP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Necesitan mis contraseñas o acceso al panel?", "acceptedAnswer": { "@type": "Answer", "text": "No. Revisamos lo mismo que ve cualquier visitante de tu sitio. Nunca te vamos a pedir contraseñas ni accesos." } },
+        { "@type": "Question", "name": "¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Como revisamos el sitio publicado, desde afuera, la auditoría funciona para cualquier plataforma." } },
+        { "@type": "Question", "name": "¿Ustedes arreglan lo que encuentren?", "acceptedAnswer": { "@type": "Answer", "text": "La auditoría no incluye implementar cambios. El informe dice qué cambiar, dónde y cómo, para que lo hagas tú, tu proveedor o, si prefieres, te cotizamos la actualización de tu sitio." } },
+        { "@type": "Question", "name": "¿Me garantizan más ventas o salir primero en Google?", "acceptedAnswer": { "@type": "Answer", "text": "No. Nadie serio puede prometer eso. Lo que sí te entregamos es un diagnóstico con evidencia y un plan de acción ordenado por prioridad." } },
+        { "@type": "Question", "name": "¿Qué páginas de mi sitio revisan?", "acceptedAnswer": { "@type": "Answer", "text": "La portada y hasta 8 páginas internas que tú elijas, por ejemplo contacto, tu servicio principal o tu catálogo. Si no sabes cuáles elegir, te proponemos una lista antes de empezar." } },
+        { "@type": "Question", "name": "¿Me entregan boleta o factura?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Al pedir la auditoría nos indicas si necesitas boleta o factura y sus datos." } }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+{% include "partials/estilos-articulo.css" %}
+    main.lp { padding: 6.5rem 1.25rem 2rem; }
+    .wrap { max-width: 68rem; margin: 0 auto; }
+    .narrow { max-width: 46rem; margin: 0 auto; }
+    .hero { padding: 2.5rem 0 3rem; }
+    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; color: var(--color-text); margin: 0 0 1.25rem; max-width: 48rem; }
+    .hero p { font-size: 1.15rem; line-height: 1.6; color: var(--color-text-2); max-width: 42rem; margin: 0 0 1.75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.75rem; font-size: 0.9rem; color: var(--color-text-2); }
+    .pill-row span::before { content: '✓ '; color: var(--color-success); }
+    section.block { padding: 3.5rem 0; border-top: 1px solid var(--color-border); }
+    .eyebrow { font-size: 0.95rem; font-weight: 600; color: var(--color-text-2); margin: 0 0 0.75rem; }
+    h2.sec { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 600; letter-spacing: -0.025em; color: var(--color-text); line-height: 1.15; margin: 0 0 1rem; }
+    .sec-lead { color: var(--color-text-2); font-size: 1.05rem; line-height: 1.7; max-width: 44rem; margin: 0 0 2rem; }
+    .grid { display: grid; gap: 1rem; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.4rem; }
+    .card h3 { color: var(--color-text); font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
+    .card p { color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; margin: 0; }
+    .card .n { font-size: 0.85rem; font-weight: 600; color: var(--color-text-3); margin-bottom: 0.6rem; display: block; }
+    .lista li { margin: 0.6rem 0; color: var(--color-text-2); line-height: 1.7; }
+    .lista li strong { color: var(--color-text); }
+    .price { border: 1.5px solid var(--color-accent); background: var(--color-surface); border-radius: 16px; padding: 1.75rem; }
+    .price .amount { font-size: 2.8rem; font-weight: 600; color: var(--color-text); letter-spacing: -0.035em; }
+    .price .amount small { font-size: 1rem; color: var(--color-text); font-weight: 600; }
+    .price .total { color: var(--color-text-2); font-size: 0.9rem; margin: 0.2rem 0 1.25rem; }
+    .price ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .price li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; color: var(--color-text-2); font-size: 0.95rem; }
+    .price li::before { content: '✓'; position: absolute; left: 0; color: var(--color-text); }
+    .price .nota { color: var(--color-text-3); font-size: 0.85rem; line-height: 1.6; margin: 1rem 0 0; }
+    .no-incluye { background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.4rem; margin-top: 2rem; }
+    .no-incluye h3 { color: var(--color-text); font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; }
+    .no-incluye p { color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; margin: 0; }
+    details.faq { border-bottom: 1px solid var(--color-border); }
+    details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 500; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; color: var(--color-text); font-size: 1.3rem; line-height: 1; }
+    details.faq[open] summary::after { content: '–'; }
+    details.faq p { color: var(--color-text-2); line-height: 1.7; margin: -0.25rem 0 1rem; }
+    .final { text-align: center; padding: 4rem 0 2rem; }
+    .final p { color: var(--color-text-2); margin: 0 auto 1.75rem; max-width: 34rem; }
+    .final .actions { justify-content: center; }
+  </style>
+</head>
+<body>
+  <nav id="mainNav" class="nav bloque-negro" aria-label="Principal">
+    <div class="nav-inner">
+      <a href="/" class="brand" aria-label="Inicio Digitaliza Lab">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
+        <span>Digitaliza <em>Lab</em></span>
+      </a>
+      <div class="nav-links">
+        <a class="link" href="#que-revisamos">Qué revisamos</a>
+        <a class="link" href="#precio">Precio</a>
+        <a class="link" href="#preguntas">Preguntas</a>
+        <a href="#precio" class="btn-primary btn-sm">Pedir auditoría</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="lp" id="main-content">
+    <div class="wrap">
+      <nav aria-label="Ruta de navegación"><ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-hidden="true">→</li><li aria-current="page">Auditoría Web Integral</li></ol></nav>
+
+      <header class="hero">
+        <p class="eyebrow">Auditoría Web Integral</p>
+        <h1>Descubre qué está frenando a tu sitio web</h1>
+        <p>Revisamos tu sitio en celular y computador con <span class="dato">40 criterios en 8 áreas</span>: diseño, navegación, celular, conversión, contenido, SEO básico, velocidad y funcionamiento técnico. Recibes un informe en PDF con tu puntaje, cada hallazgo con su evidencia y un plan de acción ordenado por prioridad.</p>
+        <div class="actions">
+          <a href="#precio" class="btn-primary">Pedir mi auditoría</a>
+          <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Agendar asesoría gratuita</a>
+        </div>
+        <div class="pill-row"><span>{{ precios.auditoriaTotal | clp }} IVA incluido</span><span>Informe en <span class="dato">5 días hábiles</span></span><span>Sin pedirte contraseñas</span></div>
+      </header>
+
+      <section class="block" aria-labelledby="t-para-quien">
+        <p class="eyebrow">Para quién es</p>
+        <h2 class="sec" id="t-para-quien">Para pymes que ya tienen sitio y quieren saber si está haciendo su trabajo</h2>
+        <div class="grid grid-3" style="margin-top:1.5rem">
+          <div class="card"><h3>Tienes visitas, pero pocas consultas</h3><p>La gente entra a tu sitio y no escribe, no cotiza ni compra. La auditoría muestra dónde se pierden y qué cambiar primero.</p></div>
+          <div class="card"><h3>Vas a invertir en publicidad</h3><p>Antes de pagar anuncios que lleven gente a tu sitio, conviene saber si tu sitio está listo para recibirla.</p></div>
+          <div class="card"><h3>Quieres una segunda opinión</h3><p>Alguien te hizo el sitio y no sabes si está bien hecho. Te damos una revisión ordenada, con evidencia y en lenguaje simple.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="que-revisamos" aria-labelledby="t-revisamos">
+        <p class="eyebrow">Qué revisamos</p>
+        <h2 class="sec" id="t-revisamos">8 áreas, <span class="dato">5 criterios en cada una</span></h2>
+        <p class="sec-lead">Revisamos la portada y <span class="dato">hasta 8 páginas internas</span> que tú elijas, en celular y en computador. Cada criterio se marca con su evidencia: si algo no se pudo comprobar, el informe lo dice.</p>
+        <div class="grid grid-4">
+          <div class="card"><span class="n">01</span><h3>Diseño e identidad</h3><p>Logo, colores y tipografías coherentes, jerarquía clara, contraste del texto e imágenes nítidas.</p></div>
+          <div class="card"><span class="n">02</span><h3>Navegación</h3><p>Menú claro, enlaces que funcionan y cuántos clics le toma a alguien contactarte, cotizar o comprar.</p></div>
+          <div class="card"><span class="n">03</span><h3>Celular</h3><p>Que nada se salga de la pantalla, que se lea sin zoom y que llamar o escribir por WhatsApp sea un toque.</p></div>
+          <div class="card"><span class="n">04</span><h3>Conversión</h3><p>Botón principal visible, formulario simple, prueba social e información para decidir: precios, plazos y medios de pago.</p></div>
+          <div class="card"><span class="n">05</span><h3>Contenido</h3><p>Que se entienda en segundos qué ofreces y para quién, quién está detrás del negocio y dónde están tus políticas.</p></div>
+          <div class="card"><span class="n">06</span><h3>SEO básico</h3><p>Títulos y descripciones de cada página, encabezados, sitemap, textos alternativos y si Google puede mostrar tu sitio.</p></div>
+          <div class="card"><span class="n">07</span><h3>Velocidad</h3><p>Medición de tu portada en PageSpeed Insights, con fecha y hora, y qué imágenes o archivos la hacen lenta.</p></div>
+          <div class="card"><span class="n">08</span><h3>Funcionamiento técnico</h3><p>HTTPS, errores en la página, imágenes rotas, enlaces a WhatsApp, mapas y redes, y cómo se ve tu sitio al compartirlo.</p></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-recibes">
+        <div class="narrow">
+          <p class="eyebrow">Qué recibes</p>
+          <h2 class="sec" id="t-recibes">Un informe en PDF que puedes usar de inmediato</h2>
+          <ul class="lista">
+            <li><strong>Tu puntaje de 0 a 100,</strong> general y para cada una de las 8 áreas.</li>
+            <li><strong><span class="dato">Hasta 15 hallazgos</span> con evidencia:</strong> la página, una captura, qué pasa, por qué le importa a tu negocio y qué cambiar, dónde y cómo.</li>
+            <li><strong>Lo que ya funciona bien,</strong> para que no lo toques.</li>
+            <li><strong>Un plan de acción priorizado,</strong> que parte por las 5 acciones que más ayudan con menos esfuerzo.</li>
+            <li><strong>Las limitaciones,</strong> dichas con claridad: lo que no se pudo revisar no se inventa.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="precio" aria-labelledby="t-precio">
+        <div class="grid grid-2" style="align-items:start; gap:2rem;">
+          <div>
+            <p class="eyebrow">Precio</p>
+            <h2 class="sec" id="t-precio">Un pago, un informe completo</h2>
+            <p class="sec-lead">Sin mensualidades ni costos escondidos. El plazo de <span class="dato">5 días hábiles</span> corre desde que el pago está confirmado y tenemos tus datos completos.</p>
+            <div class="no-incluye">
+              <h3>Qué no incluye</h3>
+              <p><span class="dato">Implementar los cambios, rediseñar el sitio, reuniones, pruebas de seguridad, enviar formularios o hacer compras de prueba, auditoría SEO avanzada, certificación de accesibilidad y revisión legal.</span> Si después quieres que hagamos los cambios, te <a href="/#a-medida" class="enlace">cotizamos la actualización de tu sitio</a>.</p>
+            </div>
+          </div>
+          <div class="price">
+            <div class="amount">{{ precios.auditoriaTotal | clp }} <small>IVA incluido</small></div>
+            <p class="total">{{ neto | clp }} + IVA ({{ ivaMonto | clp }}) · pago único</p>
+            <ul>
+              <li>Portada y <span class="dato">hasta 8 páginas internas</span></li>
+              <li>Revisión en celular y computador</li>
+              <li><span class="dato">40 criterios en 8 áreas</span></li>
+              <li>Medición de velocidad en PageSpeed Insights</li>
+              <li>Informe en PDF con capturas y plan de acción</li>
+              <li>Entrega en <span class="dato">5 días hábiles</span></li>
+              <li>Boleta o factura</li>
+            </ul>
+            <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ waPedir }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Pedir mi auditoría por WhatsApp</a>
+            <p class="nota">Te respondemos en horario hábil con los datos para pagar y un formulario corto: tu sitio, tu rubro, qué quieres mejorar y qué páginas revisar. Nunca te pediremos contraseñas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="t-proceso">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2 class="sec" id="t-proceso">Cuatro pasos</h2>
+        <div class="grid grid-4" style="margin-top:1.5rem">
+          <div class="card"><span class="n">PASO 01</span><h3>Nos escribes</h3><p>Por WhatsApp nos cuentas qué sitio quieres revisar y resolvemos tus dudas.</p></div>
+          <div class="card"><span class="n">PASO 02</span><h3>Pagas y completas tus datos</h3><p>Tu rubro, el objetivo de tu sitio, qué quieres mejorar y <span class="dato">hasta 8 páginas</span> que te importan, en orden.</p></div>
+          <div class="card"><span class="n">PASO 03</span><h3>Revisamos tu sitio</h3><p>Lo recorremos en celular y computador, medimos su velocidad y anotamos la evidencia de cada criterio.</p></div>
+          <div class="card"><span class="n">PASO 04</span><h3>Recibes tu informe</h3><p>En <span class="dato">5 días hábiles</span> te llega el PDF con tu puntaje, los hallazgos y el plan de acción.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="preguntas" aria-labelledby="t-faq">
+        <div class="narrow">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="sec" id="t-faq">Antes de pedir tu auditoría</h2>
+          <details class="faq"><summary>¿Necesitan mis contraseñas o acceso al panel?</summary><p>No. Revisamos lo mismo que ve cualquier visitante de tu sitio. Nunca te vamos a pedir contraseñas ni accesos.</p></details>
+          <details class="faq"><summary>¿Sirve si mi sitio está hecho en WordPress, Wix, Shopify u otra plataforma?</summary><p>Sí. Como revisamos el sitio publicado, desde afuera, la auditoría funciona para cualquier plataforma.</p></details>
+          <details class="faq"><summary>¿Ustedes arreglan lo que encuentren?</summary><p>La auditoría no incluye implementar cambios. El informe dice qué cambiar, dónde y cómo, para que lo hagas tú, tu proveedor o, si prefieres, te <a href="/#a-medida" class="enlace">cotizamos la actualización de tu sitio</a>.</p></details>
+          <details class="faq"><summary>¿Me garantizan más ventas o salir primero en Google?</summary><p>No. Nadie serio puede prometer eso. Lo que sí te entregamos es un diagnóstico con evidencia y un plan de acción ordenado por prioridad.</p></details>
+          <details class="faq"><summary>¿Qué páginas de mi sitio revisan?</summary><p>La portada y <span class="dato">hasta 8 páginas internas</span> que tú elijas, por ejemplo contacto, tu servicio principal o tu catálogo. Si no sabes cuáles elegir, te proponemos una lista antes de empezar.</p></details>
+          <details class="faq"><summary>¿Me entregan boleta o factura?</summary><p>Sí. Al pedir la auditoría nos indicas si necesitas boleta o factura y sus datos.</p></details>
+        </div>
+      </section>
+
+      <section class="final" aria-labelledby="t-final">
+        <h2 class="sec" id="t-final">¿No sabes si la necesitas?</h2>
+        <p>Agenda una asesoría gratuita de {{ empresa.asesoriaDuracion }} por videollamada y vemos juntos si tu sitio necesita una auditoría o algo distinto.</p>
+        <div class="actions">
+          <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Agendar asesoría gratuita</a>
+          <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ waDuda }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Escríbenos por WhatsApp</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {% include "partials/footer-simple.njk" %}
+
+  <script>
+    (function () {
+      var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
