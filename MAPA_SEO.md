@@ -46,9 +46,9 @@ Si se crean, cada una debe enlazar a sus proyectos, a los artículos relacionado
 
 | Página | Tipos |
 | --- | --- |
-| Portada | WebSite, WebPage, ProfessionalService/Organization (con `OfferCatalog`: Sitio Web Informativo, Pack Web Sercotec, Auditoría), FAQPage (13 preguntas, las mismas que se ven). |
+| Portada | WebSite, WebPage, Organization (con `OfferCatalog`: Sitio Web Informativo, Pack Web Sercotec, Auditoría), FAQPage (13 preguntas, las mismas que se ven). |
 | Auditoría | BreadcrumbList, Service con Offer, FAQPage. |
 | Artículos | BreadcrumbList, BlogPosting (autor: Equipo Digitaliza Lab). |
 | Blog | WebSite, WebPage, Blog, BreadcrumbList. |
 
-Sin reseñas, estrellas ni valoraciones. La dirección del JSON-LD es la de `empresa.json`, la misma que se muestra en el pie; ver pendiente sobre si es un lugar de atención.
+Sin reseñas, estrellas ni valoraciones. La dirección del JSON-LD es la de `empresa.json`, la misma que se muestra en el pie; es un domicilio de empresa (oficina virtual) sin atención de público, por eso no se declara `LocalBusiness`, ni horario, ni rango de precios.

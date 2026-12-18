@@ -10,7 +10,7 @@
 | 2 | Errores de consola | **Pasa** | Playwright en portada (375 px y 1366 px), recorriendo toda la página: 0 errores. |
 | 3 | Rutas | **Pasa** | Las 20 páginas HTML existen; ninguna URL cambió de nombre. `/sercotec` y `/onboarding` siguen resolviendo. |
 | 4a | Enlaces internos y anclas | **Pasa** | Script sobre `_site/`: todos los `href` internos y sus `#ancla` existen. |
-| 4b | Enlaces externos | **No se pudo ejecutar** | La red de este entorno bloquea los dominios externos (sitios de clientes, demos, Webpay, Google). Revisar a mano. Hay una URL sospechosa en `blog/certificado-ssl.html`: `https://blog.google/security/https-by-defau/`. |
+| 4b | Enlaces externos | **No se pudo ejecutar** | La red de este entorno bloquea los dominios externos (sitios de clientes, demos, Webpay, Google). Revisar a mano. La URL `https://blog.google/security/https-by-defau/` de `blog/certificado-ssl.html` parecía cortada, pero es la dirección real del anuncio de Google (28-10-2025): así la indexan los buscadores. |
 | 5 | Formularios (sin envíos reales) | **Pasa** | `window.open` interceptado: con campos vacíos marca `aria-invalid`, muestra el error y lleva el foco; completo, arma el mensaje (incluye «¿Qué necesitas?») hacia `wa.me/56982867164` y muestra los respaldos de WhatsApp y correo. El formulario de Sercotec no se modificó. |
 | 6 | WhatsApp | **Pasa** | Los enlaces `.js-wa-link` abren `wa.me` con su mensaje y envían `click_whatsapp`. |
 | 7 | Flujo de compra sin pagar | **Pasa** | Sin marcar la casilla de Términos, Webpay no se abre, aparece el aviso y no se envía `begin_checkout`. Los links de Webpay (`438662`, `438665`, `452134`) no cambiaron. «Pagar por transferencia» lleva a `/pedido.html?servicio=landing&pago=transferencia`, que muestra la cuenta. No se abrió Webpay ni se hizo ningún pago. |
@@ -41,13 +41,13 @@ Lighthouse 12, móvil simulado (4G lento, CPU ×4), dos corridas iguales. Servid
 
 ## Pendientes para revisión humana
 
-1. **Testimonio de Alex**: dice «los clientes ahora me encuentran directo por Google». No se editó (AGENTS.md prohíbe editar testimonios), pero conviene confirmar que sigue siendo cierto.
-2. **Marcas**: confirmar «Visión Inspección · Mantenciones» (el portafolio dice «Video inspección de tuberías») y quién es «Nicolás Plaza · Fotografía» (el testimonio de Nicolás es de Visión Inspección; Johan Alegría no está en la fila).
-3. **Autorización** de testimonios, marcas y capturas de proyectos: no hay registro en el repositorio.
+1. ~~**Testimonio de Alex**~~ — confirmado por Cami (18-12-2026): es correcto.
+2. ~~**Marcas**~~ — confirmadas por Cami (18-12-2026). Detalle original: confirmar «Visión Inspección · Mantenciones» (el portafolio dice «Video inspección de tuberías») y quién es «Nicolás Plaza · Fotografía» (el testimonio de Nicolás es de Visión Inspección; Johan Alegría no está en la fila).
+3. ~~**Autorización** de testimonios y marcas~~ — Cami confirma que están ok (18-12-2026).
 4. **Tecnologías de cada proyecto**: no se publicaron porque no hay información verificable. Si quieren mostrarlas, indicar cuáles se usaron.
-5. **Dirección en el JSON-LD**: la portada declara `ProfessionalService`/`LocalBusiness` con la dirección de `empresa.json`. Si esa oficina no atiende público, conviene dejar solo `Organization` y la dirección como domicilio legal.
-6. **URL de fuente cortada** en `blog/certificado-ssl.html` (`https-by-defau/`).
-7. **Anuncios de Meta** que llevan a la portada con mensaje de precio (`web-99990-dic2026`): el hero ya no muestra el precio en grande. Recomendación: que esos anuncios apunten a `https://digitalizalab.cl/?utm_…#servicios`.
+5. ~~**Dirección en el JSON-LD**~~ — **resuelto**: es domicilio de empresa (oficina virtual), sin atención de público. La portada ahora declara solo `Organization`, con la dirección como domicilio (`PostalAddress`) y sin `openingHours` ni `priceRange`. Si se crea un Perfil de Empresa en Google, que sea de área de servicio y sin dirección visible.
+6. ~~**URL de fuente cortada**~~ — **resuelto**: `https://blog.google/security/https-by-defau/` es la dirección real del anuncio (Google la publicó así). Se mantuvo y se agregó la fecha (28 de octubre de 2025) al título de la fuente. No se pudo abrir desde este entorno; conviene darle un clic.
+7. ~~**Anuncios de Meta**~~ — Cami decide no cambiarlos. Detalle original: que llevan a la portada con mensaje de precio (`web-99990-dic2026`): el hero ya no muestra el precio en grande. Recomendación: que esos anuncios apunten a `https://digitalizalab.cl/?utm_…#servicios`.
 8. **Páginas de servicio nuevas** (tiendas online, automatización, desarrollo a medida): propuestas en `MAPA_SEO.md`; se crean cuando haya casos reales.
 
 ## Requiere herramientas externas
