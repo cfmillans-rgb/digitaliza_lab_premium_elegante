@@ -180,7 +180,7 @@ Con la Cloud API no hay bandeja de entrada como la de la app: para conversar a m
 ## 5. Cambiar la IA o el texto del bot
 
 - **IA:** cambia `AI_PROVIDER` a `gemini` u `openai` (con su clave) y reinicia. El modelo se cambia con `GEMINI_MODEL` u `OPENAI_MODEL`.
-- **Texto e información:** edita `prompts/systemPrompt.txt`. Si cambian el precio, el plazo, el link de Webpay o los datos de la cuenta en el sitio (`src/_data/precios.json`, `pagos.json`, `empresa.json` y `terminos.html`), cámbialos aquí también: el bot no los lee del sitio.
+- **Texto e información:** edita `prompts/systemPrompt.txt`. Tiene los servicios, precios, plazos, links de pago, cuenta para transferir, reembolsos y asesoría tal como están en el sitio. Si cambian en el sitio (`src/_data/precios.json`, `pagos.json`, `empresa.json`, `terminos.html` o `entrega-y-reembolso.html`), cámbialos aquí también: el bot no los lee del sitio.
 - La etiqueta `[DERIVAR_HUMANO]` debe seguir escrita igual en el prompt, porque el código la busca así.
 
 ## Seguridad
