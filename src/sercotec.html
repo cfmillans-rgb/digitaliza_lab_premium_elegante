@@ -251,16 +251,15 @@
             </div>
             <div class="field">
               <label for="scPresupuesto"><span class="n">4</span>¿Cuál es tu presupuesto estimado?</label>
-              <select id="scPresupuesto">
-                <option value="">Selecciona tu presupuesto</option>
-                <option>{{ precios.sercotec | clp }} + IVA (Pack Web)</option>
-                <option>Más que eso, para algo más completo</option>
-                <option>Aún no lo sé</option>
-              </select>
+              <input type="text" id="scPresupuesto" placeholder="Escribe el monto que tienes pensado">
             </div>
             <div class="field">
-              <label for="scNegocio"><span class="n">5</span>Cuéntanos sobre tu negocio y qué necesitas</label>
-              <textarea id="scNegocio" rows="5" aria-describedby="scNegocioAyuda" placeholder="Por ejemplo: tengo una pastelería en Talca y quiero una página para mostrar mis tortas y recibir pedidos."></textarea>
+              <label for="scRubro"><span class="n">5</span>¿Cuál es el rubro de tu negocio?</label>
+              <input type="text" id="scRubro" placeholder="Por ejemplo: pastelería, peluquería, taller mecánico">
+            </div>
+            <div class="field">
+              <label for="scNegocio"><span class="n">6</span>¿Qué necesitas o te gustaría desarrollar?</label>
+              <textarea id="scNegocio" rows="5" aria-describedby="scNegocioAyuda" placeholder="Por ejemplo: una página para mostrar mis tortas y recibir pedidos por WhatsApp."></textarea>
               <p class="field-hint" id="scNegocioAyuda">Mientras más nos cuentes, mejor podremos entender lo que necesitas.</p>
             </div>
           </div>
@@ -305,7 +304,7 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var nombre = valor('scNombre'), contacto = valor('scContacto'), programa = valor('scPrograma');
-        var presupuesto = valor('scPresupuesto'), negocio = valor('scNegocio');
+        var presupuesto = valor('scPresupuesto'), rubro = valor('scRubro'), negocio = valor('scNegocio');
         var faltan = [];
         if (!nombre) faltan.push('tu nombre');
         if (!contacto) faltan.push('tu teléfono o correo');
@@ -321,8 +320,9 @@
           '• Programa adjudicado: ' + programa,
           '• Presupuesto estimado: ' + (presupuesto || 'Por conversar'),
           '',
-          'Sobre mi negocio y lo que necesito:',
-          negocio || '(Lo conversamos por aquí)',
+          'Sobre mi negocio:',
+          '• Rubro: ' + (rubro || 'Por conversar'),
+          '• ¿Qué necesito o me gustaría desarrollar? ' + (negocio || 'Lo conversamos por aquí'),
           '',
           'Quedo atento/a. ¡Muchas gracias!'
         ].join('\n');
