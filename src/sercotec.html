@@ -130,24 +130,17 @@
     .pasos strong { display: block; color: var(--color-text); font-size: 1.02rem; font-weight: 600; margin-bottom: 0.2rem; }
     .callout-pago { margin-top: 1.25rem; background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 14px; padding: 1.1rem 1.25rem; color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; }
     .callout-pago strong { color: var(--color-text); }
-    .form-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.6rem; max-width: 46rem; }
+    .form-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 1.6rem; max-width: 36rem; }
     .form-grid { display: grid; gap: 1rem; }
-    @media (min-width: 640px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
     .field label, .field legend { display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; padding: 0; }
     .field label .n, .field legend .n { color: var(--color-text-3); margin-right: 0.35rem; }
-    .field input[type=text], .field input[type=date], .field select { width: 100%; box-sizing: border-box; background: var(--color-field); border: 1px solid var(--color-border-input); border-radius: 12px; padding: 0.8rem 0.95rem; color: var(--color-text); font: inherit; font-size: 1rem; }
-    .field input:focus, .field select:focus { border-color: var(--color-text); }
-    .field fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-    .checks { display: grid; gap: 0.55rem; }
-    @media (min-width: 640px) { .checks { grid-template-columns: 1fr 1fr; } }
-    .checks label { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; font-weight: 400; color: var(--color-text-2); margin: 0; cursor: pointer; background: var(--color-field); border: 1px solid var(--color-border); border-radius: 12px; padding: 0.7rem 0.8rem; }
-    .checks input { width: 1.05rem; height: 1.05rem; margin: 0.15rem 0 0; accent-color: var(--color-accent); flex-shrink: 0; }
+    .field input[type=text], .field select, .field textarea { width: 100%; box-sizing: border-box; background: var(--color-field); border: 1px solid var(--color-border-input); border-radius: 12px; padding: 0.8rem 0.95rem; color: var(--color-text); font: inherit; font-size: 1rem; }
+    .field textarea { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--color-text); }
     .form-card button { margin-top: 1.25rem; width: 100%; justify-content: center; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.95rem; padding: 0.95rem 1.4rem; }
     .form-feedback { margin: 0.8rem 0 0; min-height: 1.2rem; font-size: 0.88rem; font-weight: 600; color: var(--color-text); text-align: center; }
     .form-hint { margin: 0.8rem 0 0; font-size: 0.8rem; color: var(--color-text-3); text-align: center; line-height: 1.5; }
-    .form-grid.two { align-items: end; }
-    .form-grid .full { grid-column: 1 / -1; }
-    .field-hint { margin: -0.35rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-text-3); }
+    .field-hint { margin: 0.45rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-text-3); }
     details.faq { border-bottom: 1px solid var(--color-border); }
     details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 500; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
     details.faq summary::-webkit-details-marker { display: none; }
@@ -233,22 +226,22 @@
 
       <section class="block" id="cotizar" aria-labelledby="t-cotizar">
         <p class="eyebrow">Pide tu cotización</p>
-        <h2 class="sec" id="t-cotizar">Tres datos y te respondemos en 24 horas hábiles</h2>
-        <p class="sec-lead">El formulario abre WhatsApp con tu mensaje listo para enviar.</p>
+        <h2 class="sec" id="t-cotizar">Cuéntanos sobre tu proyecto y preparemos tu cotización</h2>
+        <p class="sec-lead">Te contactaremos por WhatsApp o correo para conocer lo que necesitas y enviarte una propuesta.</p>
         <form id="formSercotec" class="form-card" novalidate>
-          <div class="form-grid two">
+          <div class="form-grid">
             <div class="field">
-              <label for="scNombre">Nombre</label>
+              <label for="scNombre"><span class="n">1</span>¿Cómo te llamas?</label>
               <input type="text" id="scNombre" autocomplete="name" placeholder="Carolina Reyes" required aria-required="true">
             </div>
             <div class="field">
-              <label for="scContacto">WhatsApp o correo</label>
-              <input type="text" id="scContacto" autocomplete="on" placeholder="+56 9 1234 5678" required aria-required="true">
+              <label for="scContacto"><span class="n">2</span>¿Cuál es tu teléfono o correo?</label>
+              <input type="text" id="scContacto" autocomplete="on" placeholder="+56 9 1234 5678 o tu@correo.cl" required aria-required="true">
             </div>
             <div class="field">
-              <label for="scPrograma"><span class="n">1</span>Programa adjudicado</label>
+              <label for="scPrograma"><span class="n">3</span>¿Qué programa Sercotec te adjudicaste?</label>
               <select id="scPrograma" required aria-required="true">
-                <option value="">Elige tu programa</option>
+                <option value="">Selecciona tu programa</option>
                 <option>Capital Abeja Emprende</option>
                 <option>Capital Semilla Emprende</option>
                 <option>Capital Semilla Modo Empleo</option>
@@ -257,25 +250,23 @@
               </select>
             </div>
             <div class="field">
-              <label for="scFecha"><span class="n">2</span>Fecha límite para presentar la cotización</label>
-              <input type="date" id="scFecha" required aria-required="true" aria-describedby="scFechaAyuda">
+              <label for="scPresupuesto"><span class="n">4</span>¿Cuál es tu presupuesto estimado?</label>
+              <select id="scPresupuesto">
+                <option value="">Selecciona tu presupuesto</option>
+                <option>{{ precios.sercotec | clp }} + IVA (Pack Web)</option>
+                <option>Más que eso, para algo más completo</option>
+                <option>Aún no lo sé</option>
+              </select>
             </div>
-            <p class="field-hint full" id="scFechaAyuda">La fecha nos ayuda a priorizar si tu plazo es corto. Si aún no la sabes, pregúntale a tu asesor(a).</p>
+            <div class="field">
+              <label for="scNegocio"><span class="n">5</span>Cuéntanos sobre tu negocio y qué necesitas</label>
+              <textarea id="scNegocio" rows="5" aria-describedby="scNegocioAyuda" placeholder="Por ejemplo: tengo una pastelería en Talca y quiero una página para mostrar mis tortas y recibir pedidos."></textarea>
+              <p class="field-hint" id="scNegocioAyuda">Mientras más nos cuentes, mejor podremos entender lo que necesitas.</p>
+            </div>
           </div>
-          <div class="field" style="margin-top:1rem">
-            <fieldset>
-              <legend><span class="n">3</span>Estado de tu proyecto <span style="opacity:.6">(marca lo que ya tienes)</span></legend>
-              <div class="checks">
-                <label><input type="checkbox" id="scPlan"> La página web está en mi plan aprobado</label>
-                <label><input type="checkbox" id="scDominio"> Ya tengo dominio</label>
-                <label><input type="checkbox" id="scLogo"> Tengo logo</label>
-                <label><input type="checkbox" id="scTextos"> Tengo textos y fotos</label>
-              </div>
-            </fieldset>
-          </div>
-          <button type="submit" class="btn-primary">Pedir cotización por WhatsApp</button>
+          <button type="submit" class="btn-primary">Enviar solicitud por WhatsApp</button>
           <p id="scFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-          <p class="form-hint">La cotización no tiene costo. Usamos estos datos solo para prepararla: más detalles en nuestra <a href="/privacidad.html" style="text-decoration:underline">Política de Privacidad</a>.</p>
+          <p class="form-hint">La cotización es gratuita y sin compromiso. Usamos estos datos solo para prepararla: más detalles en nuestra <a href="/privacidad.html" style="text-decoration:underline">Política de Privacidad</a>.</p>
         </form>
       </section>
 
@@ -311,28 +302,29 @@
       var feedback = document.getElementById('scFeedback');
       if (!form) return;
       function valor(id) { var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
-      function marcado(id) { var el = document.getElementById(id); return !!(el && el.checked); }
-      function fecha(iso) { var p = String(iso).split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : iso; }
-
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var nombre = valor('scNombre'), contacto = valor('scContacto'), programa = valor('scPrograma'), limite = valor('scFecha');
+        var nombre = valor('scNombre'), contacto = valor('scContacto'), programa = valor('scPrograma');
+        var presupuesto = valor('scPresupuesto'), negocio = valor('scNegocio');
         var faltan = [];
         if (!nombre) faltan.push('tu nombre');
-        if (!contacto) faltan.push('un WhatsApp o correo');
+        if (!contacto) faltan.push('tu teléfono o correo');
         if (!programa) faltan.push('el programa');
-        if (!limite) faltan.push('la fecha límite');
         if (faltan.length) { if (feedback) feedback.textContent = 'Falta completar: ' + faltan.join(', ') + '.'; return; }
 
         var texto = [
-          'Hola Digitaliza Lab, quiero cotizar el Pack Web Sercotec.',
+          'Hola Digitaliza Lab 👋 Quiero solicitar una cotización para mi proyecto Sercotec.',
           '',
-          'Nombre: ' + nombre,
-          'Contacto: ' + contacto,
-          'Programa: ' + programa,
-          'Fecha límite para presentar la cotización: ' + fecha(limite),
-          'Página web en mi plan aprobado: ' + (marcado('scPlan') ? 'Sí' : 'No o por confirmar'),
-          'Dominio: ' + (marcado('scDominio') ? 'Sí' : 'No') + ' · Logo: ' + (marcado('scLogo') ? 'Sí' : 'No') + ' · Textos y fotos: ' + (marcado('scTextos') ? 'Sí' : 'No')
+          'Mis datos:',
+          '• Nombre: ' + nombre,
+          '• Teléfono o correo: ' + contacto,
+          '• Programa adjudicado: ' + programa,
+          '• Presupuesto estimado: ' + (presupuesto || 'Por conversar'),
+          '',
+          'Sobre mi negocio y lo que necesito:',
+          negocio || '(Lo conversamos por aquí)',
+          '',
+          'Quedo atento/a. ¡Muchas gracias!'
         ].join('\n');
 
         // Medición: gtag solo existe si la persona aceptó las cookies (consent.js).

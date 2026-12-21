@@ -66,3 +66,7 @@ Descartado a propósito: marquee de marcas (son 5 y en bucle distraerían), cont
 | --- | --- |
 | `src/index.html` | JSON-LD: la empresa pasa de `ProfessionalService`/`LocalBusiness`/`Organization` a solo `Organization`. La dirección queda como domicilio (`PostalAddress`); se quitan `openingHours` y `priceRange`, que son de negocio local. Motivo: es una oficina virtual sin atención de público. |
 | `src/blog/certificado-ssl.html` | La fuente `https://blog.google/security/https-by-defau/` no estaba cortada: es la dirección con que Google publicó el anuncio. Se mantiene y se agrega la fecha (28 de octubre de 2025) a su título. Fechas y contenido del artículo sin cambios. |
+
+## Formulario de cotización del Pack Web Sercotec (21-12-2026)
+
+`src/sercotec.html` (`#cotizar`): el formulario pasa a una sola columna y cinco preguntas: nombre, teléfono o correo, programa adjudicado, presupuesto estimado y una descripción del negocio. Los tres primeros son obligatorios. Se quitan la fecha límite, el dominio, el logo, los textos y fotos y la casilla del plan aprobado: se conversan después por WhatsApp. El mensaje de WhatsApp sigue el formato de la propuesta de Cami. El evento de GA4 (`form_whatsapp_open`, método `sercotec_precalificacion`) no cambia.
