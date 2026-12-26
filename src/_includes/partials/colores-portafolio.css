@@ -1,0 +1,10 @@
+    /* === COLORES DE LOS PROYECTOS (partials/colores-portafolio.css) ===============================
+       No son colores de Digitaliza Lab: son los de la marca de cada cliente, para que en
+       /portafolio cada proyecto ocupe una franja de su propio color. Los colores del sitio siguen
+       solo en partials/tema.css. Cada franja cambia las mismas variables del tema (igual que
+       .bloque-negro), así que adentro sirven los mismos botones y enlaces.
+       Para sumar un proyecto: una clase .obra-xxx con fondo y tinta (contraste mínimo 4,5:1). */
+    .obra { background: var(--color-bg); color: var(--color-text); --color-text-2: var(--color-text); --color-accent: var(--color-text); --color-accent-hover: var(--color-text); --color-on-accent: var(--color-bg); --color-focus: var(--color-text); }
+    .obra-vision { --color-bg: #0f5fa8; --color-text: #ffffff; }
+    .obra-johan  { --color-bg: #d6a83f; --color-text: #111111; }
+    .obra-menu   { --color-bg: #8a1638; --color-text: #fff8ea; }
