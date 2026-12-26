@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Cabañas Tres Tejuelas, diseño de muestra | Digitaliza Lab</title>
+<meta name="description" content="Diseño de muestra de Digitaliza Lab para un arriendo de cabañas. El negocio es inventado; precios y fechas son de ejemplo.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1726">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ysabeau-latin-wght-normal.woff2" crossorigin>
+<style>
+/* Diseño de muestra: página independiente, con identidad propia (no usa los colores ni las fuentes del sitio).
+   Idea: una sola tarde en el lago. Lo único cálido de la página es la luz de las ventanas. */
+@font-face{font-family:Ysabeau;font-weight:1 1000;font-display:swap;src:url(../assets/fonts/ysabeau-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light;--noche:#0b1726;--noche2:#13243a;--luz:#f8b75f;--bruma:#eef1f2;--tinta:#13212d;--gris:#51626e;--claro:#dfe7ee;--tenue:#a9bac8;--f:Ysabeau,"Gill Sans","Optima",Candara,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--noche);color:var(--claro);font:440 19px/1.5 var(--f);overflow-x:clip;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:330;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(46px,5.15vw,92px)}
+h2{font-size:clamp(40px,5.4vw,84px)}
+h3{font-size:clamp(26px,2.2vw,32px);font-weight:420;letter-spacing:0;line-height:1.12}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+.w{width:min(1360px,100% - clamp(36px,8vw,144px));margin-inline:auto}
+:focus-visible{outline:2px solid var(--luz);outline-offset:4px}
+.dia :focus-visible{outline-color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:56px;padding:8px 30px;border:0;border-radius:3px;background:var(--luz);color:#22160a;font-weight:620;font-size:19px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:#ffcb85}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.osc{background:var(--tinta);color:#fff}.btn.osc:hover{background:#26394a}
+.btn.linea{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.linea:hover{background:#ffffff14}
+.lk{display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;background:none;font-weight:560;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.lk:hover{text-decoration-thickness:2px}
+.hora{font-weight:360;font-size:clamp(22px,1.9vw,28px);font-variant-numeric:tabular-nums lining-nums;line-height:1;color:var(--luz)}
+.aviso{position:relative;z-index:3;background:#06101b;color:#c9d6e0;font-size:15px;line-height:1.4;text-align:center;padding:8px 18px}
+.aviso a,.fin a{text-underline-offset:4px;font-weight:600}
+
+/* portada: la tarde cae mientras se carga; al bajar llega la noche */
+.lago{position:relative;height:235vh}
+.fijo{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1c2b44}
+.fijo picture,.fijo img{position:absolute;inset:0;width:100%;height:100%}
+.fijo img{object-fit:cover;object-position:50% 62%}
+.fijo .an{opacity:0;animation:cae 4.6s .7s cubic-bezier(.45,.05,.35,1) forwards}
+.fijo .no{opacity:var(--n,0)}
+@keyframes cae{to{opacity:1}}
+.fijo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b172680,#0b172600 24%,#0b172600 58%,#0b17268c 82%,#0b1726e6 96%,var(--noche))}
+.top{position:absolute;z-index:3;top:0;left:0;right:0;color:#fff}
+.top .w{display:flex;align-items:center;gap:34px;padding-top:26px}
+.marca{display:flex;align-items:center;gap:13px;margin-right:auto;text-decoration:none;font-size:25px;font-weight:480;line-height:1}
+.marca svg{width:47px;height:27px}
+.top nav{display:flex;gap:32px}
+.top .ir{min-height:48px;padding-inline:22px;font-size:18px}
+.top nav a{padding:12px 0;font-size:18px;font-weight:540;text-decoration:none;text-shadow:0 0 14px #0b172699}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.dice{position:absolute;z-index:2;left:0;right:0;bottom:clamp(30px,6vh,72px);color:#fff}
+.dice .w{position:relative}
+.dice .t{display:grid}
+.dice .t2{align-self:start!important}
+.dice .t>div{grid-area:1/1;align-self:end}
+.dice .t1{opacity:calc(1 - var(--n,0)*2.6)}
+.dice .t2{opacity:calc(var(--n,0)*2.6 - 1.6)}
+.dice h1{letter-spacing:-.016em}
+.dice .t2 p{font-size:clamp(46px,5.15vw,92px);font-weight:330;line-height:1.02;letter-spacing:-.016em;text-wrap:balance}
+.dice .s{margin-top:18px;font-size:clamp(19px,1.6vw,23px);line-height:1.4;max-width:40em}
+.reloj{position:absolute;right:0;bottom:0;text-align:right;font-size:clamp(44px,4.4vw,72px);font-weight:280;line-height:.86;font-variant-numeric:tabular-nums lining-nums;color:#fff}
+.reloj small{display:block;margin-top:10px;font-size:17px;font-weight:460;line-height:1.3;color:#d5e0e8}
+
+/* las tres casas */
+.casas{padding-block:clamp(72px,11vw,170px) clamp(40px,6vw,90px)}
+.casas .in{max-width:15em}
+.casa{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:end;margin-top:clamp(64px,9vw,150px)}
+.casa img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.casa.b{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}.casa.b .f{order:2}
+.casa .f{margin-left:calc(50% - 50vw + (100vw - 100%)*0)}
+.casas .casa .f{margin-left:min(-18px,calc((min(1360px,100vw - clamp(36px,8vw,144px)) - 100vw)/2))}
+.casas .casa.b .f{margin-left:0;margin-right:min(-18px,calc((min(1360px,100vw - clamp(36px,8vw,144px)) - 100vw)/2))}
+.casa h3{font-size:clamp(52px,6.2vw,98px);font-weight:300;line-height:.92;letter-spacing:-.02em}
+.casa .x{padding-bottom:6px}
+.casa .x>p{margin-top:20px;max-width:24em}
+.casa ul{list-style:none;margin:22px 0 26px;padding:0;color:var(--tenue)}
+.casa li{padding:5px 0}
+
+/* reserva */
+.res{background:linear-gradient(var(--noche),#0e1d30 30%,#0e1d30 70%,var(--noche));padding-block:clamp(72px,9vw,140px)}
+.enc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+.enc p{max-width:22em;color:var(--tenue)}
+.ven{display:flex;gap:10px;margin-top:44px;height:clamp(260px,33vw,470px)}
+.ven button{position:relative;flex:1 1 0;padding:0;border:0;border-radius:3px;background:#0a1420;overflow:hidden;cursor:pointer;text-align:left;transition:flex-grow .8s cubic-bezier(.3,.7,.2,1)}
+.ven button[aria-pressed=true]{flex-grow:2.1}
+.ven img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 50%}
+.ven img:not(.si){filter:brightness(.7) saturate(.75)}
+.ven .si{opacity:0;transition:opacity .9s .12s}
+.ven [aria-pressed=true] .si{opacity:1}
+.ven button::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a142000 45%,#0a1420e6)}
+.ven span{position:absolute;z-index:1;left:22px;right:14px;bottom:18px;font-size:17px;line-height:1.35;color:#d2dde6}
+.ven b{display:block;font-size:clamp(27px,2.7vw,40px);font-weight:360;line-height:1.05;color:#fff}
+.dat{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(36px,6vw,104px);margin-top:clamp(36px,4.4vw,64px)}
+.cal-t{display:flex;align-items:center;gap:4px}
+.cal-t h3{margin-right:auto;font-size:32px;font-weight:360}
+.cal-t h3::first-letter{text-transform:uppercase}
+.cal-t button{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:none;cursor:pointer}
+.cal-t button:hover:not(:disabled){background:#ffffff17}
+.cal-t button:disabled{opacity:.3;cursor:default}
+.cal-t svg{width:20px;height:20px}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:5px;margin-top:10px;text-align:center}
+.dias>span{font-size:16px;color:var(--tenue);padding-block:6px}
+.dias button{position:relative;height:clamp(54px,5vw,68px);padding:9px 0 0;border:0;border-radius:3px;background:none;font-size:20px;font-weight:520;line-height:1;font-variant-numeric:lining-nums tabular-nums;cursor:pointer}
+.dias button svg{width:15px;height:15px;margin:7px auto 0}
+.dias button:hover:not([aria-disabled=true]):not(.p):not(.m){background:#ffffff14}
+.dias [aria-disabled=true]{cursor:default;color:#6f8396;font-weight:400}
+.dias [aria-disabled=true] svg{opacity:.35}
+.dias .oc{text-decoration:line-through}
+.dias .m{background:#f8b75f33;border-radius:0}
+.dias .p{background:var(--luz);color:#22160a;font-weight:640;text-decoration:none}
+.dias .p.i{border-radius:3px 0 0 3px}.dias .p.f{border-radius:0 3px 3px 0}.dias .solo{border-radius:3px!important}
+.pista{min-height:28px;margin-top:16px;color:var(--tenue);font-size:18px}
+.sal{display:flex;flex-direction:column}
+.per{display:flex;align-items:center;gap:8px;padding-bottom:18px;border-bottom:1px solid #ffffff26}
+.per span{margin-right:auto;font-size:23px}
+.per button{width:50px;height:50px;border:1px solid #ffffff4d;border-radius:50%;background:none;font-size:26px;line-height:1;cursor:pointer}
+.per button:hover:not(:disabled){background:#ffffff17}
+.per button:disabled{opacity:.3;cursor:default}
+.per output{min-width:46px;text-align:center;font-size:34px;font-weight:340;line-height:1;font-variant-numeric:lining-nums}
+.luna{display:grid;grid-template-columns:66px minmax(0,1fr);gap:20px;align-items:center;padding-block:22px;border-bottom:1px solid #ffffff26}
+.luna svg{width:66px;height:66px}
+.luna p{line-height:1.4}
+.glo{margin-top:24px;padding:18px 20px;border-radius:16px 16px 16px 3px;background:#d9f2d3;color:#12251c;font-size:18px;line-height:1.5;white-space:pre-line}
+.tot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:24px}
+.tot b{font-size:clamp(40px,3.6vw,54px);font-weight:320;line-height:1;font-variant-numeric:lining-nums;white-space:nowrap;color:#fff}
+.sal .btn{width:100%;margin-top:18px}
+.nota{margin-top:12px;font-size:16px;color:var(--tenue)}
+
+/* escenas a sangre */
+.esc{position:relative;display:grid;min-height:min(100svh,940px);overflow:hidden}
+.esc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.esc .w{position:relative;z-index:1;padding-block:clamp(64px,8vw,120px)}
+.tina::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b172600 38%,#0b1726c9 78%),linear-gradient(var(--noche),#0b172600 16%,#0b172600 84%,var(--noche))}
+.tina>img{object-position:30% 60%}
+.tina .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.tina .x{grid-column:2}
+.tina .x p:not(.hora){margin-top:22px;max-width:24em}
+.x .hora+h2{margin-top:16px}
+
+.dia{background:var(--bruma);color:var(--tinta)}
+.alba>img{width:100%;height:auto;aspect-ratio:3/2;max-height:96vh;object-fit:cover;object-position:50% 62%}
+.alba .w{padding-block:clamp(44px,5.5vw,84px) clamp(72px,9vw,140px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.8fr);gap:40px clamp(32px,5vw,80px)}
+.alba .hora{color:#9a5a12}
+.alba h2{margin-top:14px;font-size:clamp(38px,4.6vw,70px)}
+.alba ul{list-style:none;margin:12px 0 0;padding:0}
+.alba li{padding:8px 0;border-top:1px solid #13212d26}
+
+.epo{color:#fff;min-height:min(100svh,900px)}
+.epo>img{opacity:0;transition:opacity 1.1s}
+.epo>img.va{opacity:1}
+.epo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b172680,#0b172600 34%,#0b172600 46%,#0b1726e0)}
+.epo .w{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-block:clamp(48px,6vw,84px) clamp(32px,4vw,56px)}
+.epo h2{text-shadow:0 0 40px #0b172680}
+.epo .pie-e{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 56px;align-items:end}
+.tabs{display:flex;gap:6px 26px;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:0 0 4px;border:0;border-bottom:2px solid #ffffff59;background:none;font-size:clamp(22px,1.9vw,27px);cursor:pointer}
+.tabs button:hover{border-color:#fff}
+.tabs [aria-pressed=true]{border-color:var(--luz);font-weight:600}
+.epo .pie-e p{max-width:27em}
+
+.prac{padding-block:clamp(72px,9vw,140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px clamp(40px,7vw,120px)}
+.prac h2{font-size:clamp(38px,4.2vw,62px)}
+.km{margin:30px 0 0}
+.km div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:baseline;padding:18px 0;border-top:1px solid #13212d2e}
+.km dt{font-size:25px;font-weight:440}
+.km dd{margin:0}
+.km .k{font-size:clamp(38px,3.4vw,50px);font-weight:300;line-height:1;font-variant-numeric:lining-nums}
+.km .r{grid-column:1/-1;color:var(--gris);margin-top:4px}
+.chica{margin-top:16px;font-size:16.5px;color:var(--gris)}
+.preg{margin-top:30px}
+details{border-top:1px solid #13212d2e}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;padding:12px 0;font-size:22px;font-weight:480;line-height:1.25;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:11px;height:11px;flex:none;margin-right:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+details p{padding-bottom:22px;max-width:34em}
+
+.pie{position:relative;overflow:hidden;color:#fff}
+.pie{background:#06101b}
+.pie>img{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:1980/1116;object-fit:cover}
+.pie::after{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1980/1116;background:linear-gradient(#06101b00 62%,#06101bb3 84%,#06101b)}
+.pie .w{position:relative;z-index:1;padding-block:43.5vw 48px}
+.pie h2{font-size:clamp(46px,6vw,104px)}
+.acc{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.con{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:clamp(56px,7vw,110px);padding-top:24px;border-top:1px solid #ffffff40;font-size:17.5px;line-height:1.55;color:#d2dde6}
+.fin{background:#06101b;color:#c9d6e0;font-size:15.5px;padding:16px 0 18px}
+dialog{border:0;border-radius:4px;padding:34px;max-width:460px;width:calc(100% - 36px);background:var(--bruma);color:var(--tinta)}
+dialog::backdrop{background:#06101bd4}
+dialog h2{font-size:38px;font-weight:360}dialog p{margin:14px 0 24px}dialog .btn{width:100%}
+dialog .lk{width:100%;justify-content:center;margin-top:8px}
+.barra{display:none}
+
+@media(max-width:980px){
+ .top nav{display:none}
+ .reloj{bottom:calc(100% + 14px);right:auto;left:0;text-align:left}.reloj small{display:none}
+ .dice h1,.dice .t2 p{font-size:clamp(46px,7.4vw,72px)}
+ .enc{grid-template-columns:minmax(0,1fr)}
+ .dat{grid-template-columns:minmax(0,1fr);gap:40px}
+ .alba .w{grid-template-columns:repeat(2,minmax(0,1fr))}.alba .w>:first-child{grid-column:1/-1}
+ .epo .pie-e{grid-template-columns:minmax(0,1fr);gap:18px}
+ .prac{grid-template-columns:minmax(0,1fr)}
+ .tina .w{grid-template-columns:minmax(0,1fr);align-items:start}.tina .x{grid-column:1}.tina .x p:not(.hora){margin-top:14px;max-width:34em}
+ .tina::after{background:linear-gradient(var(--noche),#0b17268c 40%,#0b172600 62%,#0b172600 84%,var(--noche))}
+}
+@media(max-width:760px){
+ body{padding-bottom:74px;font-size:18.5px}
+ .fijo{background:var(--noche)}
+ .fijo picture{inset:-3% 0 auto;height:88%}
+ .fijo::after{background:linear-gradient(#0b172673,#0b172600 26%,#0b172600 46%,#0b172680 64%,var(--noche) 85%)}
+ .top .w{padding-top:18px}.top .ir{display:none}
+ .marca{font-size:23px}
+ .dice{bottom:148px}
+ .per span{font-size:20px;white-space:nowrap}
+ .reloj{font-size:34px}
+ .casa,.casa.b{grid-template-columns:minmax(0,1fr);gap:24px}
+ .casa.b .f{order:0}
+ .casas .casa .f,.casas .casa.b .f{margin-inline:max(-4vw,-72px)}
+ .casas .casa .f,.casas .casa.b .f{margin-inline:calc((100% - 100vw)/2)}
+ .ven{height:330px;gap:6px;margin-inline:calc((100% - 100vw)/2 + 8px)}
+ .ven button[aria-pressed=true]{flex-grow:3}
+ .ven span{left:9px;right:0;bottom:12px;font-size:15px}
+ .ven b{font-size:19px}.ven [aria-pressed=true] b{font-size:24px}
+ .ven [aria-pressed=false] .d{display:none}
+ .esc{min-height:0}
+ .tina{display:block}
+ .tina>img{position:static;height:auto;aspect-ratio:1/1.05;object-position:31% 50%;-webkit-mask-image:linear-gradient(#000 76%,#0000);mask-image:linear-gradient(#000 76%,#0000)}
+ .tina::after{background:linear-gradient(var(--noche),#0b172600 12%);height:60%;bottom:auto}
+ .tina .w{display:block;padding-block:8px 72px;margin-top:-34px}
+ .alba>img{aspect-ratio:4/5;object-position:50% 50%}
+ .epo{min-height:700px;background:var(--noche)}
+ .epo>img{height:78%;object-position:30% 50%}
+ .epo::after{background:linear-gradient(#0b172680,#0b172600 26%,#0b172600 50%,var(--noche) 77.5%)}
+ .tabs{display:grid;grid-template-columns:repeat(4,auto);gap:0 10px}.tabs button{font-size:clamp(17px,4.9vw,22px)}
+ .con{grid-template-columns:minmax(0,1fr);gap:18px}
+ .pie>img,.pie::after{aspect-ratio:1/1.15}.pie>img{object-position:24% 0}
+ .pie .w{padding-top:98vw}
+ .pie .btn{width:100%}
+ .barra{position:fixed;z-index:6;inset:auto 0 0;display:flex;align-items:center;gap:14px;background:#06101bf2;color:#fff;padding:10px clamp(18px,4vw,72px);font-size:15.5px;line-height:1.3}
+ .barra{transition:transform .3s,visibility .3s}.barra.no{transform:translateY(100%);visibility:hidden}
+ .barra p{flex:1}.barra p b{display:block;font-size:20px;font-weight:460;line-height:1.1}
+ .barra .btn{min-height:52px;padding-inline:22px}
+}
+@media(max-width:420px){.alba .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:560px) and (min-width:761px){.dice h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.fijo .an{animation:none;opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="sello" viewBox="0 0 94 54"><path d="M1 1h26v27a13 13 0 0 1-26 0z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M34 1h26v28L47 47 34 29z" fill="#f8b75f"/><path d="M67 1h26v40H67z" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+</svg>
+
+<p class="aviso">Diseño de muestra de <a href="https://digitalizalab.cl/">Digitaliza Lab</a>. Cabañas Tres Tejuelas es un negocio inventado.</p>
+
+<main>
+<section class="lago" id="inicio">
+ <div class="fijo" id="fijo">
+  <picture class="ta"><source media="(max-aspect-ratio:4/5)" srcset="../assets/img/tres-tejuelas/v-tarde.webp"><img src="../assets/img/tres-tejuelas/h-tarde.webp" alt="Tres cabañas de madera oscura en la orilla de un lago, con cerros nevados detrás" width="1980" height="1116" fetchpriority="high"></picture>
+  <picture class="an"><source media="(max-aspect-ratio:4/5)" srcset="../assets/img/tres-tejuelas/v-anochecer.webp"><img src="../assets/img/tres-tejuelas/h-anochecer.webp" alt="" width="1980" height="1116"></picture>
+  <picture class="no"><source media="(max-aspect-ratio:4/5)" srcset="../assets/img/tres-tejuelas/v-noche.webp"><img src="../assets/img/tres-tejuelas/h-noche.webp" alt="" width="1980" height="1116"></picture>
+  <header class="top"><div class="w">
+   <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#sello"/></svg>Tres Tejuelas</a>
+   <nav aria-label="Secciones"><a href="#casas">Las cabañas</a><a href="#tina">La tina</a><a href="#epoca">Cuándo venir</a><a href="#llegar">Cómo llegar</a></nav>
+   <a class="btn ir" href="#reserva">Ver noches libres</a>
+  </div></header>
+  <div class="dice"><div class="w">
+   <div class="t">
+    <div class="t1"><h1>Tres cabañas, un lago y la noche entera</h1><p class="s">Arriendo por noche a orillas del lago Ranco, para dos, cuatro o seis personas.</p></div>
+    <div class="t2" aria-hidden="true"><p>Se va el sol y quedan las ventanas</p></div>
+   </div>
+   <p class="reloj" aria-hidden="true"><span id="reloj">21:40</span><small>Un viernes de enero</small></p>
+  </div></div>
+ </div>
+</section>
+
+<section class="casas" id="casas"><div class="w">
+ <h2 class="in">Cada una con su propia luz</h2>
+ <article class="casa"><div class="f"><img src="../assets/img/tres-tejuelas/ulmo-hora.webp" loading="lazy" width="1350" height="1012" alt="Ulmo: cabaña en punta sobre la playa de arena, con el sol de la tarde"></div>
+  <div class="x"><h3>Ulmo</h3><p>Un solo ambiente en punta, con la cama frente al ventanal. Es la más cercana al agua y la que piden las parejas.</p><ul><li>Para 2 personas</li><li>Cama matrimonial</li><li>Estufa a leña</li></ul><a class="lk" href="#reserva" data-ir="u">Ver noches en Ulmo</a></div></article>
+ <article class="casa b"><div class="f"><img src="../assets/img/tres-tejuelas/arrayan-hora.webp" loading="lazy" width="1350" height="1012" alt="Arrayán: cabaña a dos aguas con terraza, al anochecer"></div>
+  <div class="x"><h3>Arrayán</h3><p>Dos dormitorios y un comedor abierto al lago. La terraza da al muelle: el bote está ahí para usarlo.</p><ul><li>Para 4 personas</li><li>Una cama matrimonial y dos de una plaza</li><li>Estufa a leña</li></ul><a class="lk" href="#reserva" data-ir="a">Ver noches en Arrayán</a></div></article>
+ <article class="casa"><div class="f"><img src="../assets/img/tres-tejuelas/coigue-hora.webp" loading="lazy" width="1350" height="1012" alt="Coigüe: cabaña de dos pisos con las ventanas prendidas, de noche junto al lago"></div>
+  <div class="x"><h3>Coigüe</h3><p>Dos pisos con ventanal en cada uno, para que los niños duerman arriba y la conversación siga abajo.</p><ul><li>Para 6 personas</li><li>Dos camas matrimoniales y dos de una plaza</li><li>Estufa a leña en cada piso</li></ul><a class="lk" href="#reserva" data-ir="c">Ver noches en Coigüe</a></div></article>
+</div></section>
+
+<section class="res" id="reserva" aria-labelledby="r-t"><form class="w" id="form">
+ <div class="enc"><h2 id="r-t">¿Cuál dejamos encendida?</h2><p>Elige cabaña y noches. El calendario muestra la luna que te va a tocar.</p></div>
+ <div class="ven" role="group" aria-label="Cabaña" id="ven"></div>
+ <div class="dat">
+  <div>
+   <div class="cal-t"><h3 id="mes" aria-live="polite"></h3>
+    <button type="button" id="ant" aria-label="Mes anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button type="button" id="sig" aria-label="Mes siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+   <div class="dias" id="dias"></div>
+   <p class="pista" id="pista" role="status"></p>
+  </div>
+  <div class="sal">
+   <div class="per"><span id="p-et">¿Cuántos vienen?</span><button type="button" id="menos" aria-label="Una persona menos">−</button><output id="n" aria-live="polite"></output><button type="button" id="mas" aria-label="Una persona más">+</button></div>
+   <div class="luna"><div id="luna"></div><p id="luna-t"></p></div>
+   <p class="glo" id="msj"></p>
+   <p class="tot"><span id="cuenta"></span><b id="total"></b></p>
+   <button class="btn" type="submit"><svg aria-hidden="true"><use href="#i-chat"/></svg>Pedir por WhatsApp</button>
+   <p class="nota">Precios y noches ocupadas son de ejemplo. La luna es la real.</p>
+  </div>
+ </div>
+</form></section>
+
+<section class="esc tina" id="tina">
+ <img src="../assets/img/tres-tejuelas/tina.webp" loading="lazy" width="1620" height="1012" alt="Tina de madera con vapor, de noche, entre dos cabañas iluminadas">
+ <div class="w"><div class="x"><p class="hora">23:30</p><h2>La tina ya está caliente</h2><p>Se calienta con leña y tarda unas dos horas, así que partimos antes que tú. Dinos la hora y la encuentras lista, con toallas secas al lado.</p></div></div>
+</section>
+
+<section class="dia alba" id="incluye">
+ <img src="../assets/img/tres-tejuelas/amanecer.webp" loading="lazy" width="1710" height="1140" alt="Interior de Ulmo al amanecer: cama frente a un ventanal con vista al lago y a los cerros nevados">
+ <div class="w">
+  <div><p class="hora">06:40</p><h2>Despiertas con esto al frente</h2></div>
+  <div><h3>Viene con la cabaña</h3><ul><li>Sábanas y toallas</li><li>Leña para la estufa</li><li>Cocina equipada</li><li>Bote y dos kayaks</li><li>Estacionamiento</li></ul></div>
+  <div><h3>Se pide aparte</h3><ul><li>Tina caliente</li><li>Desayuno en la puerta</li><li>Cuna o cama extra</li><li>Leña para fogata</li></ul></div>
+ </div>
+</section>
+
+<section class="esc epo" id="epoca">
+ <img src="../assets/img/tres-tejuelas/verano.webp" loading="lazy" alt="Las cabañas en verano" data-e="0"><img class="va" src="../assets/img/tres-tejuelas/otono.webp" loading="lazy" alt="Las cabañas en otoño, con los árboles naranjos" data-e="1"><img src="../assets/img/tres-tejuelas/invierno.webp" loading="lazy" alt="Las cabañas en invierno, con nieve" data-e="2"><img src="../assets/img/tres-tejuelas/primavera.webp" loading="lazy" alt="Las cabañas en primavera" data-e="3">
+ <div class="w"><h2>El mismo lago,<br>cuatro veces al año</h2>
+  <div class="pie-e"><div class="tabs" id="tabs" role="group" aria-label="Estación"></div><p id="epo-t" aria-live="polite"></p><button class="lk" type="button" id="epo-b"></button></div></div>
+</section>
+
+<div class="dia"><section class="w prac" id="llegar">
+ <div><h2>Cómo llegar</h2>
+  <dl class="km"><div><dt>Desde Osorno</dt><dd class="k">80 km</dd><dd class="r">Por la Ruta 5 hasta Río Bueno y de ahí hacia el este.</dd></div><div><dt>Desde Valdivia</dt><dd class="k">102 km</dd><dd class="r">Por Paillaco y la Ruta 5 hasta el cruce Reumén.</dd></div></dl>
+  <p class="chica">Distancias aproximadas hasta Futrono, por camino pavimentado. En un sitio real, aquí va el mapa con la ubicación exacta.</p></div>
+ <div><h2>Antes de reservar</h2><div class="preg">
+  <details open><summary>¿A qué hora se entra y se sale?</summary><p>Entras desde las 15:00 y sales hasta las 12:00. Si ese día nadie ocupa la cabaña, puedes llegar antes.</p></details>
+  <details><summary>¿Cómo se confirma la reserva?</summary><p>Con una transferencia por la mitad del total. El resto se paga al llegar.</p></details>
+  <details><summary>¿Y si tengo que cambiar la fecha?</summary><p>Avísanos hasta siete días antes y la movemos sin costo, según las noches que queden libres.</p></details>
+  <details><summary>¿Puedo llevar a mi perro?</summary><p>Sí, en Arrayán y Coigüe. Cuéntanos al reservar para dejarle un plato y una manta.</p></details>
+  <details><summary>¿Hay internet y señal?</summary><p>Hay wifi en las tres cabañas. La señal de celular depende de tu compañía.</p></details></div></div>
+</section></div>
+</main>
+
+<footer class="pie" id="contacto">
+ <img src="../assets/img/tres-tejuelas/h-noche.webp" loading="lazy" alt="">
+ <div class="w"><h2>Te dejamos la luz prendida</h2>
+  <div class="acc"><a class="btn" href="#reserva">Ver noches libres</a><button class="btn linea" type="button" data-demo>Llamar</button></div>
+  <div class="con"><div>+56 9 0000 0000<br>Número de ejemplo</div><div>Lago Ranco, Región de Los Ríos</div><div>Contestamos todos los días,<br>de 9:00 a 20:00</div></div></div>
+</footer>
+<p class="fin"><span class="w" style="display:block">Diseño de muestra de Digitaliza Lab. No es el sitio de un cliente. Las imágenes se crearon en 3D para esta muestra: en tu sitio van las fotos de tus cabañas. <a href="https://digitalizalab.cl/#servicios">Quiero una página así</a></span></p>
+
+<div class="barra"><p id="resu"></p><a class="btn" href="#reserva">Reservar</a></div>
+
+<dialog id="demo" aria-labelledby="demo-t"><h2 id="demo-t">Hasta aquí llega la muestra</h2>
+<p>En el sitio de tu negocio, este botón abre WhatsApp con el mensaje escrito o llama a tu número.</p>
+<a class="btn osc" href="https://digitalizalab.cl/#servicios">Quiero una página así</a><form method="dialog"><button class="lk">Seguir mirando</button></form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), todos=(s,f)=>document.querySelectorAll(s).forEach(f);
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---- portada: hora según la luz
+const hh=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')}`;
+let tarde=quieto?1:0, noche=0;
+const reloj=()=>{$('reloj').textContent=hh(1180+120*tarde+70*noche)};
+const baja=()=>{const s=$('inicio'),r=s.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));noche=Math.min(1,Math.max(0,(q-.08)/.62));$('fijo').style.setProperty('--n',noche.toFixed(3));reloj()};
+addEventListener('scroll',baja,{passive:true});addEventListener('resize',baja);
+if(!quieto){let t0;const paso=t=>{t0??=t;const x=Math.min(1,Math.max(0,(t-t0-700)/4600));tarde=x<.5?2*x*x:1-(2-2*x)**2/2;reloj();x<1&&requestAnimationFrame(paso)};requestAnimationFrame(paso)}
+
+// ---- reserva. Precios y ocupación de ejemplo: en un sitio real vienen del calendario del negocio.
+const CAB={u:{n:'Ulmo',max:2,p:78000,k:1,i:'ulmo',x:'46%'},a:{n:'Arrayán',max:4,p:108000,k:2,i:'arrayan',x:'48%'},c:{n:'Coigüe',max:6,p:146000,k:3,i:'coigue',x:'50%'}};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const clp=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+// Los días se cuentan como números enteros, sin horas ni zonas.
+const num=(a,m,d)=>Math.round(Date.UTC(a,m,d)/864e5), fe=n=>new Date(n*864e5), dow=n=>fe(n).getUTCDay();
+const hoy=(d=>num(d.getFullYear(),d.getMonth(),d.getDate()))(new Date());
+const dice=n=>`${DIA[dow(n)]} ${fe(n).getUTCDate()} de ${MES[fe(n).getUTCMonth()]}`;
+// ¿La noche n está tomada? Patrón fijo por semana y cabaña.
+const ocu=(c,n)=>{const j=(dow(n)+6)%7,w=(n-j+3)/7,h=(w*w*3+w*CAB[c].k*7+CAB[c].k*5)%11;return h<3?j===4||j===5:h<5?j<3:h===5&&j>2&&j<6};
+const libre=(c,i,f)=>{for(let n=i;n<f;n++)if(ocu(c,n))return false;return true};
+// Primer fin de semana libre en todas las cabañas indicadas.
+const primera=(c,desde)=>{let n=desde;while(dow(n)!==5||!c.every(k=>libre(k,n,n+2)))n++;return n};
+
+// ---- luna real de cada noche (elongación, serie corta de Meeus), a las 22:00 de Chile
+const luz=n=>{const T=(n+1.04-10957.5)/36525,g=Math.PI/180,D=297.85+445267.1114*T,M=357.529+35999.0503*T,P=134.963+477198.8676*T,s=x=>Math.sin(x*g);const e=D+6.289*s(P)-2.1*s(M)+1.274*s(2*D-P)+.658*s(2*D)+.214*s(2*P)+.11*s(D);return((e%360)+360)%360};
+// Vista desde el hemisferio sur: la creciente se ilumina por la izquierda.
+const dib=(e,a='#fff1d6',b='#ffffff24')=>{const c=Math.cos(e*Math.PI/180),r=9,x=Math.abs(c)*r,cre=e<180,f=cre?0:1,g=(c>0)===cre?1:0;return`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="${b}"/><path d="M10 1A9 9 0 0 ${f} 10 19A${x.toFixed(2)} 9 0 0 ${g} 10 1Z" fill="${a}"/></svg>`};
+const fase=e=>{const q=(x,d=7)=>Math.abs(((e-x+540)%360)-180)<d;return q(0)?'luna nueva':q(90)?'cuarto creciente':q(180)?'luna llena':q(270)?'cuarto menguante':e<180?'luna creciente':'luna menguante'};
+
+const e={c:'a',p:3,i:0,f:0,a:0,m:0,av:''};
+e.i=primera(Object.keys(CAB),hoy+6);e.f=e.i+2;
+e.a=fe(e.i).getUTCFullYear();e.m=fe(e.i).getUTCMonth();
+
+$('ven').innerHTML=Object.entries(CAB).map(([k,c])=>`<button type="button" data-c="${k}" style="--px:${c.x}"><img src="../assets/img/tres-tejuelas/${c.i}-apagada.webp" alt="" loading="lazy"><img class="si" src="../assets/img/tres-tejuelas/${c.i}.webp" alt="" loading="lazy"><span><b>${c.n}</b><span class="d" style="position:static">Hasta ${c.max} personas<br>${clp(c.p)} la noche</span></span></button>`).join('');
+
+function calendario(){
+ const p=num(e.a,e.m,1),u=num(e.a,e.m+1,0),h=fe(hoy);
+ $('mes').textContent=`${MES[e.m]} ${e.a}`;
+ $('ant').disabled=p<=hoy;$('sig').disabled=(e.a-h.getUTCFullYear())*12+e.m-h.getUTCMonth()>=12;
+ let t=['lu','ma','mi','ju','vi','sá','do'].map(d=>`<span aria-hidden="true">${d}</span>`).join('');
+ for(let n=p;n<=u;n++){
+  const o=ocu(e.c,n),pas=n<hoy,fin=e.i&&!e.f&&n>e.i&&libre(e.c,e.i,n);
+  const no=pas||(o&&!fin&&n!==e.f), c=[n===e.i&&'p i',n===e.i&&!e.f&&'solo',n===e.f&&'p f',e.f&&n>e.i&&n<e.f&&'m',o&&!pas&&n!==e.f&&'oc'].filter(Boolean).join(' ');
+  const q=n===e.i?', llegada':n===e.f?', salida':o&&!pas?(fin?', solo salida':', ocupado'):'',L=luz(n),so=n===e.i||n===e.f;
+  t+=`<button type="button" data-n="${n}" class="${c}" ${no?'aria-disabled="true"':''} aria-label="${dice(n)}, ${fase(L)}${q}" ${n===p?`style="grid-column:${(dow(n)+6)%7+1}"`:''}>${fe(n).getUTCDate()}${so?dib(L,'#22160a','#22160a2e'):dib(L)}</button>`;
+ }
+ $('dias').innerHTML=t;
+}
+function pinta(){
+ const c=CAB[e.c],k=e.f?e.f-e.i:0,per=e.p===1?'1 persona':`${e.p} personas`,noc=k===1?'1 noche':`${k} noches`;
+ todos('#ven button',b=>b.setAttribute('aria-pressed',b.dataset.c===e.c));
+ $('n').textContent=e.p;$('menos').disabled=e.p<=1;$('mas').disabled=e.p>=6;
+ $('pista').textContent=e.av||(!e.i?'Toca la noche de llegada.':!e.f?'Ahora toca el día de salida.':'Toca otro día para cambiar las noches.');
+ $('msj').textContent=[`Hola, quiero reservar la cabaña ${c.n}.`,`Llegada: ${e.i?dice(e.i):'por definir'}`,`Salida: ${e.f?`${dice(e.f)} (${noc})`:'por definir'}`,e.p===1?'Es para 1 persona.':`Somos ${per}.`].join('\n');
+ $('cuenta').textContent=k?`${noc} a ${clp(c.p)}`:'Elige tus noches';$('total').textContent=k?clp(c.p*k):'';
+ $('resu').innerHTML=`<b>${c.n}</b>${k?`${noc}, ${clp(c.p*k)}`:'Elige tus noches'}`;
+ const L=luz(e.i||hoy),pc=Math.round((1-Math.cos(L*Math.PI/180))*50);$('luna').innerHTML=dib(L,'#fff1d6','#ffffff1c');
+ $('luna-t').textContent=!e.i?'Elige tus noches y te decimos qué luna te toca.':`El ${dice(e.i)} hay ${fase(L)}, iluminada al ${pc} %. ${pc<35?'Noche oscura: la mejor para ver estrellas.':pc>80?'El lago se ve blanco hasta tarde.':'Alcanza para caminar al muelle sin linterna.'}`;
+ calendario();
+}
+function cabana(c){
+ e.av='';e.c=c;
+ if(e.p>CAB[c].max){e.p=CAB[c].max;e.av=`${CAB[c].n} recibe hasta ${CAB[c].max} personas, así que ajustamos el número.`}
+ if(e.i&&!libre(c,e.i,e.f||e.i+1)){e.i=e.f=0;e.av=`Esas noches están ocupadas en ${CAB[c].n}. Elige otras en el calendario.`}
+ pinta();
+}
+function gente(d){
+ const p=Math.min(6,Math.max(1,e.p+d));e.p=p;e.av='';
+ if(p>CAB[e.c].max){const c=Object.keys(CAB).find(k=>CAB[k].max>=p);cabana(c);e.av=`Para ${p} personas te pasamos a ${CAB[c].n}, que recibe hasta ${CAB[c].max}.${e.i?'':' Elige las noches otra vez: esas estaban ocupadas.'}`}
+ pinta();
+}
+todos('#ven button',b=>b.onclick=()=>cabana(b.dataset.c));
+todos('[data-ir]',a=>a.addEventListener('click',()=>cabana(a.dataset.ir)));
+$('menos').onclick=()=>gente(-1);$('mas').onclick=()=>gente(1);
+const mover=d=>{const x=new Date(Date.UTC(e.a,e.m+d,1));e.a=x.getUTCFullYear();e.m=x.getUTCMonth();calendario()};
+$('ant').onclick=()=>mover(-1);$('sig').onclick=()=>mover(1);
+$('dias').onclick=v=>{
+ const b=v.target.closest('button');if(!b||b.getAttribute('aria-disabled'))return;
+ const n=+b.dataset.n;e.av='';
+ if(e.i&&!e.f&&n>e.i&&libre(e.c,e.i,n))e.f=n;
+ else{if(ocu(e.c,n))return;if(e.i&&!e.f&&n>e.i)e.av='Hay noches ocupadas entremedio, así que partimos desde este día. Ahora toca la salida.';e.i=n;e.f=0}
+ pinta();$('dias').querySelector(`[data-n="${n}"]`).focus();
+};
+// flechas del teclado dentro del calendario
+$('dias').onkeydown=v=>{const s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[v.key],n=+v.target.dataset.n;if(!s||!n)return;v.preventDefault();let b=$('dias').querySelector(`[data-n="${n+s}"]`);if(!b&&!$(s<0?'ant':'sig').disabled){mover(Math.sign(s));b=$('dias').querySelector(`[data-n="${n+s}"]`)}b&&b.focus()};
+$('form').addEventListener('submit',v=>{v.preventDefault();if(!e.f){e.av=e.i?'Falta el día de salida. Tócalo en el calendario.':'Faltan tus noches. Toca la llegada en el calendario.';pinta();$('mes').scrollIntoView({block:'center'});return}$('demo').showModal()});
+todos('[data-demo]',b=>b.addEventListener('click',()=>$('demo').showModal()));
+
+// ---- estaciones
+const EP=[['Verano',0,'Agua para bañarse, bote desde el muelle y luz hasta pasadas las nueve.'],['Otoño',3,'Los robles se ponen naranjos y florece el copihue. Vienen menos personas.'],['Invierno',6,'Estufa prendida todo el día y cerros nevados al frente. Algún año, nieve en la orilla.'],['Primavera',9,'Brotan los robles, florece el notro y los días se alargan.']];
+$('tabs').innerHTML=EP.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('');
+let ep=1;
+const epoca=i=>{ep=i;todos('#tabs button',b=>b.setAttribute('aria-pressed',+b.dataset.i===i));todos('.epo>img',m=>m.classList.toggle('va',+m.dataset.e===i));$('epo-t').textContent=EP[i][2];$('epo-b').textContent=`Ver noches de ${MES[EP[i][1]]}`};
+todos('#tabs button',b=>b.onclick=()=>epoca(+b.dataset.i));
+$('epo-b').onclick=()=>{const h=fe(hoy),m=EP[ep][1];e.m=m;e.a=h.getUTCFullYear()+(m<h.getUTCMonth()?1:0);calendario();$('mes').scrollIntoView({block:'center'});$('mes').tabIndex=-1;$('mes').focus({preventScroll:true})};
+// en el celular, la barra sobra mientras se está reservando
+'IntersectionObserver'in window&&new IntersectionObserver(v=>document.querySelector('.barra').classList.toggle('no',v[0].isIntersecting),{rootMargin:'-40% 0px -20%'}).observe($('reserva'));
+epoca(1);pinta();baja();
+}
+</script>
+</body></html>
