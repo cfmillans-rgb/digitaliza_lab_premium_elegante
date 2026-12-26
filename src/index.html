@@ -821,15 +821,16 @@
         <h2 id="muestra-title" class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-fg">Diseños conceptuales por rubro</h2>
         <p class="mt-3 text-sm sm:text-base text-fg-2">Conceptos creados por nuestro equipo para mostrar estilos posibles según el tipo de negocio. <strong class="text-fg">No son sitios de clientes.</strong></p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
         {%- set demos = [
+          { url: "/demos/fletes-buen-trecho.html", img: "demo-fletes-buen-trecho.webp", rubro: "Transporte y mudanzas", nombre: "Fletes Buen Trecho", alt: "Diseño de muestra para transporte y mudanzas: Fletes Buen Trecho", texto: "El visitante elige qué lleva y a dónde, y el mensaje para cotizar por WhatsApp se escribe solo." },
           { url: "https://cfmillans-rgb.github.io/03-valdes-asociados/", img: "demo-valdes.webp", rubro: "Estudio jurídico", nombre: "Valdés & Asociados", alt: "Diseño de muestra para estudio jurídico: Valdés & Asociados", texto: "Sobrio y de autoridad, pensado para abogados que necesitan transmitir confianza." },
           { url: "https://cfmillans-rgb.github.io/08-taller-rivera/", img: "demo-taller-rivera.webp", rubro: "Taller automotriz", nombre: "Taller Rivera", alt: "Diseño de muestra para taller automotriz: Taller Rivera", texto: "Precios claros y cotizador, para servicios donde la transparencia vende." },
           { url: "https://cfmillans-rgb.github.io/06-gruas-titan/", img: "demo-gruas-titan.webp", rubro: "Servicios de urgencia", nombre: "Grúas Titán 24/7", alt: "Diseño de muestra para servicios de urgencia: Grúas Titán 24/7", texto: "Una sola acción: llamar. Para negocios que se contratan en minutos." },
           { url: "https://cfmillans-rgb.github.io/cleanpro-landing/", img: "demo-cleanpro.webp", rubro: "Limpieza de hogares y oficinas", nombre: "CleanPro", alt: "Diseño de muestra para limpieza de hogares y oficinas: CleanPro", texto: "Luminoso y cercano, para servicios a domicilio." }
         ] %}
         {%- for d in demos %}
-        <article class="bg-surface border border-line rounded-2xl overflow-hidden flex flex-col">
+        <article class="{{ 'sm:col-span-2 lg:col-span-3' if loop.first else ('lg:col-span-3' if loop.index == 2 else 'lg:col-span-2') }} bg-surface border border-line rounded-2xl overflow-hidden flex flex-col">
           <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer" class="block relative aspect-[16/10] overflow-hidden bg-surface-2" aria-label="Ver diseño de muestra: {{ d.nombre }} (se abre en otra pestaña)">
             <img src="assets/img/{{ d.img }}" alt="{{ d.alt }}" width="799" height="506" loading="lazy" class="w-full h-full object-cover object-top">
             <span class="absolute top-3 left-3 text-xs font-semibold bg-page text-fg border border-line rounded-full px-2.5 py-1">Diseño de muestra</span>

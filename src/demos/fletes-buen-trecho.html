@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Fletes Buen Trecho, diseño de muestra | Digitaliza Lab</title>
+<meta name="description" content="Diseño de muestra de Digitaliza Lab para una empresa de fletes, carga y mudanzas. La empresa es inventada.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Diseño de muestra: página independiente, con identidad propia (no usa los colores ni las fuentes del sitio). */
+@font-face{font-family:Archivo;font-weight:400 700;font-display:swap;src:url(/assets/fonts/archivo-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Rokkitt;font-weight:500 800;font-display:swap;src:url(/assets/fonts/rokkitt-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light;--azul:#0f63a9;--mar:#0a4a82;--noche:#0a2740;--campo:#c3d69b;--correa:#ffc526;--rojo:#d3262b;--gris:#4a5d6e;--tit:Rokkitt,Rockwell,"Roboto Slab",Georgia,serif;--txt:Archivo,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--noche);font:17px/1.55 var(--txt);overflow-x:clip}
+h1,h2,h3{font-family:var(--tit);font-weight:800;line-height:1.02;word-spacing:-.09em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,50px)}
+h3{font-size:27px}
+p{margin:0}
+a{color:inherit}
+svg{display:block}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--correa);outline-offset:3px}
+.claro :focus-visible,.claro:focus-visible{outline-color:var(--azul)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border:0;border-radius:6px;background:var(--correa);color:var(--noche);font:700 17px/1.2 var(--txt);text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffd457}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.linea{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.btn.linea:hover{background:#ffffff1f}
+.cinta{height:12px;background:repeating-linear-gradient(90deg,var(--rojo) 0 56px,#fff 56px 112px)}
+
+.borrador{background:var(--noche);color:#fff;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px}
+.top{position:sticky;top:0;z-index:5;background:#fff}
+.top .w{display:flex;align-items:center;gap:28px;height:70px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font:800 25px/1 var(--tit)}
+.marca svg{width:48px;height:48px;flex:none}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:600;font-size:16px;padding:12px 0}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--correa)}
+.top .tel{font-weight:700;text-decoration:none;white-space:nowrap;padding:12px 0}
+
+.hero{position:relative;display:flow-root;background:var(--azul);color:#fff;overflow:clip}
+.paisaje{position:absolute;inset:auto 0 0;width:100%;height:300px}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:48px}
+.dice{padding-top:clamp(28px,4.4vw,60px)}
+h1{font-size:clamp(40px,5.1vw,66px)}
+.dice p{margin-top:16px;font-size:20px;line-height:1.45;max-width:34em}
+.camion{grid-column:1;align-self:end;width:100%;height:auto;margin-top:34px;margin-bottom:20px;overflow:visible}
+.carga{visibility:hidden}
+[data-s=carga] .c-carga,[data-s=flete] .c-flete,[data-s=mudanza] .c-mudanza{visibility:visible;animation:sube .55s cubic-bezier(.3,1.35,.5,1)}
+@keyframes sube{from{transform:translateY(-130px);opacity:0}}
+
+.pide{grid-column:2;grid-row:1/3;align-self:center;margin-block:36px 44px;background:#fff;color:var(--noche);border-radius:10px;padding:24px}
+.pide h2{font-size:32px}
+fieldset{border:0;padding:0;margin:16px 0 0}
+legend,label.et{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tres input{position:absolute;opacity:0;pointer-events:none}
+.tres label{display:grid;place-items:center;min-height:48px;border-radius:6px;background:#e6eff7;font-weight:600;font-size:16px;cursor:pointer;text-align:center}
+.tres input:checked+label{background:var(--noche);color:#fff}
+.tres input:focus-visible+label{outline:3px solid var(--azul);outline-offset:2px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.campo{width:100%;height:48px;border:2px solid #9fb3c4;border-radius:6px;background:#fff;color:var(--noche);font:16px var(--txt);padding:0 12px}
+.campo:focus{outline:0;border-color:var(--azul)}
+.campo::placeholder{color:#5f7282}
+.uno{margin-top:14px}
+.globo{margin-top:18px;background:#dff3da;border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.globo-t{font-size:15px;font-weight:600;margin-top:18px}
+.globo-t+.globo{margin-top:6px}
+.pide .btn{width:100%;margin-top:14px}
+.nota{font-size:14px;color:var(--gris);margin-top:10px;text-align:center}
+
+.serv{padding-block:clamp(56px,8vw,96px)}
+.serv .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
+.serv svg{width:100%;height:auto;border-radius:8px;background:var(--campo)}
+.serv h3{margin-top:18px}
+.serv p{margin-top:8px}
+.mas{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;color:var(--azul);text-decoration-thickness:2px;text-underline-offset:5px}
+
+.ficha{background:var(--correa);padding-block:clamp(56px,8vw,88px)}
+.ficha .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center}
+.ficha .cinco{font:800 clamp(88px,12vw,150px)/.8 var(--tit);margin-top:28px}
+.ficha .cinco small{font-size:.34em;margin-left:.2em}
+.ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:30px 0 0}
+.ficha dt{font-weight:700}
+.ficha dd{margin:0}
+.ficha svg{width:100%;height:auto}
+.ficha .nota{color:var(--noche);text-align:left;margin-top:14px}
+
+.zona{position:relative;background:var(--campo)}
+.zona .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.mapa{position:relative;height:640px;margin-left:calc(-16px - max(0px,(100vw - 1272px)/2))}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa button{position:absolute;transform:translate(-14px,-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 4px;border:0;background:none;color:var(--noche);font:600 17px var(--txt);cursor:pointer;white-space:nowrap}
+.mapa button::before{content:"";width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--azul);flex:none}
+.mapa button:hover{text-decoration:underline;text-underline-offset:4px}
+.mapa button[aria-pressed=true]::before{background:var(--correa);border-color:var(--noche)}
+.mapa .base{font-weight:800;font-size:20px}
+.mapa .base::before{border-color:var(--rojo);width:24px;height:24px}
+.mapa .oce{position:absolute;color:#fff;left:5%;top:14%;font:500 19px/1.2 var(--tit)}
+.zona .txt{padding-block:56px}
+.zona .txt p{margin-top:16px;max-width:32em}
+.zona .btn{margin-top:26px;background:var(--noche);color:#fff}
+.zona .btn:hover{background:#143a5c}
+
+.como{padding-block:clamp(56px,8vw,96px)}
+.como ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.como li b{display:block;font:800 64px/.9 var(--tit);color:var(--azul)}
+.como li h3{margin-top:8px}
+.como li p{margin-top:6px}
+.dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;margin-top:clamp(56px,8vw,96px)}
+details{border-bottom:2px solid #c9d6e1}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:10px 0;font-weight:700;font-size:19px;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 34px/1 var(--tit);color:var(--azul)}
+[open] summary::after{content:"–"}
+details p{padding-bottom:18px;max-width:38em}
+
+.pie{background:var(--mar);color:#fff;position:relative;overflow:clip}
+.pie .w{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:clamp(52px,7vw,84px) 44px}
+.pie .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.pie h3{font-size:24px;margin-bottom:10px}
+.pie a:not(.btn){display:inline-block;padding:9px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+.portada{width:100%;height:210px}
+.fin{background:var(--noche);color:#fff;font-size:14px;padding:16px 0}
+.fin .w{display:block}
+.borrador a,.fin a{font-weight:700;text-underline-offset:3px}
+.top .tel{border:0;background:none;color:inherit;font-family:inherit;font-size:17px;cursor:pointer}
+dialog{border:0;border-radius:10px;padding:28px;max-width:440px;width:calc(100% - 32px);color:var(--noche)}
+dialog::backdrop{background:#0a2740b3}
+dialog h2{font-size:32px}dialog p{margin:12px 0 20px}dialog .btn{width:100%}
+dialog .mas{width:100%;justify-content:center;border:0;background:none;font-family:inherit;font-size:16px;cursor:pointer}
+.barra{display:none}
+
+@media(max-width:1020px){
+ .top nav{display:none}
+ .hero .w{display:block}
+ .paisaje{inset:auto;top:0;height:100%;display:none}
+ .hero{background:linear-gradient(var(--azul),var(--azul))}
+ .esc{position:relative;margin-inline:-16px;padding:10px 12px 0}
+ .pide{margin:0 auto 32px;max-width:640px}
+ .serv .g{gap:24px}
+ .ficha .w,.zona .w,.dudas{grid-template-columns:minmax(0,1fr);gap:32px}
+ .mapa{height:560px;margin-inline:-16px}.mapa .oce{left:4%}
+ .zona .txt{order:-1;padding-block:52px 0}
+ .como ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie .w{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie .w>:first-child{grid-column:1/-1}
+}
+@media(min-width:1021px){.esc{display:contents}.esc .fondo{display:none}}
+@media(max-width:1020px){.esc .fondo{display:block;position:absolute;inset:auto 0 0;width:100%;height:78%}.camion{position:relative;max-width:640px;margin:14px auto 0;padding-bottom:22px}}
+@media(max-width:700px){
+ body{padding-bottom:68px}
+ .top .w{height:62px}.top .tel{display:none}
+ .marca{font-size:23px}.marca svg{width:44px;height:44px}
+ .dice p{font-size:18px}
+ .pide{margin:20px 0 28px;padding:20px 16px}
+ .serv .g{grid-template-columns:minmax(0,1fr);gap:44px}
+ .mapa button{font-size:16px}
+ .como ol{gap:28px 20px}
+ .como li b{font-size:52px}
+ .pie .w{grid-template-columns:minmax(0,1fr);gap:32px}
+ .pie .btn{width:100%}
+ .portada{height:140px}
+ .barra{position:fixed;z-index:6;inset:auto 0 0;display:grid;grid-template-columns:1.7fr 1fr;background:var(--noche);gap:8px;padding:8px 10px}
+ .barra .btn{min-height:52px;padding-inline:10px}
+}
+@media(max-width:380px){.como ol{grid-template-columns:minmax(0,1fr)}.dos{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <pattern id="p-cinta" width="44" height="8" patternUnits="userSpaceOnUse"><rect width="22" height="8" fill="#d3262b"/><rect x="22" width="22" height="8" fill="#fff"/></pattern>
+ <pattern id="p-guarda" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="16" height="16" fill="#ffc526"/><rect width="8" height="16" fill="#16202a"/></pattern>
+</defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.200A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.500h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 3h3.500l1.7 4.5-2.2 1.700a12 12 0 0 0 5.8 5.800l1.7-2.200L21 14.500V18a3 3 0 0 1-3.3 3A16 16 0 0 1 3 6.3 3 3 0 0 1 6 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+<symbol id="sello" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#ffc526"/><path d="M41 18h18l25 66H16z" fill="#0a2740"/><path d="M50 26v9M50 44v12M50 65v15" stroke="#fff" stroke-width="7"/></symbol>
+
+<!-- cargas: apoyan en y=172 -->
+<symbol id="g-carga" viewBox="0 0 760 310" overflow="visible">
+ <g fill="#dcab69" stroke="#8a5d33" stroke-width="2"><path d="M44 158h182v14H44zM44 144h182v14H44zM52 130h166v14H52zM52 116h166v14H52zM60 102h150v14H60z"/></g><path d="M58 151h60M150 165h54M70 123h48M140 137h60M84 109h70" stroke="#8a5d33" stroke-width="1.5"/>
+ <g fill="#d3262b"><circle cx="256" cy="72" r="9"/><circle cx="274" cy="68" r="9"/><circle cx="292" cy="71" r="9"/><circle cx="336" cy="72" r="9"/><circle cx="354" cy="68" r="9"/><circle cx="372" cy="71" r="9"/></g>
+ <g fill="#c08a55" stroke="#7b5230" stroke-width="3"><path d="M240 74h72v48h-72zM318 74h72v48h-72zM240 124h72v48h-72zM318 124h72v48h-72z"/></g><path d="M240 90h72M240 106h72M318 90h72M318 106h72M240 140h72M240 156h72M318 140h72M318 156h72" stroke="#7b5230" stroke-width="2.5"/>
+ <g fill="#8c4a2a" stroke="#4f2814" stroke-width="2"><path d="M412 88h56q14 42 0 84h-56q-14-42 0-84zM488 88h56q14 42 0 84h-56q-14-42 0-84z"/></g><path d="M409 102h62M405 122h70M405 140h70M409 158h62M485 102h62M481 122h70M481 140h70M485 158h62" stroke="#c4cdd5" stroke-width="4"/>
+ <g fill="none" stroke-width="7"><path d="M96 172V99M176 172V99" stroke="#ffd84a"/><path d="M315 172V68" stroke="#ffd84a"/><path d="M440 172V85M516 172V85" stroke="#ffd84a"/></g>
+</symbol>
+<symbol id="g-flete" viewBox="0 0 760 310" overflow="visible">
+ <path d="M44 162h132v12H44z" fill="#7b5230"/>
+ <g fill="#cf9a62" stroke="#8a5d33" stroke-width="2"><path d="M50 122h60v40H50zM110 122h60v40h-60zM50 82h60v40H50zM110 82h60v40h-60z"/></g><path d="M74 82v14h12V82M134 82v14h12V82M74 122v14h12v-14M134 122v14h12v-14" fill="#efe0c8"/>
+ <path d="M190 162h134v12H190z" fill="#7b5230"/>
+ <g fill="#e9e4da" stroke="#9a9384" stroke-width="2"><rect x="194" y="142" width="64" height="20" rx="8"/><rect x="258" y="142" width="64" height="20" rx="8"/><rect x="202" y="122" width="56" height="20" rx="8"/><rect x="258" y="122" width="56" height="20" rx="8"/><rect x="194" y="102" width="64" height="20" rx="8"/><rect x="258" y="102" width="64" height="20" rx="8"/></g>
+ <g stroke="#7c1216" stroke-width="2" fill="#d3262b"><rect x="340" y="92" width="50" height="82" rx="4"/><rect x="394" y="92" width="50" height="82" rx="4"/></g><path d="M340 118h50M340 146h50M394 118h50M394 146h50" stroke="#7c1216" stroke-width="3"/>
+ <path d="M462 72h86v100h-86z" fill="#33475a" stroke="#16202a" stroke-width="2"/><path d="M462 90l86-10M462 112l86-12M462 134l86-12M462 156l86-12" stroke="#8fa5b8" stroke-width="2.5"/>
+ <g fill="none" stroke="#ffd84a" stroke-width="7"><path d="M110 172V79M258 172V99M392 172V89M505 172V69"/></g>
+</symbol>
+<symbol id="g-mudanza" viewBox="0 0 760 310" overflow="visible">
+ <g fill="#cf9a62" stroke="#8a5d33" stroke-width="2"><path d="M44 126h70v48H44zM54 84h54v42H54z"/></g><path d="M72 126v16h14v-16M76 84v14h11V84" fill="#efe0c8"/>
+ <path d="M82 84c-3-22-20-26-26-24 2 12 12 20 24 22M82 84c0-24 14-34 26-32-1 14-12 26-24 32" fill="#3f8f4d"/>
+ <path d="M124 90h76v84h-76z" fill="#f4f6f8" stroke="#8796a3" stroke-width="2"/><path d="M124 108h76" stroke="#8796a3" stroke-width="2"/><circle cx="162" cy="140" r="23" fill="#33475a" stroke="#8796a3" stroke-width="5"/><circle cx="188" cy="99" r="4" fill="#d3262b"/>
+ <path d="M216 118q0-16 16-16h140q16 0 16 16v56H216z" fill="#17807a"/><path d="M208 134q0-10 12-10t12 10v40h-24zM372 134q0-10 12-10t12 10v40h-24z" fill="#0f5f5b"/><path d="M302 104v40M232 146h140" stroke="#0f5f5b" stroke-width="3"/>
+ <path d="M412 62q0-6 6-6h22q6 0 6 6v112h-34z" fill="#fff" stroke="#9fb3c4" stroke-width="2"/><path d="M412 82h34M412 104h34M412 126h34M412 148h34" stroke="#9fc3e0" stroke-width="4"/>
+ <path d="M462 52h84v122h-84z" fill="#dfe6ec" stroke="#74828e" stroke-width="2"/><path d="M462 94h84" stroke="#74828e" stroke-width="3"/><path d="M474 66v18M474 104v30" stroke="#74828e" stroke-width="5" stroke-linecap="round"/>
+ <g fill="none" stroke="#ffd84a" stroke-width="7"><path d="M429 172V53M518 172V49"/></g>
+</symbol>
+
+<symbol id="rueda" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#16202a"/><circle cx="40" cy="40" r="25" fill="#ccd5dc"/><circle cx="40" cy="40" r="19" fill="#8c99a4"/><circle cx="40" cy="40" r="9" fill="#e9eef2"/><g fill="#33475a"><circle cx="40" cy="26" r="2.6"/><circle cx="52" cy="33" r="2.6"/><circle cx="52" cy="47" r="2.6"/><circle cx="40" cy="54" r="2.6"/><circle cx="28" cy="47" r="2.6"/><circle cx="28" cy="33" r="2.6"/></g></symbol>
+<symbol id="vehiculo" viewBox="0 0 760 310" overflow="visible">
+ <ellipse cx="385" cy="300" rx="372" ry="9" fill="#0a2740" opacity=".35"/>
+ <path d="M30 212h600v20H30z" fill="#1c2833"/>
+ <path d="M330 232h92v24h-92z" fill="#33475a"/><path d="M448 238h112v9H448z" fill="url(#p-guarda)"/><path d="M252 232h58v30h-58z" fill="#16202a"/>
+ <path d="M116 244a50 50 0 0 1 98 0" fill="none" stroke="#16202a" stroke-width="7"/>
+ <path d="M558 212V46l20 10v156z" fill="#c9481f"/><path d="M558 46l20 10v-6l-20-10z" fill="#96300f"/>
+ <path d="M22 164h538v44H22z" fill="#ea5b2c"/><path d="M22 164h538v7H22z" fill="#f78d66"/><path d="M34 180h88v20H34zM142 180h88v20h-88zM250 180h88v20h-88zM358 180h88v20h-88zM466 180h82v20h-82z" fill="#d44d20"/>
+ <path d="M132 162v46M240 162v46M348 162v46M456 162v46" stroke="#96300f" stroke-width="6"/><g fill="#ffc526"><path d="M129 186h6v12h-6zM237 186h6v12h-6zM345 186h6v12h-6zM453 186h6v12h-6z"/></g>
+ <path d="M22 207h538v8H22z" fill="url(#p-cinta)"/>
+ <path d="M18 214h16v16H18z" fill="#d3262b"/>
+ <path d="M590 254V94q0-16 16-16h86q13 0 17 12l27 76q4 11 4 24v64h-39a50 50 0 0 0-98 0z" fill="#fff"/>
+ <path d="M590 236v18h13a50 50 0 0 1 5-18z" fill="#d5dee6"/>
+ <path d="M699 78q8 3 11 12l27 78-10 2-28-80z" fill="#12324d"/>
+ <path d="M622 98h62q7 0 9 7l19 57h-90z" fill="#12324d"/><path d="M640 98h22l-22 64h-18v-10z" fill="#2c587c"/><path d="M684 98q7 0 9 7l19 57h-16z" fill="#1d4565"/>
+ <path d="M614 92v128h18" fill="none" stroke="#b6c4d0" stroke-width="2.5"/><path d="M620 174h18v7h-18z" fill="#33475a"/>
+ <use href="#sello" x="646" y="168" width="40" height="40"/>
+ <path d="M708 104l20 4" stroke="#16202a" stroke-width="4"/><rect x="722" y="106" width="13" height="42" rx="5" fill="#16202a"/>
+ <path d="M722 194h18v18h-14z" fill="#ffe9a8" stroke="#9fb3c4" stroke-width="2"/><path d="M728 216h12v8h-12z" fill="#f08a1c"/><path d="M698 236h46v18h-42z" fill="#c3ced7"/>
+ <use href="#rueda" x="125" y="220" width="80" height="80"/><use href="#rueda" x="612" y="220" width="80" height="80"/>
+</symbol>
+<defs><g id="valle">
+ <path d="M0 176l120-70 90 44 150-104 120 80 100-34 160 70 150-118 130 84 150-70 120 72 130-46 180 78v170H0z" fill="#5d86a8"/>
+ <path d="M322 72l38-26 44 29-22 16-20-12-18 14zM856 72l34-28 46 31-24 14-20-12-16 12zM1138 72l32-14 34 20-20 12-18-9-14 8z" fill="#fff"/>
+ <path d="M0 200q180-60 380-14t400-20 420 14 400-20v170H0z" fill="#3f7d4a"/>
+ <path d="M0 232q260-44 560-10t560-8 480 0v116H0z" fill="#6da14f"/>
+ <path d="M0 256q400-22 800-4t800-6v84H0z" fill="#c3d69b"/>
+ <path d="M0 274h1600v56H0z" fill="#33475a"/><path d="M0 274h1600v4H0z" fill="#dfe6ec"/><path d="M0 312h1600" stroke="#ffc526" stroke-width="5" stroke-dasharray="70 50"/>
+</g></defs>
+</svg>
+
+<p class="borrador">Diseño de muestra de <a href="https://digitalizalab.cl/">Digitaliza Lab</a>. Fletes Buen Trecho es una empresa inventada.</p>
+
+<header class="top claro"><div class="w">
+ <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#sello"/></svg>Fletes Buen Trecho</a>
+ <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#camion">El camión</a><a href="#cobertura">Cobertura</a><a href="#preguntas">Preguntas</a></nav>
+ <button class="tel" type="button" data-demo>+56 9 0000 0000</button>
+</div></header>
+
+<main>
+<section class="hero" id="inicio" data-s="carga">
+ <svg class="paisaje" viewBox="0 0 1600 330" preserveAspectRatio="none" aria-hidden="true"><use href="#valle"/></svg>
+ <div class="w">
+  <div class="dice">
+   <h1>Fletes, carga y mudanzas desde Talca a todo el Maule</h1>
+   <p>Camión plano con barandas, hasta 4 toneladas. Retiramos en tu puerta y entregamos en la de destino.</p>
+  </div>
+  <div class="esc">
+   <svg class="fondo" viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#valle"/></svg>
+   <svg class="camion" viewBox="0 0 760 310" role="img" aria-label="Ilustración de un camión naranjo cargado en una ruta del valle">
+    <use class="carga c-carga" href="#g-carga"/><use class="carga c-flete" href="#g-flete"/><use class="carga c-mudanza" href="#g-mudanza"/>
+    <use href="#vehiculo"/>
+   </svg>
+  </div>
+  <form class="pide claro" id="cotizar">
+   <h2>Cotiza tu traslado</h2>
+   <fieldset><legend>Qué necesitas</legend>
+    <div class="tres">
+     <span><input type="radio" name="s" id="s-carga" value="carga" checked><label for="s-carga">Carga</label></span>
+     <span><input type="radio" name="s" id="s-flete" value="flete"><label for="s-flete">Flete</label></span>
+     <span><input type="radio" name="s" id="s-mudanza" value="mudanza"><label for="s-mudanza">Mudanza</label></span>
+    </div></fieldset>
+   <div class="dos">
+    <div><label class="et" for="desde">Desde</label><input class="campo" id="desde" list="lugares" value="Talca" placeholder="Comuna" autocomplete="off"></div>
+    <div><label class="et" for="hasta">Hasta</label><input class="campo" id="hasta" list="lugares" value="Constitución" placeholder="Comuna" autocomplete="off"></div>
+   </div>
+   <div class="dos">
+    <div><label class="et" for="fecha">Fecha, si la tienes</label><input class="campo" id="fecha" type="date"></div>
+    <div><label class="et" for="que">Qué llevas</label><input class="campo" id="que" placeholder="Ej.: 3 bins" autocomplete="off"></div>
+   </div>
+   <datalist id="lugares"></datalist>
+   <p class="globo-t">Tu mensaje queda así:</p>
+   <p class="globo" id="msj"></p>
+   <button class="btn" id="enviar" type="submit"><svg aria-hidden="true"><use href="#i-chat"/></svg>Abrir en WhatsApp</button>
+   <p class="nota">Puedes revisarlo antes de enviarlo.</p>
+  </form>
+ </div>
+</section>
+<div class="cinta"></div>
+
+<section class="serv claro" id="servicios"><div class="w">
+ <h2>Qué movemos</h2>
+ <div class="g">
+  <article><svg viewBox="16 34 566 190" role="img" aria-label="Madera, bins de fruta y barricas amarradas sobre la plataforma"><use href="#g-carga" width="760" height="310"/><use href="#vehiculo" width="760" height="310"/></svg>
+   <h3>Transporte de carga</h3><p>Madera, fruta, materiales y pallets, para campos, obras y comercios.</p><a class="mas" href="#cotizar" data-ir="carga">Cotizar carga</a></article>
+  <article><svg viewBox="16 34 566 190" role="img" aria-label="Cajas, sacos y tambores sobre la plataforma"><use href="#g-flete" width="760" height="310"/><use href="#vehiculo" width="760" height="310"/></svg>
+   <h3>Fletes regionales</h3><p>Un viaje directo con lo tuyo, o una ruta programada si despachas seguido entre comunas.</p><a class="mas" href="#cotizar" data-ir="flete">Cotizar un flete</a></article>
+  <article><svg viewBox="16 34 566 190" role="img" aria-label="Refrigerador, colchón, sofá, lavadora y cajas sobre la plataforma"><use href="#g-mudanza" width="760" height="310"/><use href="#vehiculo" width="760" height="310"/></svg>
+   <h3>Mudanzas</h3><p>Casas, oficinas y bodegas. También embalamos, cargamos y descargamos por ti.</p><a class="mas" href="#cotizar" data-ir="mudanza">Cotizar mudanza</a></article>
+ </div>
+</div></section>
+
+<section class="ficha claro" id="camion"><div class="w">
+ <div>
+  <h2>El camión que llega a tu puerta</h2>
+  <p class="cinco">4<small>toneladas</small></p>
+  <dl><dt>Tipo</dt><dd>Plano, con barandas que se abren</dd><dt>Sirve para</dt><dd>Pallets, madera, fruta, materiales y mudanzas</dd><dt>Amarre</dt><dd>Cintas y esquineros en cada viaje</dd><dt>Entra a</dt><dd>Calles urbanas, caminos rurales y obras</dd></dl>
+ </div>
+ <div><svg viewBox="0 30 760 285" role="img" aria-label="Ilustración del camión con la plataforma vacía"><use href="#vehiculo" width="760" height="310"/></svg>
+ <p class="nota">En un sitio real, aquí van las fotos del camión de la empresa.</p></div>
+</div></section>
+
+<section class="zona claro" id="cobertura"><div class="w">
+ <div class="mapa" id="mapa">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="costa" fill="#0a4a82"/><path id="rutas" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+  <span class="oce">Océano<br>Pacífico</span>
+ </div>
+ <div class="txt">
+  <h2>Salimos de Talca y cubrimos la Región del Maule</h2>
+  <p>De la costa a la precordillera, por ruta principal o camino rural. Toca tu destino en el mapa y queda puesto en la cotización.</p>
+  <a class="btn" href="#cotizar" id="ir-mapa">Cotizar a Constitución</a>
+ </div>
+</div></section>
+
+<section class="como claro"><div class="w">
+ <h2>Así se coordina un traslado</h2>
+ <ol>
+  <li><b>1</b><h3>Cotizas</h3><p>Nos dices origen, destino, fecha y qué llevas.</p></li>
+  <li><b>2</b><h3>Acordamos</h3><p>Dejamos fijos el precio, el horario y la forma de pago.</p></li>
+  <li><b>3</b><h3>Retiramos</h3><p>Cargamos en tu casa, bodega, obra o campo.</p></li>
+  <li><b>4</b><h3>Entregamos</h3><p>Descargamos en destino y confirmamos la recepción contigo.</p></li>
+ </ol>
+ <div class="dudas" id="preguntas">
+  <h2>Antes de cotizar</h2>
+  <div>
+   <details open><summary>¿Cuánto demora el traslado?</summary><p>Dentro de la región, casi siempre se carga y se entrega el mismo día. Al cotizar te decimos la hora de retiro.</p></details>
+   <details><summary>¿Cómo se paga?</summary><p>Con transferencia al entregar. Si eres empresa, trabajamos con factura.</p></details>
+   <details><summary>¿Ayudan a cargar?</summary><p>Sí. Cuéntanos si hay escaleras o cosas pesadas, para llevar a las personas que hacen falta.</p></details>
+   <details><summary>¿Hacen viajes fuera de la región?</summary><p>Sí, con fecha acordada. Escribe la ciudad de destino en la cotización y te damos el valor.</p></details>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<div class="cinta"></div>
+<footer class="pie" id="contacto"><div class="w">
+ <div><h2>Hablemos de tu traslado</h2>
+  <div class="acc"><button class="btn" type="button" data-demo><svg aria-hidden="true"><use href="#i-chat"/></svg>Escribir por WhatsApp</button><button class="btn linea" type="button" data-demo><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</button></div></div>
+ <div><h3>Contacto</h3>+56 9 0000 0000<br>Número de ejemplo<br>Talca, Región del Maule</div>
+ <div><h3>Horario</h3>Lunes a viernes, 8:00 a 19:00<br>Sábado, 9:00 a 14:00<br>Domingo cerrado</div>
+</div>
+<svg class="portada" viewBox="0 0 1600 210" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustración de roqueríos en la costa del Maule">
+ <path d="M0 120h1600v90H0z" fill="#083a67"/>
+ <path d="M640 136q-6-62 44-88 40-22 84 4 34 22 40 84zM822 136q0-36 34-48 40-8 58 48zM560 136q4-26 28-28 22 0 32 28z" fill="#8d9a8f"/>
+ <path d="M664 82q10-26 40-32-14 30-18 86h-34q0-30 12-54zM836 110q8-14 24-18-8 20-10 44h-22z" fill="#a9b5a6"/>
+ <path d="M0 92q120-34 250 6t130 38H0zM1200 136q110-60 230-62t170 10v52z" fill="#3f7d4a"/>
+ <path d="M560 146h480M180 170h260M700 182h420M1200 164h260M60 196h180" stroke="#2f7ab5" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</footer>
+<p class="fin"><span class="w">Diseño de muestra de Digitaliza Lab. No es el sitio de un cliente. <a href="https://digitalizalab.cl/#servicios">Quiero una página así</a></span></p>
+
+<div class="barra"><a class="btn" id="barra-wa" href="#cotizar"><svg aria-hidden="true"><use href="#i-chat"/></svg>Cotizar</a><button class="btn linea" type="button" data-demo><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</button></div>
+
+<dialog id="demo" class="claro" aria-labelledby="demo-t"><h2 id="demo-t">Hasta aquí llega la muestra</h2>
+<p>En el sitio de tu empresa, este botón abre WhatsApp con el mensaje escrito o llama a tu número.</p>
+<a class="btn" href="https://digitalizalab.cl/#servicios">Quiero una página así</a><form method="dialog"><button class="mas">Seguir mirando</button></form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// nombre, latitud, longitud (posición esquemática)
+const L=[['Curicó',-34.98,-71.24],['Licantén',-34.98,-72.00],['Constitución',-35.33,-72.38],['Talca',-35.43,-71.66],['Linares',-35.85,-71.59],['Cauquenes',-35.97,-72.32],['Parral',-36.14,-71.83]];
+const x=o=>(o+72.95)/2.35*100, y=a=>(-34.74-a)/1.65*100, P=n=>{const l=L.find(l=>l[0]===n);return[x(l[2]),y(l[1])]};
+$('lugares').innerHTML=L.map(l=>`<option value="${l[0]}">`).join('');
+// costa simplificada
+const C=[[-34.6,-72.05],[-34.93,-72.19],[-35.1,-72.22],[-35.33,-72.44],[-35.55,-72.62],[-35.83,-72.6],[-35.97,-72.74],[-36.2,-72.8],[-36.5,-72.86]];
+$('costa').setAttribute('d','M-1-6'+C.map(c=>`L${x(c[1]).toFixed(1)} ${y(c[0]).toFixed(1)}`).join('')+'L-1 104Z');
+const R=[['Curicó','Talca','Linares','Parral'],['Curicó','Licantén','Constitución','Talca'],['Constitución','Cauquenes','Parral']];
+$('rutas').setAttribute('d',R.map(r=>'M'+r.map(n=>P(n).map(v=>v.toFixed(1)).join(' ')).join('L')).join(''));
+for(const l of L){const b=document.createElement('button');b.type='button';b.textContent=l[0];b.dataset.l=l[0];if(l[0]==='Talca')b.className='base';[b.style.left,b.style.top]=P(l[0]).map(v=>v+'%');b.onclick=()=>{$('hasta').value=l[0];if($('desde').value.trim()===l[0])$('desde').value='';pinta()};$('mapa').append(b)}
+
+const S={carga:'un transporte de carga',flete:'un flete',mudanza:'una mudanza'};
+function pinta(){
+ const s=document.querySelector('[name=s]:checked').value,v=i=>$(i).value.trim();
+ $('inicio').dataset.s=s;$('que').placeholder={carga:'Ej.: 3 bins',flete:'Ej.: 20 cajas',mudanza:'Ej.: 2 dormitorios'}[s];
+ const f=v('fecha').split('-').reverse().join('-');
+ const t=[`Hola, quiero cotizar ${S[s]}.`,`Desde: ${v('desde')||'por confirmar'}`,`Hasta: ${v('hasta')||'por confirmar'}`,f&&`Fecha: ${f}`,v('que')&&`Llevo: ${v('que')}`].filter(Boolean).join('\n');
+ $('msj').textContent=t;
+ $('ir-mapa').textContent=v('hasta')?`Cotizar a ${v('hasta')}`:'Cotizar mi traslado';
+ document.querySelectorAll('#mapa button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===v('hasta')));
+}
+$('cotizar').addEventListener('input',pinta);$('cotizar').addEventListener('change',pinta);
+$('cotizar').addEventListener('submit',e=>{e.preventDefault();$('demo').showModal()});
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>$('demo').showModal()));
+document.querySelectorAll('[data-ir]').forEach(a=>a.addEventListener('click',()=>{$('s-'+a.dataset.ir).checked=true;pinta()}));
+const d=new Date();$('fecha').min=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+pinta();
+}
+</script>
+
+</body></html>
