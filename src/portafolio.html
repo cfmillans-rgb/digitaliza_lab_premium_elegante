@@ -20,6 +20,8 @@
     "texto": "Un fotógrafo que quería que vieran su trabajo antes de contactarlo. Las fotos van a pantalla completa, la galería se ordena por categorías y las reservas llegan por WhatsApp." }
 ] -%}
 {%- set muestras = [
+  { "id": "punto-cruz", "nombre": "Punto Cruz", "rubro": "Enfermería a domicilio", "url": "/demos/punto-cruz.html", "movil": "movil-punto-cruz.webp",
+    "texto": "Toda la página está bordada en punto cruz. El visitante escribe a quién van a cuidar, el nombre se borda en un paño y el mensaje de WhatsApp se escribe solo." },
   { "id": "cabanas-tres-tejuelas", "nombre": "Cabañas Tres Tejuelas", "rubro": "Arriendo de cabañas", "url": "/demos/cabanas-tres-tejuelas.html", "movil": "movil-cabanas-tres-tejuelas.webp",
     "texto": "La portada pasa de la tarde a la noche. El visitante elige cabaña y noches, ve la luna que le toca y el pedido por WhatsApp se escribe solo." },
   { "id": "clinica-hebra", "nombre": "Clínica Hebra", "rubro": "Clínica dental y estética facial", "url": "/demos/clinica-hebra.html", "movil": "movil-clinica-hebra.webp",
@@ -135,9 +137,9 @@
     @media (min-width: 1000px) {
       .muestras { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-bottom: 6rem; }
       .muestras li { grid-column: span 2; }
-      .muestras li:nth-child(-n+4) { grid-column: span 3; gap: 1.75rem; }
-      .muestras li:nth-child(-n+4) h3 { font-size: 1.75rem; }
-      .muestras li:nth-child(-n+4) .texto { font-size: 1.05rem; }
+      .muestras li:nth-child(-n+2) { grid-column: span 3; gap: 1.75rem; }
+      .muestras li:nth-child(-n+2) h3 { font-size: 1.75rem; }
+      .muestras li:nth-child(-n+2) .texto { font-size: 1.05rem; }
     }
 
     /* Precio y contacto */
