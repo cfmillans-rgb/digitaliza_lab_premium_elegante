@@ -1,6 +1,6 @@
     /* === PAGO: WEBPAY + TRANSFERENCIA (partials/pago-webpay.njk). Colores: partials/tema.css === */
     .pago-opciones { display: flex; flex-direction: column; gap: 1.1rem; }
-    .pago-aviso-previo { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-text-2); background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 12px; padding: 0.75rem 0.9rem; }
+    .pago-aviso-previo { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-text-2); background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 1rem; padding: 0.75rem 0.9rem; }
     .pago-aviso-previo strong { color: var(--color-text); }
     .pago-aviso-previo a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 2px; }
     .pago-webpay, .pago-transferencia { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -11,10 +11,10 @@
     .pago-btn { display: flex; width: 100%; justify-content: center; box-sizing: border-box; text-align: center; }
     /* Sin la casilla marcada, el botón de Webpay lleva .is-disabled, pero no se ve apagado:
        al tocarlo, el script muestra el aviso (.pago-aviso) y lleva el foco a la casilla. */
-    .pago-aviso { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--color-text); }
+    .pago-aviso { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--color-text); }
     .pago-aviso:empty { display: none; }
     .pago-nota { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-text-3); text-align: center; }
-    .pago-nota strong { color: var(--color-text); font-weight: 600; }
-    .pago-recomendado { color: var(--color-success); font-weight: 600; }
+    .pago-nota strong { color: var(--color-text); font-weight: 700; }
+    .pago-recomendado { color: var(--color-text); font-weight: 700; }
     .pago-ya-pague a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 2px; }
     .pago-ya-pague a:hover { text-decoration-color: currentColor; }

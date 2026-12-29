@@ -73,6 +73,9 @@
       --color-focus: #12110a;
     }
     .bloque-negro, .bloque-naranjo, .bloque-claro { background-color: var(--color-bg); color: var(--color-text-2); }
+    /* Letra del sitio: texto en 450, títulos en 800, botones en 750 */
+    body { font-family: var(--letra); font-weight: 450; }
+    h1, h2, h3 { text-wrap: balance; }
     ::selection { background: var(--color-text); color: var(--color-bg); }
     /* Foco visible al navegar con teclado, igual en todo el sitio */
     :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
@@ -82,7 +85,7 @@
     .btn-primary, .btn-secondary, .btn-ghost {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
       min-height: 3.5rem; padding: 0.5rem 1.6rem; border-radius: 999px; box-sizing: border-box;
-      font-size: 1.125rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.01em; text-align: center;
+      font-family: inherit; font-size: 1.125rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.01em; text-align: center;
       text-decoration: none; cursor: pointer; transition: transform 0.18s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s;
     }
     .btn-primary { background: var(--color-accent); border: 2px solid var(--color-accent); color: var(--color-on-accent); }
@@ -96,8 +99,9 @@
     /* Enlace dentro de un texto: del color del texto, con subrayado naranjo */
     .enlace { color: var(--color-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-linea); text-decoration-thickness: 2px; text-underline-offset: 3px; }
     .enlace:hover { text-decoration-color: currentColor; }
+    /* Si la persona pidió reducir el movimiento, nada se mueve en ninguna página */
     @media (prefers-reduced-motion: reduce) {
-      .btn-primary, .btn-secondary, .btn-ghost { transition: none; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
       .btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover { transform: none; }
     }
     /* Logo (partials/logo.njk) */

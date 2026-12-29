@@ -64,7 +64,6 @@
 {% include "partials/estilos-articulo.css" %}
 {% include "partials/colores-portafolio.css" %}
     html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     *, *::before, *::after { box-sizing: border-box; }
     img { display: block; max-width: 100%; height: auto; }
     .marco { max-width: 75rem; margin: 0 auto; padding: 0 1.25rem; }
@@ -76,13 +75,13 @@
 
     /* Inicio: título corto y la tira de pantallas, que lleva a cada trabajo */
     .inicio { padding: 3rem 0 3.5rem; overflow: hidden; }
-    .inicio h1 { font-size: clamp(2.2rem, 7.6vw, 4.25rem); font-weight: 600; line-height: 1.03; letter-spacing: -0.035em; color: var(--color-text); max-width: 15ch; margin: 0 0 1rem; text-wrap: balance; }
+    .inicio h1 { font-size: clamp(2.2rem, 7.6vw, 4.25rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.045em; color: var(--color-text); max-width: 15ch; margin: 0 0 1rem; text-wrap: balance; }
     .inicio p { font-size: 1.1rem; line-height: 1.55; max-width: 38rem; margin: 0; }
     .tira { list-style: none; margin: 1.25rem auto 0; padding: 0.75rem 1.25rem 0.5rem; max-width: 75rem; display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 1.25rem; scrollbar-width: none; }
     .tira::-webkit-scrollbar { display: none; }
     .tira li { flex: 0 0 43%; max-width: 13rem; min-width: 0; scroll-snap-align: start; }
     .tira a { display: block; border-radius: 1.4rem; }
-    .tira strong { display: block; margin-top: 0.75rem; font-size: 0.95rem; font-weight: 600; line-height: 1.25; color: var(--color-text); }
+    .tira strong { display: block; margin-top: 0.75rem; font-size: 0.95rem; font-weight: 700; line-height: 1.25; color: var(--color-text); }
     .tira span { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: var(--color-text-2); }
     @media (min-width: 1000px) {
       .inicio h1 { max-width: 20ch; }
@@ -91,18 +90,17 @@
       .tira .cel { transition: transform 0.25s ease; }
       .tira a:hover .cel, .tira a:focus-visible .cel { transform: translateY(-0.5rem); }
     }
-    @media (prefers-reduced-motion: reduce) { .tira .cel { transition: none; } }
 
     .titular { padding-top: 3rem; padding-bottom: 2.5rem; }
-    h2.sec { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; color: var(--color-text); margin: 0 0 0.75rem; text-wrap: balance; }
+    h2.sec { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: var(--color-text); margin: 0 0 0.75rem; text-wrap: balance; }
     .titular p { font-size: 1.05rem; line-height: 1.6; max-width: 42rem; margin: 0; }
     .titular strong { color: var(--color-text); }
 
     /* Proyectos en uso: una franja del color de cada marca */
     .obra { overflow: hidden; }
     .obra .marco { display: grid; gap: 2.25rem; padding-top: 3rem; }
-    .obra h3 { font-size: clamp(1.9rem, 7vw, 3.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; margin: 0 0 0.6rem; }
-    .obra .rubro { font-weight: 600; margin: 0 0 1.1rem; }
+    .obra h3 { font-size: clamp(1.9rem, 7vw, 3.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; margin: 0 0 0.6rem; }
+    .obra .rubro { font-weight: 700; margin: 0 0 1.1rem; }
     .obra .texto { font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.6rem; max-width: 34rem; }
     .obra .aviso { font-size: 0.9rem; line-height: 1.5; margin: 1.1rem 0 0; max-width: 30rem; }
     .obra .cel { border-color: transparent; }
@@ -127,8 +125,8 @@
     /* Diseños de muestra */
     .muestras { list-style: none; margin: 0; padding: 0 0 4rem; display: grid; gap: 2.25rem; }
     .muestras li { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1.1rem; align-items: center; min-width: 0; }
-    .muestras h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-text); margin: 0 0 0.25rem; }
-    .muestras .rubro { font-size: 0.9rem; font-weight: 600; margin: 0 0 0.6rem; }
+    .muestras h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--color-text); margin: 0 0 0.25rem; }
+    .muestras .rubro { font-size: 0.9rem; font-weight: 700; margin: 0 0 0.6rem; }
     .muestras .texto { font-size: 0.95rem; line-height: 1.5; margin: 0 0 0.75rem; }
     .muestras .enlaces { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
     .muestras .enlace { padding: 0.65rem 0; font-size: 0.95rem; }
@@ -144,7 +142,7 @@
     /* Precio y contacto */
     .precio { background: var(--color-bg-subtle); }
     .precio .marco { padding-block: 3.5rem; display: grid; gap: 1.75rem; }
-    .precio .monto { font-size: clamp(2.6rem, 10vw, 4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--color-text); margin: 0 0 0.5rem; }
+    .precio .monto { font-size: clamp(2.6rem, 10vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--color-text); margin: 0 0 0.5rem; }
     .precio .monto small { font-size: 1.1rem; letter-spacing: 0; }
     .precio p { line-height: 1.6; margin: 0 0 0.9rem; }
     .precio .detalle p { max-width: 38rem; }
