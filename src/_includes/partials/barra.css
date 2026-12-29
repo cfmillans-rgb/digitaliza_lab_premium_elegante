@@ -40,6 +40,12 @@
       html:not(.js) .barra-l { position: static; order: 3; display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 0 1.1rem; max-height: none; padding: 0; overflow: visible; border-radius: 0; background: none; color: inherit; }
       html:not(.js) .barra-l a { font-size: 1.0625rem; font-weight: 700; color: inherit; }
     }
+    /* Página muy ampliada: lo de la barra se junta un poco, para que «Menú» respete el margen de la derecha.
+       Va en px porque bajo este ancho los topes en vw mandan con cualquier tamaño de letra. */
+    @media (max-width: 289px) {
+      .barra-w { gap: 2.8vw; }
+      .barra-m { width: 15vw; }
+    }
     @media (min-width: 56.25em) {
       :root { --barra-alto: 5.25rem; --margen: clamp(40px, 4.45vw, 76px); }
       .barra-w { gap: 1.875rem; }
