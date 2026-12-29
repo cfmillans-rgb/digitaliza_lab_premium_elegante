@@ -105,6 +105,8 @@ dialog .msj{margin-block:16px 22px}
 }
 @media(max-width:375px){.cs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.ss{grid-template-columns:minmax(0,1fr);gap:44px}.datos .w{grid-template-columns:minmax(0,1fr)}.ss .s{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:20px;text-align:left}.s .dib{grid-row:1/5;align-self:start;margin:0}.s h3{margin-top:2px;font-size:22px}.s p{margin-inline:0;font-size:17px}.s .est{justify-self:start;align-self:start}}
+/* Página ampliada en el celular: el dibujo de cada cuidado va arriba del texto */
+@media(max-width:250px){.ss .s{grid-template-columns:minmax(0,1fr)}.s .dib{grid-row:auto;margin-bottom:14px}.cs input{padding-inline:8px}dialog{padding:28px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>

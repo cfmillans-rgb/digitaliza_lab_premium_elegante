@@ -35,6 +35,7 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
    - Los títulos y los precios llevan un tope en `vw`, medido para que quepa su palabra más larga: `font-size: min(1.6rem, 11.5vw)`.
    - Las columnas usan `minmax(0, 1fr)` y los cortes de ancho van en `em`, que siguen la letra elegida (con letra normal, 22em = 352 px, 45em = 720 px y 56.25em = 900 px). En Tailwind, `sm:`, `md:` y `lg:` ya vienen en `em`.
    - Un RUT o un correo dentro de un texto lleva `class="entero"`, y el correo se escribe `{{ empresa.email | replace("@", "@<wbr>") | safe }}`. En los precios destacados, `+&nbsp;IVA`, para que no quede solo en otro renglón.
+   - Los diseños de muestra (`src/demos/`) son páginas completas, con su propio CSS y la letra en `px`: no usan `tema.css` ni la barra y el pie del sitio. Sus reglas para pantallas angostas van al final de su `<style>`; si cambias uno, míralo también a 195, 240, 320 y 360 px, y toca lo que se elige o se abre (una cabaña, un cuidado, la ventana del mensaje), porque ahí es donde un nombre se corta.
 
 ## Campañas y UTM
 

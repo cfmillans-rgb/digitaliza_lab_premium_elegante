@@ -167,6 +167,23 @@ dialog .mas{width:100%;justify-content:center;border:0;background:none;font-fami
  .barra .btn{min-height:52px;padding-inline:10px}
 }
 @media(max-width:380px){.como ol{grid-template-columns:minmax(0,1fr)}.dos{grid-template-columns:minmax(0,1fr)}}
+/* Celular muy angosto o página ampliada: los nombres de arriba del mapa van sobre su punto, y lo que iba lado a lado baja de renglón */
+@media(max-width:310px){
+ .tres{grid-template-columns:repeat(3,auto)}
+ .mapa button{padding-right:0;font-size:min(16px,7vw)}.mapa .base{font-size:min(20px,8.8vw)}.mapa .oce{font-size:min(19px,8.4vw)}
+ .mapa [data-l="Curicó"],.mapa [data-l="Licantén"]{flex-direction:column-reverse;align-items:flex-start;gap:2px;padding:0;transform:translate(-10px,calc(-100% + 14px))}
+ .barra .btn{padding-inline:6px}
+}
+@media(max-width:270px){
+ .marca{font-size:min(23px,9.4vw)}
+ h1{font-size:min(40px,18.5vw)}
+ .tres,.ficha dl{grid-template-columns:minmax(0,1fr)}
+ .campo{padding-inline:8px}
+ .ficha .cinco{font-size:min(88px,40vw)}
+ .ficha dl{gap:0}.ficha dd+dt{margin-top:12px}
+ .barra .btn svg{display:none}
+ dialog{padding:28px 18px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>

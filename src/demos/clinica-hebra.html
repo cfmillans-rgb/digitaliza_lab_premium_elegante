@@ -169,6 +169,8 @@ dialog .seguir{width:100%;min-height:48px;margin-top:6px;border:0;background:non
  .barra.si{transform:none;visibility:visible}
  .barra .btn{width:100%;min-height:52px;background:var(--coral);color:var(--tinta)}
 }
+/* Página ampliada en el celular: el número de cada paso va arriba del texto */
+@media(max-width:250px){.pasos li{padding:74px 0 0}.pasos li:not(:last-child)::before{display:none}dialog{padding:28px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
