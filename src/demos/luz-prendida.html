@@ -66,9 +66,9 @@ h1 span{display:block}
  @keyframes abre-i{from{transform:rotateY(0)}}
  @keyframes abre-d{from{transform:rotateY(0)}}
  @keyframes luz{from{opacity:.25}}
- .mano{transform-box:view-box;animation:hola .62s ease-in-out 2.5s 6 alternate}
- .puerta .mano{animation-play-state:paused}.abre .mano{animation-play-state:running;animation-delay:1.6s}
- @keyframes hola{from{transform:rotate(0)}to{transform:rotate(17deg)}}
+ .mano{--g:-15deg;transform-box:view-box;animation:hola .62s ease-in-out 2.5s 6 alternate}
+ .puerta .mano{--g:14deg;animation-play-state:paused}.abre .mano{animation-play-state:running;animation-delay:1.6s}
+ @keyframes hola{from{transform:rotate(0)}to{transform:rotate(var(--g))}}
  .ojos{transform-box:fill-box;transform-origin:50% 60%;animation:pestaneo 5.2s linear 3s infinite}
  @keyframes pestaneo{0%,95%,100%{transform:scaleY(1)}97.500%{transform:scaleY(.08)}}
 }
@@ -189,9 +189,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between
 
 @media(max-width:860px){
  .noche{min-height:0}.luna{display:none}
- h1{width:auto;padding-top:116px;font-size:clamp(62px,18.500vw,120px)}
+ h1{width:auto;padding-top:104px;font-size:clamp(62px,18.500vw,120px)}
  .dicho p{margin-top:20px;font-size:19px;max-width:17em}
- .casa{position:relative;top:auto;width:auto;margin:84px 0 0 7vw;height:auto;padding:96px 0 170px}
+ .casa{position:relative;top:auto;width:auto;margin:64px 0 0 7vw;height:auto;padding:68px 0 170px}
  .vent{position:relative;left:auto;top:auto;translate:none;margin:auto;width:min(66vw,430px)}
  .alero{left:-30px}
  .carta .haz{clip-path:polygon(26% 0,92% 0,100% 7%,100% 100%,0 100%,0 9%)}
