@@ -12,6 +12,8 @@
     :root {
       --letra: 'Figtree', 'Figtree Respaldo', 'Figtree Respaldo Android', system-ui, sans-serif;
       --color-marca: #fc5f02;         /* el naranjo del logo: no cambia dentro de un bloque de color */
+      /* Flecha de las listas desplegables, del negro del texto: se usa de fondo, con appearance: none, para que se vean igual en todos los navegadores */
+      --flecha-lista: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312110a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem;
     }
     :root, .bloque-claro {
       color-scheme: light;
@@ -90,6 +92,8 @@
     }
     .btn-primary { background: var(--color-accent); border: 2px solid var(--color-accent); color: var(--color-on-accent); }
     .btn-secondary, .btn-ghost { background: transparent; border: 2px solid var(--color-text); color: var(--color-text); }
+    /* En celulares y tabletas, menos margen a los lados: así el texto cabe en un renglón */
+    @media (max-width: 56.24em) { .btn-primary, .btn-secondary, .btn-ghost { padding-left: 1.1875rem; padding-right: 1.1875rem; } }
     .btn-sm { min-height: 2.75rem; padding: 0.4rem 1.15rem; font-size: 1rem; }
     @media (hover: hover) {
       .btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover { transform: translateY(-3px); }

@@ -45,7 +45,7 @@ Se mantienen todos los `id` que usan los anuncios, las otras páginas y las UTM.
 | 3 | Proyectos reales | `portafolio`, `caso-menu-qr` | Un panel durazno con tres nombres grandes; al tocar uno cambian el texto y la captura. El abierto lleva una línea naranja; los otros dos, un «+». Enlace a `/portafolio`. |
 | 4 | Sitio Web Informativo | `servicios`, `metodos-pago` | Precio en grande, qué recibes, qué incluye el primer año, plazo, garantía y las dos formas de pago. Al final, la renovación anual. |
 | 5 | ¿Necesitas más que una página? | `soluciones`, `a-medida` | Bloque negro. Cuatro líneas de servicio que se abren, cada una con su enlace para cotizar. «Cotizar proyecto» y «Agendar asesoría gratuita». |
-| 6 | Diseños de muestra por rubro | `disenos-muestra` | Ocho celulares en fila; cada uno abre su diseño en otra pestaña. Aviso visible: no son sitios de clientes. |
+| 6 | Diseños de muestra por rubro | `disenos-muestra` | Nueve celulares en fila (eran ocho; «Luz Prendida» se sumó el 29 de diciembre); cada uno abre su diseño en otra pestaña. Aviso visible: no son sitios de clientes. |
 | 7 | Cómo trabajamos | `proceso` | Cinco pasos sobre la línea naranja. «Ver plazos por servicio» abre los plazos y los enlaces a los Términos y a la Política de Entrega y Reembolso. |
 | 8 | Auditoría y Sercotec | `auditoria` | Dos cuadros con precio y enlace a sus páginas. El de Sercotec mantiene el aviso de proveedor independiente. |
 | 9 | Testimonios | | Uno grande a la vez; se elige por nombre. Textos sin editar. Marcas que han trabajado con nosotros. |

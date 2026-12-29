@@ -9,6 +9,7 @@
     .pago-acepto a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 2px; }
     .pago-acepto a:hover { text-decoration-color: currentColor; }
     .pago-btn { display: flex; width: 100%; justify-content: center; box-sizing: border-box; text-align: center; }
+    .price .pago-btn { font-size: clamp(1rem, 4.4vw, 1.125rem); }  /* dentro de una tarjeta hay menos ancho: en celulares angostos, letra un poco menor */
     /* Sin la casilla marcada, el botón de Webpay lleva .is-disabled, pero no se ve apagado:
        al tocarlo, el script muestra el aviso (.pago-aviso) y lleva el foco a la casilla. */
     .pago-aviso { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--color-text); }
