@@ -9,6 +9,7 @@ Sitio web de Digitaliza Lab, generado con [Eleventy](https://www.11ty.dev/) y [T
 - **Links de pago (Webpay) y cuenta para transferencias:** `src/_data/pagos.json`. Si cambias un precio, cambia también el monto del link en el Portal de Clientes de Transbank.
 - **Página de pedido** (datos para transferir y aviso de pago): `src/pedido.html`.
 - **Datos de la empresa** (RUT, dirección, WhatsApp, correo): `src/_data/empresa.json`.
+- **Colores, letra y botones:** `src/_includes/partials/tema.css`. La barra, el pie y el logo son una sola copia para todas las páginas y están en la misma carpeta.
 
 Las instrucciones completas, también para editores con IA, están en [AGENTS.md](AGENTS.md).
 
