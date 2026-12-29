@@ -1,0 +1,7 @@
+{#- Ícono de la pestaña, ícono al guardar el sitio en un iPhone y color de la barra del navegador en el celular.
+    Uso, en el <head>:  {% include "partials/icono.njk" %}
+    Si cambias uno de los dos archivos, sube el número de versión (?v=): los navegadores guardan el ícono por mucho tiempo.
+    El color va escrito aquí porque theme-color no acepta variables: es el mismo --color-accent de tema.css. -#}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/assets/img/logo-512.png?v=2">
+  <meta name="theme-color" content="#fc5f02">

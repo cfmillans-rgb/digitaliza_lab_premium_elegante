@@ -62,7 +62,6 @@
   <meta name="description" content="Diseño web, tiendas online, automatización y desarrollo a medida para empresas en Chile. Sitio web informativo desde {{ precios.landing | clp }} + IVA. Conoce nuestros proyectos.">
   <meta name="author" content="Digitaliza Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#111111">
   <meta name="color-scheme" content="light">
   <meta name="geo.region" content="CL">
   <meta name="geo.placename" content="Santiago, Chile">
@@ -87,13 +86,11 @@
   <meta name="twitter:image:alt" content="Digitaliza Lab — Agencia digital de diseño web en Chile">
 
   <link rel="canonical" href="https://digitalizalab.cl/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="favicon.svg">
-
+  {% include "partials/icono.njk" %}
   <!-- ================== PRELOADS ================== -->
   <link rel="preload" href="/assets/css/styles.min.css?v={{ build.version }}" as="style">
   <!-- ================== FONTS (alojadas en el sitio, sin Google Fonts) ================== -->
-  {% set fuentes = "portada" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/fuentes.njk" %}
 
   <!-- ================== COLORES DEL SITIO (antes de Tailwind, para que sus clases manden) ================== -->
   <style>
@@ -107,7 +104,7 @@
   <style>
     :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
     body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; }
-    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: var(--letra); overflow-x: hidden; }
 
     /* Menú del celular abierto: la cápsula pasa a panel redondeado parejo. La clase la pone el script «Menú». */
     @media (max-width: 1023px) { #mainNav.menu-abierto { border-radius: 1.75rem; } }
@@ -127,7 +124,7 @@
     @media (hover: hover) { .btn-primary:hover { box-shadow: 0 8px 20px -10px var(--color-accent); } }
 
     /* Títulos de sección: escala única y una línea naranja que se dibuja al aparecer */
-    .titulo-seccion { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.875rem, 4vw, 2.875rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--color-text); }
+    .titulo-seccion { font-family: var(--letra); font-size: clamp(1.875rem, 4vw, 2.875rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--color-text); }
     .titulo-seccion::after { content: ''; display: block; width: 3rem; height: 3px; margin-top: 1.25rem; background: var(--color-accent); transform-origin: left; }
 
     /* Acceso al producto de entrada desde el hero */

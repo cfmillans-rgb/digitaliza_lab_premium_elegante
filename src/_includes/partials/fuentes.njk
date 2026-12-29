@@ -1,17 +1,15 @@
-{#- Fuentes alojadas en el propio sitio (src/assets/fonts), no en Google Fonts: así no se envía la IP de la visita
-    a Google antes del consentimiento (lo que dice la Política de privacidad) y la página carga antes.
-    Uso, en el <head>:  {% set fuentes = "portada" %}{% include "partials/fuentes.njk" %}
-    Todo el sitio usa Inter (300–700, fuente variable). JetBrains Mono queda declarada para la franja
-    «Ideal para» de la portada; el navegador solo la descarga en las páginas que la usan.
-      portada → además Inter itálica 300–400 (la «Lab» del logo)   (index.html)
-      inter   → Inter                                              (el resto de las páginas)
-    Solo el subconjunto latino (todo el texto del sitio cabe ahí). Licencias OFL en src/assets/fonts. -#}
+{#- La letra del sitio: Figtree (fuente variable, 300 a 900), alojada aquí mismo y no en Google Fonts. Así no se envía
+    la IP de la visita a Google antes del consentimiento (lo que dice la Política de privacidad) y la página carga antes.
+    Uso, en el <head>:  {% include "partials/fuentes.njk" %}   En los estilos:  font-family: var(--letra)  (tema.css)
+    Solo el subconjunto latino: todo el texto del sitio cabe ahí. Licencia OFL en src/assets/fonts.
+    Las letras «Respaldo» son las del propio teléfono o computador (Arial y Roboto), llevadas al ancho de Figtree: se ven
+    mientras llega Figtree, para que el texto se lea de inmediato y no cambie de renglones después. -#}
 {%- set latino = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD" -%}
-  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700; src: url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
-{%- if fuentes == "portada" %}
-    @font-face { font-family: 'Inter'; font-style: italic; font-display: swap; font-weight: 300 400; src: url(/assets/fonts/inter-latin-wght-italic.woff2) format('woff2'); unicode-range: {{ latino }}; }
-{%- endif %}
-    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-display: swap; font-weight: 400 500; src: url(/assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
+    @font-face { font-family: 'Figtree'; font-style: normal; font-display: swap; font-weight: 300 900; src: url(/assets/fonts/figtree-latin-wght-normal.woff2) format('woff2'); unicode-range: {{ latino }}; }
+    @font-face { font-family: 'Figtree Respaldo'; font-weight: 300 599; src: local('Arial'), local('ArialMT'); size-adjust: 101%; ascent-override: 94%; descent-override: 25%; line-gap-override: 0%; }
+    @font-face { font-family: 'Figtree Respaldo'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 97.3%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
+    @font-face { font-family: 'Figtree Respaldo Android'; font-weight: 300 599; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 101%; ascent-override: 94%; descent-override: 25%; line-gap-override: 0%; }
+    @font-face { font-family: 'Figtree Respaldo Android'; font-weight: 600 900; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 103.4%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
   </style>

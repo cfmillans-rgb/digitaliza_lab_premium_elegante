@@ -13,7 +13,6 @@
   <meta name="description" content="Guías prácticas con fuentes citadas sobre diseño web, landing pages, SEO local y seguridad para negocios en Chile. Recursos de Digitaliza Lab.">
   <meta name="author" content="Digitaliza Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#111111">
 
   <!-- ================== OPEN GRAPH ================== -->
   <meta property="og:type" content="blog">
@@ -89,8 +88,8 @@
   </script>
 
   <link rel="canonical" href="https://digitalizalab.cl/blog.html">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/icono.njk" %}
+  {% include "partials/fuentes.njk" %}
   <style>
 {% include "partials/tema.css" %}
   </style>
@@ -100,7 +99,7 @@
   <style>
     /* Estilos propios del índice del blog (los colores están en partials/tema.css) */
     body { -webkit-font-smoothing: antialiased; }
-    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; }
+    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: var(--letra); }
     /* Menú del celular abierto: la cápsula pasa a panel redondeado parejo. La clase la pone el script «Menú». */
     @media (max-width: 1023px) { #mainNav.menu-abierto { border-radius: 1.75rem; } }
     /* Tarjetas de guías */

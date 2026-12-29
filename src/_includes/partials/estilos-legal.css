@@ -1,5 +1,5 @@
     /* === PÁGINAS LEGALES Y 404 (partials/estilos-legal.css). Los colores están en partials/tema.css === */
-    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: var(--letra); -webkit-font-smoothing: antialiased; }
     .legal-main { max-width: 48rem; margin: 0 auto; padding: 8rem 1.5rem 4rem; }
     .migas { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 2rem; font-size: 0.85rem; color: var(--color-text-3); }
     .migas a { color: var(--color-text-2); display: inline-block; padding: 0.25rem 0; }

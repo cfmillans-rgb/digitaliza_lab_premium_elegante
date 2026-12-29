@@ -24,15 +24,15 @@ formulario: "https://docs.google.com/forms/d/e/1FAIpQLSd-KCzUZgtKYoNN17NLSUu4Vlx
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Digitaliza Lab — Agencia digital de diseño web en Chile">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {% include "partials/icono.njk" %}
   <script>location.replace({{ formulario | dump | safe }});</script>
   <meta http-equiv="refresh" content="0; url={{ formulario }}">
-  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/fuentes.njk" %}
   <style>
 {% include "partials/tema.css" %}
   </style>
   <style>
-    html, body { margin: 0; background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; background: var(--color-bg); color: var(--color-text-2); font-family: var(--letra); -webkit-font-smoothing: antialiased; }
     main { max-width: 36rem; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
     .logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-bottom: 3.5rem; }
     .logo span { font-size: 1.1rem; font-weight: 500; color: var(--color-text); white-space: nowrap; }
