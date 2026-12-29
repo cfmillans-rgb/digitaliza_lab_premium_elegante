@@ -1,0 +1,60 @@
+{#- La barra del sitio: naranja, siempre visible y la misma en todas las páginas.
+    Uso:  {% include "partials/barra.njk" %}   → enlaces generales, botón con el precio y «Menú» en el celular.
+    Una página con enlaces propios los define antes (en el celular muestra solo el logo y su botón):
+      {% set barraEnlaces = [{ href: "#precio", texto: "Precio" }] %}
+      {% set barraBoton = { href: "#cotizar", texto: "Cotizar" } %}
+    barraBoton acepta además  externo: true (se abre en otra pestaña),  origen: "menu" (data-origen, para medir)
+    y  secundario: true (con contorno).
+    En la portada los enlaces apuntan a la misma página (#seccion) y en las demás a la portada (/#seccion).
+    Rutas absolutas, porque la 404 se muestra en cualquier dirección. Los estilos están en partials/barra.css. -#}
+{%- set enPortada = page.url == "/" -%}
+{%- set aPortada = "" if enPortada else "/" -%}
+<script>document.documentElement.classList.add('js')</script>
+  <a class="saltar" href="#main-content">Saltar al contenido</a>
+  <header id="mainNav" class="barra bloque-naranjo{% if barraEnlaces %} barra-propia{% endif %}">
+    <div class="barra-w">
+      <a class="logo" href="{{ '#inicio' if enPortada else '/' }}" aria-label="Digitaliza Lab, inicio">{% include "partials/logo.njk" %}</a>
+{%- if barraEnlaces %}
+{%- if barraEnlaces.length %}
+      <nav class="barra-l" aria-label="Principal">
+        {%- for l in barraEnlaces %}
+        <a href="{{ l.href }}">{{ l.texto }}</a>
+        {%- endfor %}
+      </nav>
+{%- endif %}
+      <a class="{{ 'btn-secondary' if barraBoton.secundario else 'btn-primary' }} btn-sm barra-b" href="{{ barraBoton.href }}"{% if barraBoton.externo %} target="_blank" rel="noopener noreferrer"{% endif %}{% if barraBoton.origen %} data-origen="{{ barraBoton.origen }}"{% endif %}>{{ barraBoton.texto }}</a>
+    </div>
+  </header>
+{%- else %}
+      <button class="barra-m" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menú</button>
+      <nav class="barra-l" id="mobileMenu" aria-label="Principal">
+        <a href="{{ aPortada }}#portafolio">Proyectos</a>
+        <a href="{{ aPortada }}#servicios">Precio</a>
+        <a href="{{ aPortada }}#soluciones">Servicios</a>
+        <a href="/auditoria-web.html">Auditoría</a>
+        <a href="{{ aPortada }}#faq">Preguntas</a>
+        <a class="barra-cel" href="/blog.html"{% if page.url == "/blog.html" %} aria-current="page"{% endif %}>Guías</a>
+        <a class="barra-cel" href="{{ aPortada }}#contacto">Contacto</a>
+      </nav>
+      <a class="btn-primary btn-sm barra-b js-cta-track" data-cta="nav_precio" href="{{ aPortada }}#servicios"><span class="barra-d">Quiero mi web</span> {{ precios.landing | clp }} + IVA</a>
+    </div>
+  </header>
+  <script>
+    /* Menú del celular. Se cierra al elegir un enlace, con Escape, al tocar fuera o al salir con Tab.
+       Sin JavaScript no hay botón: los enlaces quedan a la vista bajo la barra (barra.css). */
+    (function () {
+      var barra = document.getElementById('mainNav'), boton = document.getElementById('menuToggle'), menu = document.getElementById('mobileMenu');
+      function abierto() { return barra.classList.contains('abierta'); }
+      function poner(abre) {
+        barra.classList.toggle('abierta', abre);
+        boton.setAttribute('aria-expanded', abre ? 'true' : 'false');
+        boton.textContent = abre ? 'Cerrar' : 'Menú';
+      }
+      boton.addEventListener('click', function () { poner(!abierto()); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) poner(false); });
+      document.addEventListener('click', function (e) { if (abierto() && !barra.contains(e.target)) poner(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto()) { poner(false); boton.focus(); } });
+      barra.addEventListener('focusout', function (e) { if (abierto() && e.relatedTarget && !barra.contains(e.relatedTarget)) poner(false); });
+    })();
+  </script>
+{%- endif %}

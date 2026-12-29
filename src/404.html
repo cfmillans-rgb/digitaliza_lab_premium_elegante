@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/assets/css/blog-styles.min.css?v={{ build.version }}">
   <style>
 {% include "partials/estilos-legal.css" %}
-    .error-main { padding-top: 9rem; padding-bottom: 5rem; min-height: 72vh; }
+    .error-main { padding-top: 5rem; padding-bottom: 5rem; min-height: 72vh; }
     .error-intro { max-width: 36rem; line-height: 1.7; margin-bottom: 2.5rem; }
     /* Un botón principal y dos secundarios; un poco más altos, para tocarlos cómodo en el celular */
     .error-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
@@ -27,10 +27,9 @@
   </style>
 </head>
 <body>
-  <!-- NAV (igual que las páginas legales, con rutas absolutas) -->
-  {% include "partials/nav-legal.njk" %}
+  {% include "partials/barra.njk" %}
 
-  <main class="legal-main error-main">
+  <main class="legal-main error-main" id="main-content">
     <p class="legal-rotulo">Error 404</p>
     <h1 class="legal-titulo">Esta página no existe</h1>
     <p class="legal-intro error-intro">Puede que el enlace esté mal escrito o que la página haya cambiado de dirección.</p>
@@ -44,8 +43,7 @@
     <p class="error-nota">¿Buscabas un artículo? <a href="/blog.html" class="enlace">Revisa el blog →</a></p>
   </main>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+  {% include "partials/pie.njk" %}
 
 </body>
 </html>

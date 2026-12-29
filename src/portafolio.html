@@ -63,20 +63,19 @@
   <style>
 {% include "partials/estilos-articulo.css" %}
 {% include "partials/colores-portafolio.css" %}
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     *, *::before, *::after { box-sizing: border-box; }
     img { display: block; max-width: 100%; height: auto; }
     .marco { max-width: 75rem; margin: 0 auto; padding: 0 1.25rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .brand img { width: 28px; height: 28px; }
     .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
     /* Pantalla de celular: la pieza que se repite en toda la página */
     .cel { border-radius: 1.4rem; border: 1px solid var(--color-border-strong); background: var(--color-surface-2); aspect-ratio: 485 / 992; width: 100%; object-fit: cover; object-position: top; }
 
     /* Inicio: título corto y la tira de pantallas, que lleva a cada trabajo */
-    .inicio { padding: 7rem 0 3.5rem; overflow: hidden; }
+    .inicio { padding: 3rem 0 3.5rem; overflow: hidden; }
     .inicio h1 { font-size: clamp(2.2rem, 7.6vw, 4.25rem); font-weight: 600; line-height: 1.03; letter-spacing: -0.035em; color: var(--color-text); max-width: 15ch; margin: 0 0 1rem; text-wrap: balance; }
     .inicio p { font-size: 1.1rem; line-height: 1.55; max-width: 38rem; margin: 0; }
     .tira { list-style: none; margin: 1.25rem auto 0; padding: 0.75rem 1.25rem 0.5rem; max-width: 75rem; display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 1.25rem; scrollbar-width: none; }
@@ -153,7 +152,6 @@
     .contacto p { font-size: 1.1rem; line-height: 1.55; max-width: 36rem; margin: 0 0 1.75rem; }
     .contacto .otros { font-size: 1rem; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
     .contacto .otros a { padding: 0.65rem 0; }
-    footer.site { border-top: 1px solid var(--color-border); }
     @media (min-width: 900px) {
       .precio .marco { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; padding-block: 5rem; }
       .contacto .marco { padding-block: 6rem; }
@@ -162,17 +160,9 @@
   </style>
 </head>
 <body>
-  <nav id="mainNav" class="nav bloque-negro" aria-label="Principal">
-    <div class="nav-inner">
-      <a href="/" class="brand"><img src="/favicon.svg" alt="" width="28" height="28"><span>Digitaliza <em>Lab</em></span></a>
-      <div class="nav-links">
-        <a class="link" href="#en-uso">Proyectos en uso</a>
-        <a class="link" href="#muestras">Diseños de muestra</a>
-        <a class="link" href="#precio">Precio</a>
-        <a href="{{ waBase }}{{ "Hola, vi su portafolio y quiero un sitio web" | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm" data-origen="menu">WhatsApp</a>
-      </div>
-    </div>
-  </nav>
+  {% set barraEnlaces = [{ href: "#en-uso", texto: "Proyectos en uso" }, { href: "#muestras", texto: "Diseños de muestra" }, { href: "#precio", texto: "Precio" }] %}
+  {% set barraBoton = { href: waBase + ("Hola, vi su portafolio y quiero un sitio web" | urlencode), texto: "WhatsApp", externo: true, origen: "menu" } %}
+  {% include "partials/barra.njk" %}
 
   <main id="main-content">
     <header class="inicio">
@@ -294,7 +284,7 @@
     </section>
   </main>
 
-  {% include "partials/footer-simple.njk" %}
+  {% include "partials/pie.njk" %}
 
   <script>
     /* Mide los clics a WhatsApp solo si la persona aceptó la analítica (gtag lo carga consent.js). */

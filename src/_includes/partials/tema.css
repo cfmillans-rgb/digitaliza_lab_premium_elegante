@@ -1,4 +1,5 @@
-    /* === TEMA: colores, letra y botones del sitio (partials/tema.css) ============================
+    /* === TEMA: colores, letra, botones y logo del sitio (partials/tema.css) ======================
+       Trae también los estilos de la barra y del pie, que están en todas las páginas.
        El único lugar con colores. Naranjo, negro y blanco de la marca, grises cálidos y un durazno claro:
        no sumes otros. Usa estas variables, o las clases de Tailwind que apuntan a ellas (bg-page, bg-subtle,
        bg-surface, border-line, text-fg, text-fg-2, text-fg-3, bg-brand…). No escribas colores a mano.
@@ -10,6 +11,7 @@
        Se incluye antes de los estilos de cada página, para que las reglas propias de la página manden sobre estas. */
     :root {
       --letra: 'Figtree', 'Figtree Respaldo', 'Figtree Respaldo Android', system-ui, sans-serif;
+      --color-marca: #fc5f02;         /* el naranjo del logo: no cambia dentro de un bloque de color */
     }
     :root, .bloque-claro {
       color-scheme: light;
@@ -98,3 +100,12 @@
       .btn-primary, .btn-secondary, .btn-ghost { transition: none; }
       .btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover { transform: none; }
     }
+    /* Logo (partials/logo.njk) */
+    .logo { display: inline-flex; align-items: center; gap: 0.6rem; font: 750 1.3125rem/1 var(--letra); letter-spacing: -0.035em; white-space: nowrap; text-decoration: none; color: var(--color-titulo); }
+    .logo-m { display: block; flex: none; width: 2.5rem; height: 2.5rem; fill: var(--color-marca); }
+    .logo-c { fill: var(--color-block); stroke: var(--color-marca); stroke-width: 2.4; }
+    .bloque-naranjo .logo-c { stroke: none; }
+    .logo-t span { color: var(--color-linea); }
+
+{% include "partials/barra.css" %}
+{% include "partials/pie.css" %}
