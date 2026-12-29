@@ -224,7 +224,5 @@ No estaban en este diseño. Donde sirve, se indica qué hacer si alguna no conve
 ## Detalles menores pendientes
 
 - Diez imágenes que ya no se usan (`demo-*.webp` y `portfolio-vision.webp`): borrarlas solo si no se usan fuera del sitio.
-- Con la letra del sistema al 150–200 % en 320 px, `/sercotec` y `/blog.html` se pasan de ancho; también `/sercotec` al 200 % entre 900 y 1.024 px. Ya pasaba, y ahora pasa menos.
-- En 320 px, algunos botones quedan en dos renglones.
-- En 900 px justos sobran 20 px a la derecha si el equipo no tiene Figtree, Arial ni Roboto.
-- La clase `preguntas-l` no tiene estilo, y un comentario de `tema.css` dice que el naranjo sirve en títulos grandes: manda la regla 11 de `AGENTS.md`, que no lo permite en textos.
+
+Resueltos el 29 de diciembre de 2026: pantallas muy angostas y letra muy grande (regla 16 de `AGENTS.md`), los botones en dos renglones a 320 px, los 20 px que sobraban a 900 px sin Figtree, Arial ni Roboto, la clase `preguntas-l` y el comentario de `tema.css` sobre el naranjo. Con letra normal, desde 360 px, el sitio se ve igual que antes salvo tres mejoras: las tablas de los artículos se leen hacia abajo en el celular (hasta 416 px; la última columna quedaba cortada), el botón de WhatsApp de la portada ya no se monta sobre el aviso de cookies en tabletas, y el aviso crece con la letra elegida. El título de la portada quedó menos de 1 % más chico entre 360 y 384 px, para que quepa siempre en tres renglones.

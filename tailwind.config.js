@@ -16,10 +16,14 @@ const colores = {
   block: 'var(--color-block)',
 };
 
+// Cortes de ancho en em: siguen la letra que cada persona eligió en su navegador (con la letra normal, 40em = 640 px)
+const cortes = { sm: '40em', md: '48em', lg: '64em', xl: '80em', '2xl': '96em' };
+
 module.exports = {
   content: ["./src/index.html", "./src/assets/js/**/*.js", "./src/consent.js.njk", "./src/_includes/**/*.njk"],
   theme: {
     extend: {
+      screens: cortes,
       colors: colores,
       fontFamily: {
         sans: 'var(--letra)', // definida en src/_includes/partials/tema.css
@@ -28,4 +32,5 @@ module.exports = {
   },
   plugins: [],
   colores,
+  cortes,
 }

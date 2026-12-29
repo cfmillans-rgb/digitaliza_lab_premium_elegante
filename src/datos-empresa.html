@@ -43,7 +43,7 @@
   <table>
     <tr><th>Razón social</th><td>DIGITALIZA LAB SPA</td></tr>
     <tr><th>Nombre de fantasía</th><td>Digitaliza Lab</td></tr>
-    <tr><th>RUT</th><td><span style="white-space: nowrap;">{{ empresa.rut }}</span></td></tr>
+    <tr><th>RUT</th><td><span class="entero">{{ empresa.rut }}</span></td></tr>
     <tr><th>Tipo de sociedad</th><td>Sociedad por Acciones (SpA), constituida bajo el Régimen Simplificado de la Ley N° 20.659</td></tr>
     <tr><th>Giro</th><td>Servicios de diseño de sistemas informáticos, publicidad, y otros</td></tr>
     <tr><th>Representante legal</th><td>Camila Francisca Millán Salinas</td></tr>
@@ -75,7 +75,7 @@
     <li>Medios de pago habilitados: <strong>transferencia bancaria</strong> a la cuenta de la empresa y <strong>pago en línea con Webpay, de Transbank</strong>, con tarjetas de crédito, débito o prepago.</li>
     <li>Emitimos <strong>boleta electrónica</strong> a personas naturales y <strong>factura electrónica</strong> a empresas, por cada servicio contratado.</li>
     <li>No almacenamos datos de tarjetas. Los pagos con tarjeta los procesa directamente Transbank.</li>
-    <li>Cuenta para transferencias: <strong>{{ pagos.transferencia.banco }}, {{ pagos.transferencia.tipoCuenta | lower }} N° {{ pagos.transferencia.numeroCuenta }}</strong>, a nombre de {{ empresa.razonSocial }}, <span style="white-space: nowrap;">RUT {{ empresa.rut }}</span>. Es nuestra única cuenta: <strong>nunca te pediremos transferir a otra cuenta ni a nombre de otra persona</strong>.</li>
+    <li>Cuenta para transferencias: <strong>{{ pagos.transferencia.banco }}, {{ pagos.transferencia.tipoCuenta | lower }} N° {{ pagos.transferencia.numeroCuenta }}</strong>, a nombre de {{ empresa.razonSocial }}, <span class="entero">RUT {{ empresa.rut }}</span>. Es nuestra única cuenta: <strong>nunca te pediremos transferir a otra cuenta ni a nombre de otra persona</strong>.</li>
   </ul>
 
   <h2>Defensa del consumidor</h2>

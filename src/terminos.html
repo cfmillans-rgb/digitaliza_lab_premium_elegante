@@ -40,7 +40,7 @@
     <article class="legal-content">
       
   <h2>1. Identificación y Partes</h2>
-  <p>Este documento establece los términos y condiciones de servicio entre <strong>DIGITALIZA LAB SPA</strong> (en adelante, "Digitaliza Lab", <span style="white-space: nowrap;">RUT {{ empresa.rut }}</span>) y cualquier persona natural o jurídica que contrate sus servicios (en adelante, "el Cliente").</p>
+  <p>Este documento establece los términos y condiciones de servicio entre <strong>DIGITALIZA LAB SPA</strong> (en adelante, "Digitaliza Lab", <span class="entero">RUT {{ empresa.rut }}</span>) y cualquier persona natural o jurídica que contrate sus servicios (en adelante, "el Cliente").</p>
   <p>Al realizar el pago del servicio, el Cliente declara haber leído, comprendido y aceptado íntegramente las condiciones aquí establecidas.</p>
 
   <h2>2. Descripción del Servicio</h2>
@@ -61,7 +61,7 @@
     <li>Para reservar el proyecto e iniciar el trabajo se requiere el <strong>pago del 100% por adelantado</strong>. En el Pack Web Sercotec rige la reserva del <a href="#pack-sercotec">punto 19.3</a>.</li>
     <li><strong>Todos los precios publicados y cotizados son valores netos y no incluyen IVA.</strong></li>
     <li>Medios de pago habilitados: <strong>transferencia bancaria</strong> a la cuenta de Digitaliza Lab SpA y <strong>pago en línea con Webpay, de Transbank</strong>, con tarjetas de crédito, débito o prepago.</li>
-    <li>La única cuenta habilitada para transferencias es la {{ pagos.transferencia.tipoCuenta | lower }} N° {{ pagos.transferencia.numeroCuenta }} del {{ pagos.transferencia.banco }}, a nombre de {{ empresa.razonSocial }}, <span style="white-space: nowrap;">RUT {{ empresa.rut }}</span>. Sus datos se muestran en la <a href="/pedido.html">página de pedido</a> al elegir este medio de pago, y también se entregan por los canales oficiales (WhatsApp o correo) o junto con la cotización en proyectos a medida. El pago se considera confirmado cuando el monto se refleja en esa cuenta. <strong>Digitaliza Lab nunca pedirá transferir a otra cuenta ni a nombre de otra persona.</strong></li>
+    <li>La única cuenta habilitada para transferencias es la {{ pagos.transferencia.tipoCuenta | lower }} N° {{ pagos.transferencia.numeroCuenta }} del {{ pagos.transferencia.banco }}, a nombre de {{ empresa.razonSocial }}, <span class="entero">RUT {{ empresa.rut }}</span>. Sus datos se muestran en la <a href="/pedido.html">página de pedido</a> al elegir este medio de pago, y también se entregan por los canales oficiales (WhatsApp o correo) o junto con la cotización en proyectos a medida. El pago se considera confirmado cuando el monto se refleja en esa cuenta. <strong>Digitaliza Lab nunca pedirá transferir a otra cuenta ni a nombre de otra persona.</strong></li>
     <li>Digitaliza Lab emite <strong>boleta electrónica</strong> a personas naturales y <strong>factura electrónica</strong> a empresas. Para emitir factura, el cliente debe entregar razón social, RUT, giro y dirección al momento de pagar.</li>
     <li>Digitaliza Lab no almacena datos de tarjetas. Esos datos los procesa directamente Transbank.</li>
     <li>Las renovaciones a partir del segundo año, así como cualquier licencia o servicio de terceros que el cliente requiera, son de su cargo y se informan antes de incurrir en ellos.</li>
@@ -169,7 +169,7 @@
 
   <h2>18. Ley aplicable y resolución de conflictos</h2>
   <p>Estos términos se rigen por las leyes de la República de Chile.</p>
-  <p>Ante cualquier discrepancia, te pedimos escribirnos primero a <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>: la mayoría de los problemas se resuelven conversando.</p>
+  <p>Ante cualquier discrepancia, te pedimos escribirnos primero a <a href="mailto:{{ empresa.email }}" class="entero">{{ empresa.email | replace("@", "@<wbr>") | safe }}</a>: la mayoría de los problemas se resuelven conversando.</p>
   <p>Si el cliente tiene la calidad de consumidor, conserva íntegros los derechos que le otorga la Ley N° 19.496 y puede presentar un reclamo ante el Servicio Nacional del Consumidor en <a href="https://www.sernac.cl" target="_blank" rel="noopener">sernac.cl</a>. Ninguna cláusula de este documento limita esos derechos.</p>
 
   <h2 id="pack-sercotec">19. Pack Web Sercotec</h2>

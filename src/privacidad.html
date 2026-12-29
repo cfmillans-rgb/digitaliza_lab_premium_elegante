@@ -46,7 +46,7 @@
   <h2>1. Quién es responsable de tus datos</h2>
   <table>
     <tr><th>Responsable</th><td>DIGITALIZA LAB SPA</td></tr>
-    <tr><th>RUT</th><td><span style="white-space: nowrap;">{{ empresa.rut }}</span></td></tr>
+    <tr><th>RUT</th><td><span class="entero">{{ empresa.rut }}</span></td></tr>
     <tr><th>Domicilio</th><td>{{ empresa.direccion }}, {{ empresa.comuna }}, {{ empresa.ciudad }}, Chile</td></tr>
     <tr><th>Contacto de privacidad</th><td><a href="mailto:{{ empresa.emailPrivacidad }}">{{ empresa.emailPrivacidad | replace("@", "@<wbr>") | safe }}</a></td></tr>
   </table>
@@ -160,7 +160,7 @@
   </ul>
 
   <h3>Cómo ejercerlos</h3>
-  <p>Escríbenos a <a href="mailto:{{ empresa.emailPrivacidad }}">{{ empresa.emailPrivacidad }}</a> indicando qué derecho quieres ejercer y adjuntando una copia de tu cédula de identidad por ambos lados, para verificar que eres quien dices ser.</p>
+  <p>Escríbenos a <a href="mailto:{{ empresa.emailPrivacidad }}" class="entero">{{ empresa.emailPrivacidad | replace("@", "@<wbr>") | safe }}</a> indicando qué derecho quieres ejercer y adjuntando una copia de tu cédula de identidad por ambos lados, para verificar que eres quien dices ser.</p>
   <p>Te responderemos dentro de los plazos que establece la ley y, en todo caso, en un <strong>máximo de 30 días corridos</strong> desde tu solicitud.</p>
   <p>Si no estás conforme con nuestra respuesta, o si no te respondemos, puedes acudir a los tribunales de justicia conforme a la Ley N° 19.628 y, desde el 15 de octubre de 2027, reclamar ante la <strong>Agencia de Protección de Datos Personales</strong> creada por la Ley N° 21.719.</p>
 

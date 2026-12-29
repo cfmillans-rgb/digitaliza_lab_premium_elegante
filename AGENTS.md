@@ -30,6 +30,11 @@ Este repositorio es el sitio **digitalizalab.cl**. Se genera con **Eleventy** + 
 13. **Animaciones.** Solo CSS y `IntersectionObserver`, sin librerías. Usa `transform` y `opacity`, una sola vez al cargar (la línea y los celulares del inicio) o como respuesta a la persona; nada en bucle. Si la persona pidió reducir el movimiento, `tema.css` las apaga en todo el sitio: por eso lo que se ve no puede depender de que una animación corra. No animes la opacidad del `<h1>` ni de las imágenes del inicio (retrasa el LCP).
 14. **Barra, pie y logo: una sola copia.** `partials/barra.njk`, `partials/pie.njk` y `partials/logo.njk` son los mismos en todas las páginas, con sus estilos en `partials/barra.css` y `partials/pie.css`. No copies su código ni hagas otra versión: inclúyelos. Una página con enlaces propios (como `sercotec.html`) define `barraEnlaces` y `barraBoton` antes de incluir la barra; el ejemplo está en el mismo archivo.
 15. **Ícono e imágenes para compartir.** `favicon.svg` y `logo-512.png` se enlazan desde `partials/icono.njk`; `og-image.png` sale al compartir casi todas las páginas y `og-portafolio.jpg`, solo el portafolio (1.200 × 630 px las dos). Si cambias una, sube su número de versión (`?v=`) en todas las páginas: las redes y los navegadores guardan la anterior. No pongas precios en ellas: salen también en páginas que cuestan otra cosa, y una imagen no se actualiza al cambiar `precios.json`.
+16. **Pantallas angostas y letra grande.** Mucha gente agranda la letra del navegador o amplía la página (un iPhone al 200 % queda en 195 px de ancho). Ninguna página se corre hacia el lado ni deja texto cortado desde 195 px con letra normal y desde 240 px con la letra al 200 %. Para mantenerlo:
+   - Los costados de la página van en `px` (no en `rem`) y las cajas llevan un tope: `padding: 1.4rem min(1.4rem, 7vw)`.
+   - Los títulos y los precios llevan un tope en `vw`, medido para que quepa su palabra más larga: `font-size: min(1.6rem, 11.5vw)`.
+   - Las columnas usan `minmax(0, 1fr)` y los cortes de ancho van en `em`, que siguen la letra elegida (con letra normal, 22em = 352 px, 45em = 720 px y 56.25em = 900 px). En Tailwind, `sm:`, `md:` y `lg:` ya vienen en `em`.
+   - Un RUT o un correo dentro de un texto lleva `class="entero"`, y el correo se escribe `{{ empresa.email | replace("@", "@<wbr>") | safe }}`. En los precios destacados, `+&nbsp;IVA`, para que no quede solo en otro renglón.
 
 ## Campañas y UTM
 
@@ -91,7 +96,7 @@ docs/superpowers/   diseño y plan del «Afiche naranja» (no se publican)
 
 1. Copia `src/blog/landing-page-chile.html` con un nombre nuevo, por ejemplo `src/blog/mi-articulo.html`.
 2. Cambia la ficha de arriba (entre `---`): `title`, `description`, `h1`, `crumb`, `kicker`, `published`, `modified`, `lead`, `related` y `sources`.
-3. Escribe el contenido en HTML. Usa `<h2 id="algo">` para las secciones: el índice se arma solo.
+3. Escribe el contenido en HTML. Usa `<h2 id="algo">` para las secciones: el índice se arma solo. Una tabla va dentro de `<div class="table-wrap">` y con `<thead>`: en el celular, cada fila se lee hacia abajo con el título de la columna sobre su dato (los pone el filtro `tablas`).
 4. Agrega el título en `src/_data/articulos.json`, la tarjeta en `src/blog.html` y la URL en `src/sitemap.xml`.
 5. Cita fuentes reales para cada cifra. No inventes estadísticas.
 

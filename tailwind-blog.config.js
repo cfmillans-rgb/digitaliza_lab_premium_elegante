@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-// Mismos colores y fuentes que la portada (tailwind.config.js): el blog y las páginas legales usan el mismo tema.
-const { colores } = require('./tailwind.config.js');
+// Mismos colores, fuentes y cortes que la portada (tailwind.config.js): el blog y las páginas legales usan el mismo tema.
+const { colores, cortes } = require('./tailwind.config.js');
 
 module.exports = {
   content: [
@@ -17,6 +17,7 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: cortes,
       colors: colores,
       fontFamily: {
         sans: 'var(--letra)', // definida en src/_includes/partials/tema.css

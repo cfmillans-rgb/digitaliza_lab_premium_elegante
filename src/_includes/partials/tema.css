@@ -7,7 +7,7 @@
          .bloque-negro   → pie, servicios, aviso de cookies
          .bloque-naranjo → barra, inicio y contacto: texto negro; títulos y línea blancos; botón principal negro
          .bloque-claro   → una caja blanca dentro de otro bloque (por ejemplo, un formulario)
-       El naranjo no va en textos chicos: sobre blanco da 3,1:1. Se usa en botones, líneas, íconos y títulos grandes.
+       El naranjo no va en textos: sobre blanco da 3,1:1. Se usa en botones, líneas, íconos y detalles.
        Se incluye antes de los estilos de cada página, para que las reglas propias de la página manden sobre estas. */
     :root {
       --letra: 'Figtree', 'Figtree Respaldo', 'Figtree Respaldo Android', system-ui, sans-serif;
@@ -75,9 +75,19 @@
       --color-focus: #12110a;
     }
     .bloque-negro, .bloque-naranjo, .bloque-claro { background-color: var(--color-bg); color: var(--color-text-2); }
-    /* Letra del sitio: texto en 450, títulos en 800, botones en 750 */
-    body { font-family: var(--letra); font-weight: 450; }
+    /* Letra del sitio: texto en 450, títulos en 800, botones en 750.
+       Una palabra más larga que su columna se parte, en vez de correr la página hacia el lado. */
+    body { font-family: var(--letra); font-weight: 450; overflow-wrap: break-word; }
     h1, h2, h3 { text-wrap: balance; }
+    /* RUT y correos dentro de un texto: van enteros en su renglón; se parten (el correo, después de la @) solo si la letra es tan grande que no caben */
+    .entero { white-space: nowrap; }
+    .entero wbr { display: none; }
+    @media (max-width: 15em) { .entero { white-space: normal; } .entero wbr { display: inline; } }
+    /* Letra muy grande en una pantalla angosta: las palabras largas del texto se cortan con guion (no los enlaces ni los códigos) */
+    @media (max-width: 15em) {
+      p, li, td { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+      a, code, button { -webkit-hyphens: manual; hyphens: manual; }
+    }
     ::selection { background: var(--color-text); color: var(--color-bg); }
     /* Foco visible al navegar con teclado, igual en todo el sitio */
     :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
@@ -86,7 +96,7 @@
     /* .btn-ghost es el nombre antiguo del secundario: lo usan pago-webpay.njk y algunas páginas */
     .btn-primary, .btn-secondary, .btn-ghost {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-      min-height: 3.5rem; padding: 0.5rem 1.6rem; border-radius: 999px; box-sizing: border-box;
+      max-width: 100%; min-height: 3.5rem; padding: 0.5rem 1.6rem; border-radius: 999px; box-sizing: border-box;
       font-family: inherit; font-size: 1.125rem; font-weight: 750; line-height: 1.15; letter-spacing: -0.01em; text-align: center;
       text-decoration: none; cursor: pointer; transition: transform 0.18s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s;
     }
@@ -95,6 +105,8 @@
     /* En celulares y tabletas, menos margen a los lados: así el texto cabe en un renglón */
     @media (max-width: 56.24em) { .btn-primary, .btn-secondary, .btn-ghost { padding-left: 1.1875rem; padding-right: 1.1875rem; } }
     .btn-sm { min-height: 2.75rem; padding: 0.4rem 1.15rem; font-size: 1rem; }
+    /* Pantalla muy angosta o letra muy grande: el margen es el mínimo y la letra crece hasta donde cabe la palabra más larga */
+    @media (max-width: 22em) { .btn-primary, .btn-secondary, .btn-ghost { padding-left: 12px; padding-right: 12px; font-size: min(1.125rem, 8.5vw); } .btn-sm { font-size: min(1rem, 8vw); } }
     @media (hover: hover) {
       .btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover { transform: translateY(-3px); }
       .btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }

@@ -103,7 +103,7 @@
     /* Tarjetas de guías */
     .seo-kw-badge { font-size: 0.8125rem; font-weight: 700; color: var(--color-text-2); margin-bottom: 0.75rem; }
     .seo-kw-badge::first-letter { text-transform: uppercase; }
-    .seo-guide-h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; color: var(--color-text); margin: 0 0 0.5rem; }
+    .seo-guide-h3 { font-size: min(1.3rem, 12.3vw - 7.3px); font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; color: var(--color-text); margin: 0 0 0.5rem; }
     .seo-guide-h3 em { font-style: normal; }
   </style>
 </head>
@@ -116,13 +116,13 @@
 
   <!-- BLOG HERO -->
   <header class="relative bg-page pt-14 pb-20 border-b border-line">
-    <div class="max-w-3xl mx-auto px-6 relative">
+    <div class="max-w-3xl mx-auto px-[24px] relative">
       <a href="/" class="inline-flex items-center gap-2 py-1 text-sm font-bold text-fg-2 hover:text-fg mb-9 transition-colors group">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-x-1 transition-transform"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 group-hover:-translate-x-1 transition-transform"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
         Inicio Digitaliza Lab
       </a>
-      <span class="block text-[15px] font-bold text-fg-2 mb-3">Guías Digitaliza Lab</span>
-      <h1 class="text-[2.25rem] sm:text-[3.5rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-fg mb-6">
+      <span class="block text-[0.9375rem] font-bold text-fg-2 mb-3">Guías Digitaliza Lab</span>
+      <h1 class="text-[length:min(2.25rem,13vw)] sm:text-[3.5rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-fg mb-6">
         Recursos para<br>crecer online en Chile
       </h1>
       <p class="text-fg-2 text-lg leading-relaxed max-w-xl">
@@ -133,12 +133,12 @@
 
   <!-- ARTÍCULOS -->
   <section class="bg-subtle py-20 sm:py-28">
-    <div class="max-w-3xl mx-auto px-6">
+    <div class="max-w-3xl mx-auto px-[24px]">
 
     <!-- Header -->
     <div class="text-center mb-16">
-      <span class="inline-block text-[15px] font-bold text-fg-2 mb-3">Guías Digitaliza Lab</span>
-      <h2 class="text-[1.875rem] sm:text-[2.625rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-fg">
+      <span class="inline-block text-[0.9375rem] font-bold text-fg-2 mb-3">Guías Digitaliza Lab</span>
+      <h2 class="text-[length:min(1.875rem,11.5vw)] sm:text-[2.625rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-fg">
         Recursos para hacer crecer tu presencia online
       </h2>
       <p class="mt-5 text-fg-2 max-w-xl mx-auto text-base leading-relaxed">
@@ -147,58 +147,58 @@
     </div>
 
     <!-- GRID DE GUÍAS (índice) -->
-    <div class="grid sm:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-      <a href="blog/diseno-web-chile.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/diseno-web-chile.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">diseño web chile</div>
         <h3 class="seo-guide-h3">Diseño Web en Chile: lo que <em>realmente importa</em> en 2026</h3>
         <p class="text-sm text-fg-2 mt-2">Velocidad móvil, SEO local y redacción en español chileno para convertir.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/landing-page-chile.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/landing-page-chile.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">landing page chile</div>
         <h3 class="seo-guide-h3">Landing Page en Chile: anatomía de <em>una página que convierte</em></h3>
         <p class="text-sm text-fg-2 mt-2">Los siete bloques de una landing que convierte y cómo prepararla para Google Ads y Meta Ads.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/agencia-digital-santiago.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/agencia-digital-santiago.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">agencia digital santiago</div>
         <h3 class="seo-guide-h3">Agencia Digital en Santiago: <em>qué preguntar antes de contratar</em></h3>
         <p class="text-sm text-fg-2 mt-2">Las preguntas que conviene hacer antes de pagar, y cómo reconocer una buena respuesta.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/webs-abogados-medicos.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/webs-abogados-medicos.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">diseño web abogados · diseño web médicos</div>
         <h3 class="seo-guide-h3">Webs para abogados y médicos: <em>confianza sin romper las reglas</em></h3>
         <p class="text-sm text-fg-2 mt-2">Cómo generar confianza profesional desde el primer clic.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/seo-local-chile.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/seo-local-chile.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">seo local chile</div>
         <h3 class="seo-guide-h3">SEO Local en Chile: <em>aparecer primero cuando más importa</em></h3>
         <p class="text-sm text-fg-2 mt-2">Perfil de Empresa, reseñas y sitio web: cómo aparecer en el mapa de Google en tu zona.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/ciberseguridad-pymes.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/ciberseguridad-pymes.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">seguridad web chile</div>
         <h3 class="seo-guide-h3">Ciberseguridad para pymes: <em>protege los datos de tus clientes</em></h3>
         <p class="text-sm text-fg-2 mt-2">Verificación en dos pasos, correo protegido, respaldos y lo que exige la ley en Chile.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/certificado-ssl.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/certificado-ssl.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">certificado ssl · https</div>
         <h3 class="seo-guide-h3">SSL y HTTPS en 2026: <em>por qué ya no son opcionales</em></h3>
         <p class="text-sm text-fg-2 mt-2">Los nuevos avisos de Chrome, certificados que duran menos y cómo revisar tu sitio.</p>
         <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
-      <a href="blog/prevencion-ddos.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
+      <a href="blog/prevencion-ddos.html" class="bg-surface border border-line rounded-2xl py-6 px-[min(1.5rem,7.5vw)] hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">prevención de hackeo · ddos</div>
         <h3 class="seo-guide-h3">Ataques DDoS y bots: <em>cómo prevenir caídas de tu sitio</em></h3>
         <p class="text-sm text-fg-2 mt-2">Qué son, qué dicen las cifras de 2026 y qué medidas los frenan.</p>
@@ -212,13 +212,13 @@
 
   <!-- CTA FINAL: compra directa (precio fijo, a #servicios) o venta consultiva (a #contacto) -->
   <section class="bg-page border-t border-line py-24">
-    <div class="max-w-3xl mx-auto px-6 text-center">
-      <h2 class="text-[1.875rem] sm:text-[2.625rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-fg mb-5">¿Listo para el siguiente paso?</h2>
+    <div class="max-w-3xl mx-auto px-[24px] text-center">
+      <h2 class="text-[length:min(1.875rem,11.5vw)] sm:text-[2.625rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-fg mb-5">¿Listo para el siguiente paso?</h2>
       <p class="text-fg-2 mb-10 max-w-lg mx-auto text-lg">Contrata tu Sitio Web Informativo con precio fijo, revisa tu sitio actual con una auditoría o cuéntanos tu proyecto a medida.</p>
       <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
-        <a href="/#servicios" class="btn-primary px-7 text-base">Ver Sitio Web Informativo</a>
-        <a href="/auditoria-web.html" class="btn-secondary px-7 text-base">Ver Auditoría Web</a>
-        <a href="/#contacto" class="btn-secondary px-7 text-base">Cuéntanos tu proyecto</a>
+        <a href="/#servicios" class="btn-primary px-[min(1.75rem,8.75vw)] text-base">Ver Sitio Web Informativo</a>
+        <a href="/auditoria-web.html" class="btn-secondary px-[min(1.75rem,8.75vw)] text-base">Ver Auditoría Web</a>
+        <a href="/#contacto" class="btn-secondary px-[min(1.75rem,8.75vw)] text-base">Cuéntanos tu proyecto</a>
       </div>
     </div>
   </section>

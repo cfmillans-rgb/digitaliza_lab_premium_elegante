@@ -87,30 +87,31 @@
   </script>
   <style>
 {% include "partials/estilos-articulo.css" %}
-    main.lp { padding: 2.25rem 1.25rem 2rem; }
+    main.lp { padding: 2.25rem 20px 2rem; }
     .wrap { max-width: 64rem; margin: 0 auto; }
     .narrow { max-width: 46rem; margin: 0 auto; }
     .hero { padding: 2.5rem 0 3rem; }
-    .lockup { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--color-text-2); border: 1px solid var(--color-border-strong); border-radius: 999px; padding: 0.4rem 0.9rem; margin: 0 0 1.4rem; }
+    .lockup { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 min(0.6rem, 3vw); font-size: min(0.85rem, 5.2vw); font-weight: 700; color: var(--color-text-2); border: 1px solid var(--color-border-strong); border-radius: 999px; padding: 0.4rem min(0.9rem, 4.5vw); margin: 0 0 1.4rem; }
     .lockup .dot { color: var(--color-text-3); }
     .lockup .tag { color: var(--color-text); }
-    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; color: var(--color-text); margin: 0 0 1.25rem; max-width: 48rem; }
+    .hero h1 { font-size: clamp(min(2.1rem, 13vw), 5.5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; color: var(--color-text); margin: 0 0 1.25rem; max-width: 48rem; }
     .hero h1 span { color: inherit; }
     .hero p.lead-hero { font-size: 1.15rem; line-height: 1.6; color: var(--color-text-2); max-width: 42rem; margin: 0 0 1.75rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
     .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.75rem; font-size: 0.9rem; color: var(--color-text-2); }
+    .pill-row span { padding-left: 1.13em; text-indent: -1.13em; }
     .pill-row span::before { content: '✓ '; color: inherit; }
     .aviso { margin: 1.75rem 0 0; max-width: 44rem; font-size: 0.85rem; line-height: 1.6; color: var(--color-text-2); background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 12px; padding: 0.8rem 1rem; }
     .aviso strong { color: var(--color-text); font-weight: 700; }
     section.block { padding: 3.5rem 0; border-top: 1px solid var(--color-border); }
     .eyebrow { font-size: 0.95rem; font-weight: 700; color: var(--color-text-2); margin: 0 0 0.75rem; }
-    h2.sec { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.035em; color: var(--color-text); line-height: 1.15; margin: 0 0 1.5rem; }
+    h2.sec { font-size: clamp(min(1.6rem, 11.5vw), 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.035em; color: var(--color-text); line-height: 1.15; margin: 0 0 1.5rem; }
     .sec-lead { color: var(--color-text-2); font-size: 1.05rem; line-height: 1.7; max-width: 44rem; margin: -0.5rem 0 1.75rem; }
-    .precio-grid { display: grid; gap: 2rem; align-items: start; }
-    @media (min-width: 820px) { .precio-grid { grid-template-columns: 22rem 1fr; gap: 3rem; } }
-    .price { border: 1.5px solid var(--color-accent); background: var(--color-surface); border-radius: 1.5rem; padding: 1.75rem; }
+    .precio-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+    @media (min-width: 51.25em) { .precio-grid { grid-template-columns: 22rem 1fr; gap: 3rem; } }
+    .price { border: 1.5px solid var(--color-accent); background: var(--color-surface); border-radius: 1.5rem; padding: 1.75rem min(1.75rem, 7.8vw); }
     .price .name { font-size: 1.15rem; color: var(--color-text); font-weight: 700; margin: 0 0 0.75rem; }
-    .price .amount { font-size: 2.8rem; font-weight: 800; color: var(--color-text); letter-spacing: -0.045em; line-height: 1.1; }
+    .price .amount { font-size: min(2.8rem, 21vw - 10.5px); font-weight: 800; color: var(--color-text); letter-spacing: -0.045em; line-height: 1.1; }
     .price .amount small { font-size: 1rem; color: var(--color-text); font-weight: 700; letter-spacing: 0; }
     .price .total { color: var(--color-text-2); font-size: 0.9rem; margin: 0.4rem 0 1.4rem; line-height: 1.6; }
     .price .total strong { color: var(--color-text); font-weight: 700; }
@@ -118,24 +119,25 @@
     .price .fine { margin: 0.9rem 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-text-3); text-align: center; }
     h3.sub { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-text-2); margin: 0.25rem 0 1rem; }
     .incluye { list-style: none; padding: 0; margin: 0; }
-    .incluye li { position: relative; padding: 0.7rem 0 0.7rem 1.8rem; color: var(--color-text-2); font-size: 0.98rem; line-height: 1.6; border-bottom: 1px solid var(--color-border); }
+    .incluye li { position: relative; padding: 0.7rem 0 0.7rem min(1.8rem, 9vw); color: var(--color-text-2); font-size: 0.98rem; line-height: 1.6; border-bottom: 1px solid var(--color-border); }
     .incluye li:last-child { border-bottom: 0; }
-    .incluye li::before { content: '✓'; position: absolute; left: 0.1rem; top: 0.7rem; color: var(--color-text); }
+    .incluye li::before { content: '✓'; font-size: min(1em, 6vw); position: absolute; left: 0.1rem; top: 0.7rem; color: var(--color-text); }
     .incluye strong { color: var(--color-text); font-weight: 700; }
     .small-note { color: var(--color-text-3); font-size: 0.88rem; line-height: 1.65; margin: 1.25rem 0 0; }
-    .pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
-    @media (min-width: 820px) { .pasos { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+    .pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+    @media (min-width: 51.25em) { .pasos { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
     .pasos li { counter-increment: paso; position: relative; padding: 1.25rem 1.3rem 1.25rem 4rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.5rem; color: var(--color-text-2); font-size: 0.95rem; line-height: 1.6; }
     .pasos li::before { content: counter(paso); position: absolute; left: 1.2rem; top: 1.2rem; width: 2.1rem; height: 2.1rem; border-radius: 999px; display: grid; place-items: center; font-size: 0.85rem; font-weight: 700; color: var(--color-text); border: 1.5px solid var(--color-accent); background: var(--color-surface); }
     .pasos strong { display: block; color: var(--color-text); font-size: 1.02rem; font-weight: 700; margin-bottom: 0.2rem; }
-    .callout-pago { margin-top: 1.25rem; background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1.1rem 1.25rem; color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; }
+    .callout-pago { margin-top: 1.25rem; background: var(--color-bg-subtle); border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1.1rem min(1.25rem, 6.25vw); color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; }
     .callout-pago strong { color: var(--color-text); }
-    .form-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1.6rem; max-width: 36rem; }
-    .form-grid { display: grid; gap: 1rem; }
+    .form-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1.6rem min(1.6rem, 7.2vw); max-width: 36rem; }
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .field label, .field legend { display: block; font-size: 0.9rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.5rem; padding: 0; }
     .field label .n, .field legend .n { color: var(--color-text-3); margin-right: 0.35rem; }
     .field input[type=text], .field select, .field textarea { width: 100%; box-sizing: border-box; background: var(--color-field); border: 1px solid var(--color-border-input); border-radius: 12px; padding: 0.8rem 0.95rem; color: var(--color-text); font: inherit; font-size: 1rem; }
-    .field select { appearance: none; padding-right: 2.75rem; background: var(--color-field) var(--flecha-lista); }
+    .field select { appearance: none; padding-right: 2.75rem; background: var(--color-field) var(--flecha-lista); white-space: normal; text-overflow: ellipsis; }  /* una opción larga se lee en dos renglones; Firefox la corta con puntos */
+    .field input:placeholder-shown { text-overflow: ellipsis; }
     .field textarea { resize: vertical; min-height: 7.5rem; line-height: 1.5; }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--color-text); }
     .form-card button { margin-top: 1.25rem; width: 100%; font-size: clamp(1rem, 4.4vw, 1.125rem); }
@@ -143,7 +145,7 @@
     .form-hint { margin: 0.8rem 0 0; font-size: 0.8rem; color: var(--color-text-3); text-align: center; line-height: 1.5; }
     .field-hint { margin: 0.45rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-text-3); }
     details.faq { border-bottom: 1px solid var(--color-border); }
-    details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 650; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+    details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 650; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; overflow-wrap: anywhere; }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: '+'; color: var(--color-text); font-size: 1.3rem; line-height: 1; }
     details.faq[open] summary::after { content: '–'; }
@@ -155,7 +157,20 @@
     .src { font-size: 0.85rem; line-height: 1.65; color: var(--color-text-3); margin-top: 2rem; }
     .src a { text-decoration: underline; text-underline-offset: 2px; }
     .final .aviso-final { max-width: 46rem; margin: 2.75rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--color-border); text-align: center; font-size: 0.8rem; line-height: 1.6; color: var(--color-text-3); }
-    @media (max-width: 560px) { .price .amount { font-size: 2.3rem; } .pasos li { padding-left: 3.6rem; } .pasos li::before { left: 1rem; } }
+    @media (max-width: 35em) { .price .amount { font-size: min(2.3rem, 21vw - 10.5px); } .pasos li { padding-left: 3.6rem; } .pasos li::before { left: 1rem; } }
+    @media (max-width: 22em) {
+      .form-card { padding: 1.25rem 16px; }
+      .form-card button { font-size: min(1rem, 4.8vw); }  /* a 320 px el botón sigue en un renglón */
+      .field input[type=text], .field select, .field textarea { padding-left: 14px; padding-right: 14px; font-size: min(1rem, 9vw); }
+      .field select { padding-right: calc(min(1.25rem, 8vw) + 22px); background-position: right 12px center; background-size: min(1.25rem, 8vw); }
+      .field textarea { min-height: 9.25rem; field-sizing: content; }
+    }
+    /* Pantalla muy angosta o letra muy grande: el número de cada paso va arriba del texto */
+    @media (max-width: 19.9em) {
+      .pasos li { padding: 1.25rem min(1.3rem, 6.5vw); }
+      .pasos li::before { position: static; margin-bottom: 0.6rem; }
+      .form-card button { font-size: min(1rem, 8vw); }
+    }
   </style>
 </head>
 <body>
@@ -184,7 +199,7 @@
         <div class="precio-grid">
           <div class="price">
             <p class="name">Pack Web Sercotec</p>
-            <div class="amount">{{ neto | clp }} <small>+ IVA</small></div>
+            <div class="amount">{{ neto | clp }} <small>+&nbsp;IVA</small></div>
             <p class="total">IVA {{ ivaMonto | clp }} · Total factura <strong>{{ total | clp }}</strong><br>Pago por transferencia</p>
             <a href="#cotizar" class="btn-primary">Pedir mi cotización</a>
             <p class="fine">El subsidio paga el valor neto si la página web está en tu plan aprobado. El IVA es de tu cargo.</p>

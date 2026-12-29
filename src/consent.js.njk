@@ -91,11 +91,14 @@ eleventyExcludeFromCollections: true
 
   /* ---------- Interfaz ---------- */
   /* Colores: los tokens de partials/tema.css. El banner lleva la clase .bloque-negro, como el pie;
-     cada var() trae un valor de respaldo por si alguna página no cargara tema.css. */
+     cada var() trae un valor de respaldo por si alguna página no cargara tema.css.
+     Medidas: la letra va en rem y los cortes en em, para que el aviso crezca con la letra que cada persona eligió;
+     los topes en vw y el alto máximo hacen que quepa en un celular angosto (si no alcanza, se desplaza por dentro). */
   var CSS = '' +
-    '#dl-consent{position:fixed;left:10px;right:10px;bottom:10px;z-index:10000;' +
+    '#dl-consent{position:fixed;left:10px;right:10px;bottom:10px;z-index:10000;box-sizing:border-box;' +
+    'max-height:calc(100vh - var(--barra-alto,4rem) - 20px);max-height:calc(100dvh - var(--barra-alto,4rem) - 20px);overflow-y:auto;overscroll-behavior:contain;' +
     'background:var(--color-bg,#12110a);border:1px solid var(--color-border,#45433a);border-radius:24px;color:var(--color-text-2,#cfcbc1);' +
-    'font-family:var(--letra,system-ui,sans-serif);font-size:13px;line-height:1.5;' +
+    'font-family:var(--letra,system-ui,sans-serif);font-size:min(.8125rem,5vw);line-height:1.5;' +
     'padding:16px 18px;' +
     'display:flex;flex-direction:column;gap:10px}' +
     '#dl-consent[hidden]{display:none}' +
@@ -104,7 +107,7 @@ eleventyExcludeFromCollections: true
     '#dl-consent p{display:inline;margin:0;color:var(--color-text-2,#cfcbc1)}' +
     '#dl-consent a{color:var(--color-text,#fff);text-decoration:underline;text-decoration-color:var(--color-accent,#fc5f02);text-decoration-thickness:2px;text-underline-offset:3px}' +
     '#dl-consent .dlc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}' +
-    '#dl-consent button{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;padding:9px 16px;' +
+    '#dl-consent button{font:inherit;font-weight:700;font-size:min(.875rem,5.4vw);cursor:pointer;border-radius:999px;padding:9px 16px;' +
     'border:1.5px solid var(--color-border-strong,#5c594e);background:transparent;color:var(--color-text,#fff);transition:background-color .2s,border-color .2s,color .2s}' +
     '#dl-consent button:hover{border-color:var(--color-text,#fff)}' +
     '#dl-consent button.dlc-primary{background:var(--color-accent,#fc5f02);border-color:var(--color-accent,#fc5f02);color:var(--color-on-accent,#12110a)}' +
@@ -116,19 +119,20 @@ eleventyExcludeFromCollections: true
     '#dl-consent .dlc-prefs{border-top:1px solid var(--color-border,#45433a);padding-top:4px}' +
     '#dl-consent .dlc-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-border,#45433a)}' +
     '#dl-consent .dlc-row:last-child{border-bottom:0}' +
-    '#dl-consent .dlc-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--color-accent,#fc5f02);flex-shrink:0}' +
+    '#dl-consent .dlc-row input{margin-top:min(.1875rem,1.2vw);width:min(1.125rem,7vw);height:min(1.125rem,7vw);accent-color:var(--color-accent,#fc5f02);flex-shrink:0}' +
     '#dl-consent .dlc-row strong{color:var(--color-text,#fff);font-weight:700;display:block}' +
-    '#dl-consent .dlc-row span{color:var(--color-text-3,#a19d93);font-size:13px}' +
-    /* Mientras el banner está abierto, el WhatsApp flotante de la portada no se le monta encima. */
+    '#dl-consent .dlc-row span{color:var(--color-text-3,#a19d93);font-size:min(.8125rem,5vw)}' +
+    /* Mientras el banner está abierto, el WhatsApp flotante de la portada no se le monta encima: vuelve cuando hay lugar sobre él. */
     'html.dl-consent-open #waFloat{visibility:hidden}' +
-    '@media (min-width:768px){' +
-      'html.dl-consent-open #waFloat{visibility:visible;bottom:84px}' +
-      '#dl-consent{left:16px;right:16px;bottom:12px;flex-direction:row;align-items:center;gap:20px;padding:8px 10px 8px 22px;font-size:13.5px}' +
+    '@media (max-width:22em){#dl-consent [data-dlc="save"]{flex:1 1 auto}}' +
+    '@media (min-width:56.25em){html.dl-consent-open #waFloat{visibility:visible;bottom:calc(12px + 4.5rem)}}' +
+    '@media (min-width:48em){' +
+      '#dl-consent{left:16px;right:16px;bottom:12px;flex-direction:row;align-items:center;gap:20px;padding:8px 10px 8px 22px;font-size:.84375rem}' +
       '#dl-consent button{padding:8px 16px}' +
       '#dl-consent .dlc-text{flex:1 1 auto;min-width:0}' +
       '#dl-consent .dlc-actions{flex:0 0 auto;flex-wrap:nowrap}' +
       '#dl-consent [data-dlc="reject"],#dl-consent [data-dlc="accept"]{flex:0 0 auto}' +
-      '#dl-consent.dlc-expanded{flex-direction:column;align-items:stretch;max-width:560px;margin:0 auto;padding:18px 22px}' +
+      '#dl-consent.dlc-expanded{flex-direction:column;align-items:stretch;max-width:35rem;margin:0 auto;padding:18px 22px}' +
     '}';
 
   var banner, prefsPanel, chkA;
