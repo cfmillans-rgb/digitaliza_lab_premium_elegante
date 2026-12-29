@@ -20,6 +20,14 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('minutos', (n) => Math.max(3, Math.ceil(n / 200)));
   // Índice del artículo: lista de {id, texto} a partir de los <h2 id="...">
   eleventyConfig.addFilter('indice', (html) => [...String(html).matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => ({ id: m[1], texto: m[2] })));
+  // Tablas de un artículo: cada celda lleva el título de su columna, para leerlas hacia abajo en pantallas angostas o con letra grande
+  eleventyConfig.addFilter('tablas', (html) => String(html).replace(/<table[^>]*>[\s\S]*?<\/table>/g, (tabla) => {
+    const titulos = [...tabla.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim());
+    return tabla.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, (fila) => {
+      let col = -1;
+      return fila.replace(/<td([^>]*)>/g, (td, atributos) => (++col && titulos[col] && !atributos.includes('colspan') ? `<td data-col="${titulos[col]}"${atributos}>` : td));
+    });
+  }));
   // Datos estructurados (JSON-LD) de un artículo
   eleventyConfig.addFilter('articuloLd', (a, empresa) => JSON.stringify({
     '@context': 'https://schema.org',

@@ -9,7 +9,7 @@
       <div class="pie-m">
         <a class="logo" href="{{ '#inicio' if enPortada else '/' }}" aria-label="Digitaliza Lab, inicio">{% include "partials/logo.njk" %}</a>
         <p><span>{{ empresa.direccion }},</span> <span>{{ empresa.comuna }}, {{ empresa.ciudad }}</span></p>
-        <p><a href="mailto:{{ empresa.email }}" class="js-email">{{ empresa.email }}</a><br><a href="https://wa.me/{{ empresa.whatsapp }}" class="js-wa-link" data-source="footer_link" data-message="Hola Digitaliza Lab, tengo una consulta.">{{ empresa.whatsappVisible }}</a></p>
+        <p><a href="mailto:{{ empresa.email }}" class="js-email">{{ empresa.email | replace("@", "@<wbr>") | safe }}</a><br><a href="https://wa.me/{{ empresa.whatsapp }}" class="js-wa-link" data-source="footer_link" data-message="Hola Digitaliza Lab, tengo una consulta.">{{ empresa.whatsappVisible }}</a></p>
         <p>{{ empresa.horario }}</p>
       </div>
       <div class="pie-c">

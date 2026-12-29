@@ -314,14 +314,14 @@
             <h3><button type="button" data-proyecto="0" aria-expanded="true" aria-controls="proyecto-vision"><span>Visión Inspección</span>{{ ico("mas", "mas") }}</button></h3>
             <div class="panel-t" id="proyecto-vision">
               <p><b>Video inspección de tuberías.</b> Sitio orientado a captar solicitudes, con una propuesta clara y profesional.</p>
-              <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer">Ver visioninspeccion.cl<span class="sr-only"> (se abre en otra pestaña)</span></a>
+              <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer">Ver <span>vision<wbr>inspeccion.cl</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
           </li>
           <li class="panel-i">
             <h3><button type="button" data-proyecto="1" aria-expanded="false" aria-controls="proyecto-johan"><span>Johan Alegría Photography</span>{{ ico("mas", "mas") }}</button></h3>
             <div class="panel-t" id="proyecto-johan">
               <p><b>Fotografía profesional.</b> Sitio que transmite elegancia y facilita las reservas por WhatsApp.</p>
-              <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer">Ver johanalegriaphotography.cl<span class="sr-only"> (se abre en otra pestaña)</span></a>
+              <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer">Ver <span>johanalegria<wbr>photography.cl</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
           </li>
           <!-- Las capturas del menú ocultan los datos personales de la clienta, y no se enlaza el menú publicado porque los muestra -->
@@ -404,7 +404,7 @@
         <div class="renovacion" data-abierto="no">
           <h3>Renovación anual</h3>
           <p class="renovacion-p">Desde el segundo año: dominio, hosting, revisión del funcionamiento y publicación sin interrupciones.</p>
-          <p class="renovacion-n"><b>{{ precios.renovacion | clp }} + IVA al año</b> Total {{ precios.renovacion | conIva | clp }} con IVA</p>
+          <p class="renovacion-n"><b>{{ precios.renovacion | clp }} +&nbsp;IVA al&nbsp;año</b> Total {{ precios.renovacion | conIva | clp }} con IVA</p>
           <button type="button" class="btn-secondary" aria-expanded="false" aria-controls="renovacion-pago">Pagar mi renovación</button>
           <div id="renovacion-pago">
             {% set pago = { clave: "renovacion", nombre: "Renovación Anual", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
@@ -526,13 +526,13 @@
       <div class="cuadro">
         <h2>¿Ya tienes sitio web?</h2>
         <p>La Auditoría Web Integral lo revisa con 40 criterios en 8 áreas. En 5 días hábiles recibes un informe en PDF con puntaje, hasta 15 hallazgos y un plan de acción.</p>
-        <p class="cuadro-n"><b>{{ precios.auditoria | clp }} + IVA</b> Total {{ precios.auditoria | conIva | clp }} con IVA</p>
+        <p class="cuadro-n"><b>{{ precios.auditoria | clp }} +&nbsp;IVA</b> Total {{ precios.auditoria | conIva | clp }} con IVA</p>
         <a href="/auditoria-web.html" class="btn-primary js-cta-track" data-cta="home_auditoria">Ver la Auditoría Web</a>
       </div>
       <div class="cuadro">
         <h2>¿Te adjudicaste un fondo Sercotec?</h2>
         <p>Pack Web Sercotec: tu sitio, con cotización formal en 24 horas hábiles y documentos para tu rendición. Somos un proveedor independiente: no formamos parte de Sercotec ni de los Agentes Operadores.</p>
-        <p class="cuadro-n"><b>{{ precios.sercotec | clp }} + IVA</b> Total {{ precios.sercotec | conIva | clp }} con IVA</p>
+        <p class="cuadro-n"><b>{{ precios.sercotec | clp }} +&nbsp;IVA</b> Total {{ precios.sercotec | conIva | clp }} con IVA</p>
         <a href="/sercotec" class="btn-primary js-cta-track" data-cta="home_pack_sercotec">Ver Pack Web Sercotec</a>
       </div>
     </div>
@@ -586,7 +586,7 @@
         <h2 id="faq-title">Preguntas frecuentes</h2>
         <p>¿No está tu pregunta? <a href="#contacto" class="enlace">Escríbenos</a> y te respondemos en horario laboral.</p>
       </div>
-      <div class="preguntas-l">
+      <div>
         {%- for n in [1, 2, 3, 4, 5] %}{% for g in faqGrupos %}{% for f in g.items %}{% if f.vista == n %}{{ pregunta(f) }}{% endif %}{% endfor %}{% endfor %}{% endfor %}
         <details class="mas-preguntas">
           <summary>Ver las {{ totalPreguntas }} preguntas</summary>
@@ -611,7 +611,7 @@
         <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" class="btn-primary btn-chat js-wa-link" data-source="cierre_whatsapp" data-message="Hola Digitaliza Lab, tengo una consulta.">{{ ico("chat") }}<span>Escribir por WhatsApp</span></a>
         <ul>
           <li><b>{{ empresa.whatsappVisible }}</b></li>
-          <li><a href="mailto:{{ empresa.email }}" class="js-email">{{ empresa.email }}</a></li>
+          <li><a href="mailto:{{ empresa.email }}" class="js-email">{{ empresa.email | replace("@", "@<wbr>") | safe }}</a></li>
           <li id="asesoria">
             <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="js-cta-track js-asesoria" data-cta="asesoria_agendar">Agendar asesoría gratuita<span class="sr-only"> (se abre en otra pestaña)</span></a>
             <p>{{ empresa.asesoriaDuracion }} por Google Meet, sin costo ni compromiso. Si quieres aprovecharla mejor, completa antes el <a href="{{ empresa.asesoriaDiagnosticoUrl }}" target="_blank" rel="noopener noreferrer" class="js-cta-track" data-cta="asesoria_diagnostico">diagnóstico inicial<span class="sr-only"> (se abre en otra pestaña)</span></a>.</p>

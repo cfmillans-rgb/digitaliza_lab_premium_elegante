@@ -68,7 +68,7 @@
     html { scroll-behavior: smooth; }
     *, *::before, *::after { box-sizing: border-box; }
     img { display: block; max-width: 100%; height: auto; }
-    .marco { max-width: 75rem; margin: 0 auto; padding: 0 1.25rem; }
+    .marco { max-width: 75rem; margin: 0 auto; padding: 0 20px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
@@ -77,15 +77,15 @@
 
     /* Inicio: título corto y la tira de pantallas, que lleva a cada trabajo */
     .inicio { padding: 3rem 0 3.5rem; overflow: hidden; }
-    .inicio h1 { font-size: clamp(2.2rem, 7.6vw, 4.25rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.045em; color: var(--color-text); max-width: 15ch; margin: 0 0 1rem; text-wrap: balance; }
+    .inicio h1 { font-size: clamp(min(2.2rem, 13vw), 7.6vw, 4.25rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.045em; color: var(--color-text); max-width: 15ch; margin: 0 0 1rem; text-wrap: balance; }
     .inicio p { font-size: 1.1rem; line-height: 1.55; max-width: 38rem; margin: 0; }
-    .tira { list-style: none; margin: 1.25rem auto 0; padding: 0.75rem 1.25rem 0.5rem; max-width: 75rem; display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 1.25rem; scrollbar-width: none; }
+    .tira { list-style: none; margin: 1.25rem auto 0; padding: 0.75rem 20px 0.5rem; max-width: 75rem; display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; }
     .tira::-webkit-scrollbar { display: none; }
     .tira li { flex: 0 0 43%; max-width: 13rem; min-width: 0; scroll-snap-align: start; }
     .tira a { display: block; border-radius: 1.4rem; }
     .tira strong { display: block; margin-top: 0.75rem; font-size: 0.95rem; font-weight: 700; line-height: 1.25; color: var(--color-text); }
     .tira span { display: block; margin-top: 0.15rem; font-size: 0.85rem; color: var(--color-text-2); }
-    @media (min-width: 1000px) {
+    @media (min-width: 62.5em) {
       .inicio h1 { max-width: 20ch; }
       .tira { gap: 1.25rem; margin-top: 2.25rem; }
       .tira li { flex: 1 0 7.5rem; }
@@ -94,14 +94,14 @@
     }
 
     .titular { padding-top: 3rem; padding-bottom: 2.5rem; }
-    h2.sec { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: var(--color-text); margin: 0 0 0.75rem; text-wrap: balance; }
+    h2.sec { font-size: clamp(min(1.75rem, 12vw), 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: var(--color-text); margin: 0 0 0.75rem; text-wrap: balance; }
     .titular p { font-size: 1.05rem; line-height: 1.6; max-width: 42rem; margin: 0; }
     .titular strong { color: var(--color-text); }
 
     /* Proyectos en uso: una franja del color de cada marca */
     .obra { overflow: hidden; }
-    .obra .marco { display: grid; gap: 2.25rem; padding-top: 3rem; }
-    .obra h3 { font-size: clamp(1.9rem, 7vw, 3.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; margin: 0 0 0.6rem; }
+    .obra .marco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-top: 3rem; }
+    .obra h3 { font-size: clamp(min(1.9rem, 13vw), 7vw, 3.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; margin: 0 0 0.6rem; }
     .obra .rubro { font-weight: 700; margin: 0 0 1.1rem; }
     .obra .texto { font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.6rem; max-width: 34rem; }
     .obra .aviso { font-size: 0.9rem; line-height: 1.5; margin: 1.1rem 0 0; max-width: 30rem; }
@@ -112,10 +112,10 @@
     .vista .ancha { display: none; }
     /* En celular, la pantalla sale desde el borde de abajo de la franja */
     .vista > .cel { width: min(68%, 17rem); margin: 0 auto; border-radius: 1.6rem 1.6rem 0 0; aspect-ratio: 485 / 780; }
-    .trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.8rem; align-items: end; margin-inline: -2.75rem; }
+    .trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.8rem; align-items: end; margin-inline: max(-2.75rem, -14vw); }
     .trio .cel { border-radius: 1.4rem 1.4rem 0 0; aspect-ratio: 480 / 720; }
     .trio .cel:nth-child(2) { aspect-ratio: 480 / 860; }
-    @media (min-width: 900px) {
+    @media (min-width: 56.25em) {
       .obra .marco { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: center; padding-top: 5rem; }
       .obra .detalle { padding-bottom: 5rem; }
       .vista { align-self: end; }
@@ -133,16 +133,16 @@
     .muestras .texto { font-size: 0.95rem; line-height: 1.5; margin: 0 0 0.75rem; }
     .muestras .enlaces { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
     .muestras .enlace { padding: 0.65rem 0; font-size: 0.95rem; }
-    @media (min-width: 640px) { .muestras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; } }
-    @media (min-width: 1000px) {
+    @media (min-width: 40em) { .muestras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; } }
+    @media (min-width: 62.5em) {
       .muestras { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-bottom: 6rem; }
       .muestras li { grid-column: span 2; }
     }
 
     /* Precio y contacto */
     .precio { background: var(--color-bg-subtle); }
-    .precio .marco { padding-block: 3.5rem; display: grid; gap: 1.75rem; }
-    .precio .monto { font-size: clamp(2.6rem, 10vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--color-text); margin: 0 0 0.5rem; }
+    .precio .marco { padding-block: 3.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .precio .monto { font-size: clamp(min(2.6rem, 20vw), 10vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--color-text); margin: 0 0 0.5rem; }
     .precio .monto small { font-size: 1.1rem; letter-spacing: 0; }
     .precio p { line-height: 1.6; margin: 0 0 0.9rem; }
     .precio .detalle p { max-width: 38rem; }
@@ -150,11 +150,16 @@
     .contacto p { font-size: 1.1rem; line-height: 1.55; max-width: 36rem; margin: 0 0 1.75rem; }
     .contacto .otros { font-size: 1rem; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
     .contacto .otros a { padding: 0.65rem 0; }
-    @media (min-width: 900px) {
+    @media (min-width: 56.25em) {
       .precio .marco { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; padding-block: 5rem; }
       .contacto .marco { padding-block: 6rem; }
     }
-    @media (max-width: 479px) { .obra .acciones > *, .contacto .acciones > * { width: 100%; } }
+    /* Los cortes van en em: siguen la letra que cada persona eligió (29.94em = 479 px, 22em = 352 px) */
+    @media (max-width: 29.94em) { .obra .acciones > *, .contacto .acciones > * { width: 100%; } }
+    @media (max-width: 22em) { .obra .acciones > * { padding-left: 12px; padding-right: 12px; font-size: min(1.125rem, 5vw); } }  /* a 320 px, la dirección más larga sigue en un renglón */
+    /* Pantalla muy angosta o letra muy grande: la dirección va entera en su renglón, y en las muestras la imagen va arriba del texto */
+    @media (max-width: 19.9em) { .obra .acciones > * { font-size: min(1.125rem, 7.87vw - 5.5px); } .tira li { flex-basis: 70%; } }
+    @media (max-width: 17em) { .muestras li { grid-template-columns: minmax(0, 1fr); } .muestras .cel { width: 60%; } }
   </style>
 </head>
 <body>
@@ -257,7 +262,7 @@
       <div class="marco">
         <div>
           <h2 class="sec" id="t-precio">Tu sitio web, con precio fijo</h2>
-          <p class="monto">{{ precios.landing | clp }} <small>+ IVA</small></p>
+          <p class="monto">{{ precios.landing | clp }} <small>+&nbsp;IVA</small></p>
           <p>Total {{ precios.landing | conIva | clp }} con IVA. Pago único.</p>
         </div>
         <div class="detalle">
@@ -277,7 +282,7 @@
           <a href="{{ waBase }}{{ "Hola, vi su portafolio y quiero un sitio web. Me dedico a " | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary" data-origen="contacto">Escribir al {{ empresa.whatsappVisible }}</a>
           <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Agendar asesoría gratuita</a>
         </div>
-        <p class="otros"><a href="mailto:{{ empresa.email }}" class="enlace">{{ empresa.email }}</a><a href="{{ empresa.instagram }}" target="_blank" rel="noopener noreferrer" class="enlace">Instagram @digitaliza.lab</a></p>
+        <p class="otros"><a href="mailto:{{ empresa.email }}" class="enlace">{{ empresa.email | replace("@", "@<wbr>") | safe }}</a><a href="{{ empresa.instagram }}" target="_blank" rel="noopener noreferrer" class="enlace">Instagram @digitaliza.lab</a></p>
       </div>
     </section>
   </main>

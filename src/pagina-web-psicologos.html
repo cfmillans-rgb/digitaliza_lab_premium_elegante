@@ -131,38 +131,39 @@
   </script>
   <style>
 {% include "partials/estilos-articulo.css" %}
-    main.lp { padding: 2.25rem 1.25rem 2rem; }
+    main.lp { padding: 2.25rem 20px 2rem; }
     .wrap { max-width: 68rem; margin: 0 auto; }
     .narrow { max-width: 46rem; margin: 0 auto; }
     .hero { padding: 2.5rem 0 3rem; }
-    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; color: var(--color-text); margin: 0 0 1.25rem; max-width: 46rem; }
+    .hero h1 { font-size: clamp(min(2.1rem, 13vw), 5.5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; color: var(--color-text); margin: 0 0 1.25rem; max-width: 46rem; }
     .hero h1 span { color: inherit; }
     .hero p { font-size: 1.15rem; line-height: 1.6; color: var(--color-text-2); max-width: 40rem; margin: 0 0 1.75rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
     .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.75rem; font-size: 0.9rem; color: var(--color-text-2); }
+    .pill-row span { padding-left: 1.13em; text-indent: -1.13em; }
     .pill-row span::before { content: '✓ '; color: inherit; }
     section.block { padding: 3.5rem 0; border-top: 1px solid var(--color-border); }
     .eyebrow { font-size: 0.95rem; font-weight: 700; color: var(--color-text-2); margin: 0 0 0.75rem; }
-    h2.sec { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.035em; color: var(--color-text); line-height: 1.15; margin: 0 0 1rem; }
+    h2.sec { font-size: clamp(min(1.6rem, 11.5vw), 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.035em; color: var(--color-text); line-height: 1.15; margin: 0 0 1rem; }
     .sec-lead { color: var(--color-text-2); font-size: 1.05rem; line-height: 1.7; max-width: 44rem; margin: 0 0 2rem; }
-    .grid { display: grid; gap: 1rem; }
-    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
-    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1.4rem; }
-    .card h3 { color: var(--color-text); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    @media (min-width: 45em) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1.4rem min(1.4rem, 7vw); }
+    .card h3 { color: var(--color-text); font-size: min(1.05rem, 9.5vw); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
     .card p { color: var(--color-text-2); font-size: 0.95rem; line-height: 1.65; margin: 0; }
     .card .n { font-size: 0.85rem; font-weight: 700; color: var(--color-text-3); margin-bottom: 0.6rem; display: block; }
     .card a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
     .ethics li { margin: 0.6rem 0; color: var(--color-text-2); line-height: 1.7; }
     .ethics li strong { color: var(--color-text); }
-    .price { border: 1.5px solid var(--color-accent); background: var(--color-surface); border-radius: 1.5rem; padding: 1.75rem; }
-    .price .amount { font-size: 2.8rem; font-weight: 800; color: var(--color-text); letter-spacing: -0.045em; }
+    .price { border: 1.5px solid var(--color-accent); background: var(--color-surface); border-radius: 1.5rem; padding: 1.75rem min(1.75rem, 7.8vw); }
+    .price .amount { font-size: min(2.8rem, 23.2vw - 12px); font-weight: 800; color: var(--color-text); letter-spacing: -0.045em; }
     .price .amount small { font-size: 1rem; color: var(--color-text); font-weight: 700; letter-spacing: 0; }
     .price .total { color: var(--color-text-2); font-size: 0.9rem; margin: 0.2rem 0 1.25rem; }
     .price ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
-    .price li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; color: var(--color-text-2); font-size: 0.95rem; }
-    .price li::before { content: '✓'; position: absolute; left: 0; color: var(--color-text); }
+    .price li { padding: 0.35rem 0 0.35rem min(1.6rem, 8vw); position: relative; color: var(--color-text-2); font-size: 0.95rem; }
+    .price li::before { content: '✓'; font-size: min(1em, 6vw); position: absolute; left: 0; color: var(--color-text); }
     details.faq { border-bottom: 1px solid var(--color-border); }
-    details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 650; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+    details.faq summary { cursor: pointer; color: var(--color-text); font-weight: 650; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; overflow-wrap: anywhere; }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: '+'; color: var(--color-text); font-size: 1.3rem; line-height: 1; }
     details.faq[open] summary::after { content: '–'; }
@@ -225,7 +226,7 @@
             <p class="sec-lead" style="margin-bottom:0">Renovación anual: {{ precios.renovacion | clp }} + IVA ({{ precios.renovacion | conIva | clp }} con IVA). Los ajustes posteriores se cotizan según lo que necesites.</p>
           </div>
           <div class="price">
-            <div class="amount">{{ precios.landing | clp }} <small>+ IVA</small></div>
+            <div class="amount">{{ precios.landing | clp }} <small>+&nbsp;IVA</small></div>
             <p class="total">Total {{ precios.landing | conIva | clp }} con IVA · pago único</p>
             <ul>
               <li>Diseño a medida para tu consulta</li>
