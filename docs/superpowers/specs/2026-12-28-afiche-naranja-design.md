@@ -177,3 +177,55 @@ Además de la portada, 20 páginas reciben las piezas nuevas sin cambiar su cont
 
 - Panel de proyectos en durazno.
 - Señal del proyecto abierto: línea naranja en el abierto y «+» en los otros dos. Se comparó con la línea sola, una flecha y una píldora.
+- «Luz Prendida», el diseño de muestra que se publicó mientras se construía, entra a la portada nueva en el mismo orden del sitio publicado: primero en su fila.
+
+## Decisiones tomadas al construir
+
+No estaban en este diseño. Donde sirve, se indica qué hacer si alguna no convence.
+
+**Contenido y apariencia**
+
+- La imagen para compartir va sin precio, aunque el plan lo pedía: la usan páginas que cuestan otra cosa. Si se quiere con precio, se hace una segunda solo para la portada.
+- `logo.png` trae su propio fondo negro; antes era transparente, con letras claras. Ninguna página lo usa. Si se usa fuera del sitio, se hace una versión sin fondo.
+- El ícono de la pestaña y el del iPhone llevan las letras más grandes y sin borde: a 16 px, el borde se las comía.
+- Los testimonios conservan cada palabra y van sin comillas, como en la maqueta.
+- El pie suma «Portafolio completo» y «E-commerce y automatización», que ya estaban en el pie de la portada anterior.
+- El recuadro final de los artículos pasa a durazno, sin franja lateral: la franja naranja queda para el proyecto abierto.
+- Etiquetas y negritas a 700, preguntas a 650 y cuadros con esquinas de 24 px.
+
+**Medidas**
+
+- La línea tiene un tope de 1.720 px de ancho y sus tramos se montan 1 px: en pantallas grandes quedaba lejos del contenido, y con zoom se veía una raya clara en cada unión.
+- Margen lateral con tope de 76 px y título con tope de 14,125 rem, para que no pase a tres renglones desde 1.920 px.
+- Los tamaños grandes descuentan la barra de desplazamiento de Windows, y hay topes para quien agranda la letra del sistema (125, 150 y 200 %).
+- En la portada, los dos medios de pago van lado a lado desde 1.200 px; entre 900 y 1.199, en una columna. El formulario va en una columna entre 900 y 1.151 px, y ahí los celulares del inicio se cortan abajo, igual que en ancho completo.
+- Los botones tienen menos margen a los lados bajo 900 px, en las tarjetas de precio y en el portafolio: así el texto cabe en un renglón desde 360 px. Las listas desplegables llevan la flecha del sitio en todos los navegadores.
+
+**Medición**
+
+- Los enlaces internos los mueve el navegador: la dirección pasa a `/#servicios` y «atrás» vuelve al punto anterior. Según tres guías, GA4 no suma una visita por eso; no se comprobó en la cuenta. Si las visitas subieran sin motivo, se apaga en GA4 › Medición mejorada › cambios de historial.
+- `cta_text` no incluye el aviso «(se abre en otra pestaña)». `hero_producto`, `soluciones_web_medida` y `asesoria_agendar` conservan su `cta_id`, pero cambia el texto que se envía: en GA4 conviene filtrar por `cta_id`.
+
+**Código**
+
+- Letras de respaldo en dos familias (Arial y Roboto necesitan ajustes distintos) y una sola variable, `--letra`.
+- «Reducir movimiento» se resuelve una vez, en `tema.css`, para todo el sitio.
+- Las dos columnas de pago se definen en `estilos-portada.css`: solo la portada las usa.
+- `id="a-medida"` queda en el contenedor de los servicios a medida: al llegar por un enlace se ve el título.
+- El WhatsApp del pie recibe su mensaje con JavaScript, como antes; sin él, abre igual.
+- Se separaron palabras que quedaban pegadas para los lectores de pantalla y Google, los enlaces sueltos responden en una franja más alta y el foco del teclado deja espacio al botón de WhatsApp.
+- `AGENTS.md` suma dos reglas: 14 (barra, pie y logo) y 15 (ícono e imágenes para compartir).
+
+**Revisión**
+
+- La revisión final la hizo quien construyó, sin una segunda mirada independiente.
+- No se probó en un iPhone de verdad. Sí en el motor de Safari (WebKit 2.52.6) y en Firefox 153: miden lo mismo que Chrome, salvo cinco títulos que Safari reparte en un renglón más o menos.
+
+## Detalles menores pendientes
+
+- Diez imágenes que ya no se usan (`demo-*.webp` y `portfolio-vision.webp`): borrarlas solo si no se usan fuera del sitio.
+- El enlace a Privacidad del aviso de cookies es relativo: en una página de error con dirección profunda (`/algo/otra-cosa`) no funciona. Ya era así.
+- Con la letra del sistema al 150–200 % en 320 px, `/sercotec` y `/blog.html` se pasan de ancho; también `/sercotec` al 200 % entre 900 y 1.024 px. Ya pasaba, y ahora pasa menos.
+- En 320 px, algunos botones quedan en dos renglones.
+- En 900 px justos sobran 20 px a la derecha si el equipo no tiene Figtree, Arial ni Roboto.
+- La clase `preguntas-l` no tiene estilo, y un comentario de `tema.css` dice que el naranjo sirve en títulos grandes: manda la regla 11 de `AGENTS.md`, que no lo permite en textos.
