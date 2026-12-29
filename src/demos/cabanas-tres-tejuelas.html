@@ -248,6 +248,17 @@ dialog .lk{width:100%;justify-content:center;margin-top:8px}
  .barra .btn{min-height:52px;padding-inline:22px}
 }
 @media(max-width:420px){.alba .w{grid-template-columns:minmax(0,1fr)}}
+/* Celular angosto o página ampliada: el nombre de las cabañas cerradas se achica con su ventana, y lo que iba lado a lado baja de renglón */
+@media(max-width:411px){.ven [aria-pressed=false] span{left:min(6px,1.7vw)}.ven [aria-pressed=false] b{font-size:min(19px,5.2vw - 1.8px)}}
+@media(max-width:350px){.per{flex-wrap:wrap;gap:8px 5px}.per span{width:100%}.tot{flex-wrap:wrap;gap:4px 16px}.tot b{margin-left:auto;font-size:min(40px,15vw)}}
+@media(max-width:310px){
+ .luna{grid-template-columns:minmax(0,1fr);gap:12px}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .barra{gap:8px;font-size:min(15.5px,6.4vw)}.barra p b{font-size:min(20px,8.2vw)}.barra .btn{padding-inline:min(22px,6vw)}
+ .km div{grid-template-columns:minmax(0,1fr);row-gap:4px}
+}
+@media(max-width:250px){dialog{padding:28px 18px}}
+@media(max-width:214px){h2,.alba h2,.prac h2,.pie h2,dialog h2{font-size:calc(22.4vw - 8px)}}
 @media(max-height:560px) and (min-width:761px){.dice h1{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.fijo .an{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
