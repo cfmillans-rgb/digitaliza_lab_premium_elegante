@@ -1,6 +1,7 @@
 # Nueva imagen de digitalizalab.cl: «Afiche naranja»
 
-Fecha: 28 de diciembre de 2026. Estado: **por aprobar**. Nada de esto está construido ni publicado.
+Fecha: 28 de diciembre de 2026. Estado: **aprobado**. Se construye en una rama aparte; nada de esto está publicado.
+Plan de construcción: `docs/superpowers/plans/2026-12-29-afiche-naranja.md`.
 
 ## Para qué
 
@@ -29,7 +30,7 @@ Llevar al sitio la identidad de las publicaciones de Instagram: naranjo, negro y
 
 **Alcance.**
 
-1. **Portada nueva y piezas compartidas en todo el sitio (la que se propone).** La portada se rehace; las demás páginas conservan su contenido y su orden, y reciben la letra, los colores, la barra, los botones y el pie nuevos. Es posible con pocos archivos, porque las páginas ya comparten `partials/`.
+1. **Portada nueva y piezas compartidas en todo el sitio (elegido).** La portada se rehace; las demás páginas conservan su contenido y su orden, y reciben la letra, los colores, la barra, los botones y el pie nuevos. Es posible con pocos archivos, porque las páginas ya comparten `partials/`.
 2. Solo la portada. Es menos trabajo, pero al entrar a la auditoría, a Sercotec, al blog o a pagar se vería la marca anterior.
 3. Rehacer cada página desde cero. Es lo más completo, pero alarga el trabajo y toca sin necesidad páginas legales y de pago. Se puede hacer después, página por página.
 
@@ -175,7 +176,4 @@ Además de la portada, 20 páginas reciben las piezas nuevas sin cambiar su cont
 ## Decidido
 
 - Panel de proyectos en durazno.
-
-## Por decidir
-
-- Señal del proyecto abierto: línea en el abierto y «+» en los otros dos (propuesta, ya puesta en la maqueta). Se comparó con la línea sola, una flecha y una píldora.
+- Señal del proyecto abierto: línea naranja en el abierto y «+» en los otros dos. Se comparó con la línea sola, una flecha y una píldora.
