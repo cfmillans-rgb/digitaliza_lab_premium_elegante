@@ -1,12 +1,14 @@
 ---
 # Página generada con Eleventy. Datos compartidos en src/_data (empresa.json, precios.json, pagos.json, articulos.json).
 # Preguntas frecuentes: se editan solo en faqGrupos (arma la sección #faq y el JSON-LD FAQPage).
+# vista: 1 a 5 son las que quedan a la vista, en ese orden; las que no lo llevan van dentro de «Ver las … preguntas».
+# Estilos: partials/estilos-portada.css. Colores: partials/tema.css. Barra y pie: partials/barra.njk y partials/pie.njk.
 # Deben coincidir con terminos.html y entrega-y-reembolso.html (AGENTS.md, regla 6).
 ---
 {%- set cuotasTexto -%}{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con tarjetas de crédito bancarias{% endif %}{%- endset -%}
 {%- set faqGrupos = [
-  { grupo: "Diseño web", abierta: true, items: [
-    { q: "¿Qué incluye el Sitio Web Informativo?",
+  { grupo: "Diseño web", items: [
+    { vista: 1, q: "¿Qué incluye el Sitio Web Informativo?",
       a: "Un sitio web informativo de una sola página con diseño a medida, redacción de textos (copywriting), formulario de contacto, botón de WhatsApp, SEO técnico básico y una ronda de correcciones. Además, dominio, hosting, certificado SSL y correo corporativo durante el primer año." },
     { q: "¿Funciona para cualquier tipo de negocio?",
       a: "Funciona mejor para negocios de servicios y profesionales independientes que buscan generar consultas: abogados, médicos, psicólogos, consultores, constructoras, entre otros. Si necesitas varias páginas, una tienda online o un desarrollo más complejo, lo vemos como un <a href=\"#a-medida\" class=\"enlace\">proyecto a medida</a>." },
@@ -14,19 +16,19 @@
       a: "Sí. En <a href=\"#portafolio\" class=\"enlace\">Proyectos reales</a> puedes abrir sitios que hicimos para clientes y que están en línea, y más abajo ver diseños conceptuales por rubro, que no son clientes. También compartimos trabajos en <a href=\"" + empresa.instagram + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"enlace\">Instagram @digitaliza.lab</a>." }
   ] },
   { grupo: "Pagos", items: [
-    { q: "¿Cómo puedo pagar?",
+    { vista: 3, q: "¿Cómo puedo pagar?",
       a: "Por transferencia bancaria, nuestra opción recomendada (al elegirla te mostramos los datos de la cuenta), o con tarjeta de crédito, débito o prepago en Webpay" + cuotasTexto + ". Encuentras las dos opciones en <a href=\"#servicios\" class=\"enlace\">cada servicio</a>. Apenas confirmamos tu pago, te emitimos boleta o factura electrónica." },
-    { q: "¿Necesito cotizar?",
+    { vista: 2, q: "¿Necesito cotizar?",
       a: "No, si buscas el Sitio Web Informativo, la Renovación Anual o la Auditoría Web Integral: tienen precio fijo y se pagan directo en el sitio. Cotizamos la actualización o mantención de sitios existentes y los proyectos a medida: tiendas online con carrito, integraciones, automatizaciones o SaaS." }
   ] },
   { grupo: "Plazos", items: [
-    { q: "¿Cuándo comienza el plazo de entrega?",
+    { vista: 4, q: "¿Cuándo comienza el plazo de entrega?",
       a: "El plazo de 72 horas hábiles del Sitio Web Informativo comienza cuando el pago está confirmado y recibimos el onboarding completo: información del servicio, textos base, accesos y archivos necesarios para construir la página." },
     { q: "¿Qué pasa si se atrasan?",
       a: "Si la entrega se atrasa más de 5 días hábiles por sobre el plazo comprometido, por causas atribuibles a Digitaliza Lab, y decides no continuar, te devolvemos el 100% de lo pagado. El detalle está en la <a href=\"/entrega-y-reembolso.html\" class=\"enlace\">Política de Entrega y Reembolso</a>." }
   ] },
   { grupo: "Renovaciones", items: [
-    { q: "¿Qué pasa cuando termina el primer año?",
+    { vista: 5, q: "¿Qué pasa cuando termina el primer año?",
       a: "Te avisamos antes del vencimiento. La renovación del dominio y el hosting cuesta " + (precios.renovacion | clp) + " + IVA al año (total " + (precios.renovacion | conIva | clp) + "), para que tu sitio siga activo sin interrupciones. También puedes transferir el dominio si así lo decides." }
   ] },
   { grupo: "Proyectos a medida", items: [
@@ -46,6 +48,7 @@
       a: "Sí, con el <a href=\"/sercotec\" class=\"enlace\">Pack Web Sercotec</a>: cotización formal en 24 horas hábiles y documentos de respaldo para tu rendición. Somos un proveedor independiente: no formamos parte de Sercotec ni de los Agentes Operadores y no garantizamos que el gasto sea aprobado." }
   ] }
 ] -%}
+{%- from "partials/iconos.njk" import ico -%}
 <!doctype html>
 <html lang="es" class="scroll-smooth">
 <head>
@@ -54,15 +57,12 @@
   <meta name="facebook-domain-verification" content="hu5ggowzcjoyqvgl6mu1gmama0qutz" />
   <meta name="business-profile-verification" content="kZSsw0OBJK_ykWFNCGvX8WvMMr7MRBjhwHuBoIlE7EA">
   {% include "partials/consent.njk" %}
-  <!-- Motion: activa las animaciones de entrada solo con JS y si la persona no pidió reducir el movimiento -->
-  <script>if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 
   <!-- ================== SEO PRIMARIO ================== -->
   <title>Diseño Web en Chile y Soluciones Digitales | Digitaliza Lab</title>
   <meta name="description" content="Diseño web, tiendas online, automatización y desarrollo a medida para empresas en Chile. Sitio web informativo desde {{ precios.landing | clp }} + IVA. Conoce nuestros proyectos.">
   <meta name="author" content="Digitaliza Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#111111">
   <meta name="color-scheme" content="light">
   <meta name="geo.region" content="CL">
   <meta name="geo.placename" content="Santiago, Chile">
@@ -73,7 +73,7 @@
   <meta property="og:title" content="Diseño web y soluciones digitales para negocios en Chile | Digitaliza Lab">
   <meta property="og:description" content="Sitios web, tiendas online, automatizaciones y desarrollo a medida. Sitio web informativo desde {{ precios.landing | clp }} + IVA (total {{ precios.landing | conIva | clp }}).">
   <meta property="og:url" content="https://digitalizalab.cl/">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Digitaliza Lab — Agencia digital de diseño web en Chile">
@@ -83,17 +83,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Diseño web y soluciones digitales para negocios en Chile | Digitaliza Lab">
   <meta name="twitter:description" content="Sitios web, tiendas online, automatizaciones y desarrollo a medida. Sitio web informativo desde {{ precios.landing | clp }} + IVA (total {{ precios.landing | conIva | clp }}).">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=3">
   <meta name="twitter:image:alt" content="Digitaliza Lab — Agencia digital de diseño web en Chile">
 
   <link rel="canonical" href="https://digitalizalab.cl/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="favicon.svg">
-
+  {% include "partials/icono.njk" %}
   <!-- ================== PRELOADS ================== -->
   <link rel="preload" href="/assets/css/styles.min.css?v={{ build.version }}" as="style">
   <!-- ================== FONTS (alojadas en el sitio, sin Google Fonts) ================== -->
-  {% set fuentes = "portada" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/fuentes.njk" %}
 
   <!-- ================== COLORES DEL SITIO (antes de Tailwind, para que sus clases manden) ================== -->
   <style>
@@ -105,211 +103,8 @@
 
   <!-- ================== ESTILOS PROPIOS DE LA PORTADA (los colores están en partials/tema.css) ================== -->
   <style>
-    :root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
-    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; }
-    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
-
-    /* Menú del celular abierto: la cápsula pasa a panel redondeado parejo. La clase la pone el script «Menú». */
-    @media (max-width: 1023px) { #mainNav.menu-abierto { border-radius: 1.75rem; } }
-    #mobileMenu:not(.hidden) { animation: menu-in 0.28s var(--ease-out); }
-    @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
-    /* Enlaces del menú: subrayado naranja que crece desde la izquierda (hover y foco) */
-    .nav-link { position: relative; display: inline-block; padding: 0.5rem 0.75rem; color: var(--color-text-2); transition: color 0.2s; }
-    .nav-link::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.2rem; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease-out); }
-    .nav-link:hover, .nav-link:focus-visible, .nav-link[aria-current] { color: var(--color-text); }
-    .nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current]::after { transform: scaleX(1); }
-
-    /* Botones: un poco más altos en el hero; la flecha avanza al pasar el cursor */
-    .btn-lg { min-height: 3.5rem; padding: 0.9rem 1.75rem; font-size: 1rem; }
-    .btn-primary, .btn-secondary { transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s var(--ease-out), box-shadow 0.2s; }
-    .btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
-    @media (hover: hover) { .btn-primary:hover { box-shadow: 0 8px 20px -10px var(--color-accent); } }
-
-    /* Títulos de sección: escala única y una línea naranja que se dibuja al aparecer */
-    .titulo-seccion { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.875rem, 4vw, 2.875rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--color-text); }
-    .titulo-seccion::after { content: ''; display: block; width: 3rem; height: 3px; margin-top: 1.25rem; background: var(--color-accent); transform-origin: left; }
-
-    /* Acceso al producto de entrada desde el hero */
-    .hero-producto { display: block; max-width: 30rem; padding: 0.9rem 1.1rem 0.9rem 1.25rem; border-left: 3px solid var(--color-accent); background: var(--color-bg-subtle); border-radius: 0 0.75rem 0.75rem 0; transition: background-color 0.2s, transform 0.2s var(--ease-out); }
-    .hero-producto:hover { background: var(--color-surface-2); transform: translateX(3px); }
-
-    /* Hero: retícula y trazas detrás de los mockups */
-    .hero-visual > div { isolation: isolate; }
-    .hero-red { position: absolute; inset: -8% -6% auto auto; width: 112%; height: auto; z-index: -1; pointer-events: none; }
-    .hero-reticula path { stroke: var(--color-border); stroke-width: 1; }
-    .hero-traza { stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-    .hero-nodo { fill: var(--color-accent); }
-    .hero-pantalla, .hero-movil { transition: transform 0.6s var(--ease-out); will-change: transform; }
-
-    /* Soluciones: filas editoriales (no tarjetas iguales) */
-    .sol-row { display: grid; gap: 1.5rem; padding: 2.25rem 0; }
-    @media (min-width: 1024px) { .sol-row { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.5rem; padding: 3rem 0; } }
-    .sol-titulo { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-text); }
-    .sol-problema { font-size: 0.95rem; line-height: 1.65; color: var(--color-text-2); }
-    .sol-problema strong { color: var(--color-text); }
-    .sol-lista { margin-top: 1rem; display: grid; gap: 0.4rem; font-size: 0.95rem; color: var(--color-text-2); }
-    .sol-lista li, .lista-check li { position: relative; padding-left: 1.4rem; }
-    .sol-lista li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.6rem; height: 2px; background: var(--color-accent); }
-    .sol-ejemplo { display: block; overflow: hidden; border-radius: 0.9rem; border: 1px solid var(--color-border); background: var(--color-surface); }
-    .sol-ejemplo img { transition: transform 0.6s var(--ease-out); }
-    .sol-ejemplo:hover img, .sol-ejemplo:focus-visible img { transform: scale(1.04); }
-    .sol-ejemplo span { display: block; padding: 0.6rem 0.8rem; font-size: 0.8rem; font-weight: 600; color: var(--color-text-2); border-top: 1px solid var(--color-border); }
-    .sol-ejemplo-movil { background: var(--color-surface-2); }
-    .sol-ejemplo-movil img { height: 170px; padding-top: 0.75rem; }
-    .sol-flujo { border: 1px solid var(--color-border); border-radius: 0.9rem; background: var(--color-surface); padding: 1rem 1rem 0.75rem; }
-    .sol-flujo ol { display: grid; gap: 0.5rem; counter-reset: f; }
-    .sol-flujo li { position: relative; padding: 0.55rem 0.75rem 0.55rem 2.25rem; border-radius: 0.6rem; background: var(--color-surface-2); font-size: 0.85rem; font-weight: 500; color: var(--color-text); counter-increment: f; }
-    .sol-flujo li::before { content: counter(f); position: absolute; left: 0.6rem; top: 50%; transform: translateY(-50%); width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); font-size: 0.7rem; font-weight: 700; display: grid; place-items: center; }
-    .sol-flujo li + li::after { content: ''; position: absolute; left: 1.15rem; top: -0.5rem; width: 2px; height: 0.5rem; background: var(--color-accent); }
-    .sol-flujo figcaption { margin-top: 0.6rem; font-size: 0.75rem; color: var(--color-text-3); }
-
-    /* Lista con visto, para alcances y entregables */
-    .lista-check { display: grid; gap: 0.5rem; font-size: 0.95rem; color: var(--color-text-2); }
-    .lista-check li::before { content: ''; position: absolute; left: 0.1rem; top: 0.35em; width: 0.4rem; height: 0.7rem; border: solid var(--color-text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-    .punto { flex: none; width: 0.45rem; height: 0.45rem; margin-top: 0.5em; border-radius: 50%; background: var(--color-accent); }
-
-    /* Proyectos reales (bloque negro): imagen grande + ficha. Hover: zoom suave y elevación */
-    .caso { display: grid; gap: 1.5rem; align-items: center; border: 1px solid var(--color-border); border-radius: 1.5rem; padding: 1rem; background: var(--color-surface); transition: border-color 0.3s, transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
-    @media (min-width: 1024px) {
-      .caso { grid-template-columns: 7fr 5fr; gap: 3rem; padding: 1.25rem 3rem 1.25rem 1.25rem; }
-      .caso-invertido { grid-template-columns: 5fr 7fr; padding: 1.25rem 1.25rem 1.25rem 3rem; }
-      .caso-invertido .caso-media { order: 2; }
-    }
-    @media (hover: hover) { .caso:hover { border-color: var(--color-border-strong); transform: translateY(-4px); } }
-    .caso-media { display: block; position: relative; overflow: hidden; border-radius: 1rem; background: var(--color-surface-2); }
-    .caso-media img { transition: transform 0.8s var(--ease-out); }
-    .caso:hover .caso-media > img, .caso-media:focus-visible > img { transform: scale(1.035); }
-    .caso-media-moviles { display: flex; justify-content: center; align-items: flex-start; gap: 0.75rem; padding: 1.5rem 1rem 0; height: 340px; }
-    @media (min-width: 640px) { .caso-media-moviles { height: 430px; gap: 1.25rem; } }
-    .caso-media-moviles img { width: 30%; max-width: 190px; height: auto; border-radius: 1.4rem; border: 5px solid var(--color-block); }
-    .caso-media-moviles img:nth-child(2) { margin-top: -0.5rem; }
-    .caso-media-moviles img:nth-child(odd) { margin-top: 2.5rem; }
-    .caso:hover .caso-media-moviles img:nth-child(1) { transform: translateY(-6px) rotate(-1.5deg); }
-    .caso:hover .caso-media-moviles img:nth-child(3) { transform: translateY(-6px) rotate(1.5deg); }
-    .caso-titulo { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -0.025em; color: var(--color-text); margin-bottom: 1.25rem; }
-    .caso-datos { display: grid; gap: 1rem; }
-    .caso-datos div { display: grid; gap: 0.2rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
-    .caso-datos dt { font-size: 0.8rem; font-weight: 600; color: var(--color-text-3); }
-    .caso-datos dd { font-size: 0.95rem; line-height: 1.6; color: var(--color-text-2); }
-
-    /* Proceso: cinco pasos en secuencia (por eso van numerados) */
-    .pasos { display: grid; gap: 1rem; counter-reset: p; }
-    @media (min-width: 768px) { .pasos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; } }
-    .pasos li { position: relative; padding: 1.25rem 1.25rem 1.25rem 0; border-top: 2px solid var(--color-border); }
-    .pasos li::before { content: ''; position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease-out) calc(var(--i, 0) * 120ms); }
-    .paso-n { display: block; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.04em; color: var(--color-text); line-height: 1; margin-bottom: 0.75rem; font-variant-numeric: tabular-nums; }
-    .pasos h3 { font-size: 1.05rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.4rem; }
-    .pasos p { font-size: 0.925rem; line-height: 1.6; color: var(--color-text-2); }
-
-    /* Marcas de clientes: una fila fija (sin carrusel) */
-    .brands-track { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .brand-pill { display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.6rem 1.2rem; border: 1px solid var(--color-border); border-radius: 999px; white-space: nowrap; }
-
-    /* Preguntas frecuentes: la respuesta se abre con una transición corta */
-    details > summary { list-style: none; cursor: pointer; }
-    details > summary::-webkit-details-marker { display: none; }
-    details > div { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.35s ease; }
-    details[open] > div { max-height: 600px; opacity: 1; padding-bottom: 1.25rem; }
-    details > summary:hover span:first-child { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
-    /* Cierre: cuatro caminos de contacto */
-    .camino { display: flex; flex-direction: column; gap: 0.4rem; height: 100%; padding: 1.25rem 1.25rem 1.4rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); transition: border-color 0.2s, transform 0.3s var(--ease-out); }
-    .camino strong { color: var(--color-text); font-weight: 600; font-size: 1rem; }
-    .camino strong::after { content: ''; display: block; width: 1.5rem; height: 2px; margin-top: 0.6rem; background: var(--color-accent); transition: width 0.3s var(--ease-out); }
-    .camino span { font-size: 0.875rem; line-height: 1.5; color: var(--color-text-2); }
-    .camino:hover, .camino:focus-visible { border-color: var(--color-accent); transform: translateY(-3px); }
-    .camino:hover strong::after, .camino:focus-visible strong::after { width: 3rem; }
-    .contacto-canal { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--color-border); transition: padding 0.2s; }
-    .contacto-canal:hover { padding-left: 0.35rem; }
-
-    /* Campos del formulario (dentro del bloque negro toman los colores oscuros de tema.css) */
-    .campo { width: 100%; background: var(--color-field); border: 1px solid var(--color-border-input); border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 1rem; color: var(--color-text); transition: border-color 0.2s, box-shadow 0.2s; }
-    .campo::placeholder { color: var(--color-text-3); }
-    .campo:focus { outline: none; border-color: var(--color-text); box-shadow: 0 0 0 3px var(--color-focus); }
-    .campo[aria-invalid="true"] { border-color: var(--color-text); box-shadow: 0 0 0 3px var(--color-accent); }
-    @media (min-width: 768px) { .campo { font-size: 0.9rem; } }
-
-    /* Barra de avance de lectura */
-    #scrollProgress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--color-accent); z-index: 9999; pointer-events: none; }
-
-    /* Botón «volver arriba» y botón flotante de WhatsApp (su verde es el de la marca WhatsApp) */
-    #backToTop {
-      position: fixed; bottom: 5.5rem; right: 1.5rem; z-index: 39;
-      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-      background: var(--color-surface); border: 1px solid var(--color-border-strong); color: var(--color-text);
-      opacity: 0; transform: translateY(20px); pointer-events: none;
-      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), border-color 0.2s;
-    }
-    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    #backToTop:hover { border-color: var(--color-text); }
-    #waFloat {
-      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 40;
-      width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-      background: #25d366; color: #fff; box-shadow: 0 6px 18px -6px rgba(17, 17, 17, 0.35);
-      transition: transform 0.3s var(--ease-out);
-    }
-    #waFloat:hover { transform: scale(1.06); }
-    #waFloat, #backToTop { transition-property: transform, bottom, opacity, visibility, border-color; }
-    body.sticky-cta-on #waFloat { bottom: calc(var(--sticky-h, 64px) + 0.75rem); }
-    body.sticky-cta-on #backToTop { bottom: calc(var(--sticky-h, 64px) + 0.75rem + 60px); }
-    @media (max-width: 1023px) {
-      body.pie-final-visible #waFloat,
-      body.pie-final-visible #backToTop { opacity: 0; visibility: hidden; pointer-events: none; }
-    }
-
-    /* Barra inferior con el precio (aparece después de la portada; es un bloque negro) */
-    #stickyCta {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 38;
-      border-top: 1px solid var(--color-border); padding: 0.75rem 1.5rem;
-      display: flex; align-items: center; justify-content: center; gap: 1rem;
-      transform: translateY(100%); transition: transform 0.5s var(--ease-out);
-    }
-    #stickyCta.visible { transform: translateY(0); }
-    #stickyCta .sticky-price { font-weight: 600; font-size: 1.1rem; color: var(--color-text); }
-    #stickyCta .sticky-label { display: none; font-size: 0.8rem; color: var(--color-text-2); }
-    @media (min-width: 640px) { #stickyCta .sticky-label { display: inline; } }
-
-    /* Pie: línea naranja superior y CTA final */
-    .pie-acento { height: 3px; background: linear-gradient(90deg, var(--color-accent) 0 6rem, var(--color-border) 6rem); }
-
-    @media (max-width: 640px) {
-      h1, h2, h3 { overflow-wrap: break-word; }
-      #backToTop { bottom: 5rem; right: calc(1rem + 2px); }
-      #waFloat { bottom: 1.25rem; right: 1rem; width: 48px; height: 48px; }
-    }
-
-    /* ============== MOTION ==============
-       Solo transform y opacity. Todo ocurre una vez (al cargar o al entrar en pantalla) o responde a la persona.
-       Los estados iniciales ocultos dependen de html.motion, que pone el script del <head> solo si hay JS y la
-       persona no pidió reducir el movimiento: sin JS, o con movimiento reducido, todo se ve desde el principio.
-       El h1 no se desvanece (solo se desplaza), para no retrasar el LCP. */
-    @keyframes sube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    @keyframes sube-solo { from { transform: translateY(18px); } to { transform: none; } }
-    @keyframes traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    @keyframes nodo { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
-    @keyframes flota-in { from { transform: translateY(24px); } to { transform: none; } }
-    html.motion .hero-in { animation: sube 0.7s var(--ease-out) both; animation-delay: var(--d, 0ms); }
-    html.motion .hero-titulo { animation-name: sube-solo; }
-    html.motion .hero-traza { animation: traza 1.2s var(--ease-out) 0.35s both; }
-    html.motion .hero-traza-2 { animation-delay: 0.6s; }
-    html.motion .hero-nodo { transform-box: fill-box; transform-origin: center; animation: nodo 0.5s var(--ease-out) 0.3s both; }
-    html.motion .hero-nodo-2 { animation-delay: 0.55s; }
-    html.motion .hero-visual > div { animation: flota-in 0.9s var(--ease-out) 0.1s both; }
-
-    html.motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
-    html.motion .reveal.is-visible { opacity: 1; transform: none; }
-    html.motion .titulo-seccion::after { transform: scaleX(0); transition: transform 0.8s var(--ease-out) 0.25s; }
-    html.motion .titulo-seccion.is-visible::after { transform: scaleX(1); }
-    html.motion .pasos.is-visible li::before { transform: scaleX(1); }
-    html:not(.motion) .pasos li::before { transform: scaleX(1); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-      #scrollProgress { display: none; }
-    }
-
 {% include "partials/pago-webpay.css" %}
+{% include "partials/estilos-portada.css" %}
   </style>
 
   <!-- ================== SECURITY: CSP ================== -->
@@ -354,7 +149,7 @@
           "width": 512,
           "height": 512
         },
-        "image": "https://digitalizalab.cl/assets/img/og-image.png?v=2",
+        "image": "https://digitalizalab.cl/assets/img/og-image.png?v=3",
         "description": "Empresa chilena de diseño y desarrollo web: sitios web informativos, tiendas online y catálogos digitales, automatización e integraciones, y desarrollo a medida.",
         "telephone": "+{{ empresa.whatsapp }}",
         "email": "{{ empresa.email }}",
@@ -467,1179 +262,414 @@
   </script>
 </head>
 
-<body class="bg-page text-fg-2 font-sans overflow-x-hidden antialiased">
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[9999] bg-brand text-on-brand font-semibold px-4 py-2 rounded-md">Saltar al contenido principal</a>
+<body class="bg-page text-fg font-sans antialiased">
+  {% include "partials/barra.njk" %}
 
-  <!-- Scroll progress bar -->
-  <div id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Floating WhatsApp button -->
-  <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" class="js-wa-link" id="waFloat" aria-label="Chat en WhatsApp" title="Chat en WhatsApp" data-source="wa_float">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-  </a>
-
-  <!-- Back to top button -->
-  <button id="backToTop" aria-label="Volver al inicio" title="Volver al inicio">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M18 15l-6-6-6 6"/>
-    </svg>
-  </button>
+  <main id="main-content" class="portada">
 
   <!-- ============================================
-       NAVEGACIÓN
+       1. INICIO: qué hacemos, cuánto cuesta y cómo comprar
+       La línea blanca (.hilos) empieza aquí y termina en Contacto: ver estilos-portada.css.
   ============================================ -->
-  <header role="banner">
-  <div class="sticky top-3 z-50 mt-3 flex justify-center w-full pointer-events-none">
-    <nav id="mainNav" aria-label="Principal" class="bloque-negro pointer-events-auto w-[95%] max-w-6xl rounded-full border border-line shadow-[0_10px_30px_-14px_rgba(17,17,17,0.45)]">
-    <div class="px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
-
-      <a href="#inicio" class="flex items-center gap-2 group">
-        <!-- DL Monogram Logo -->
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/>
-          <text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text>
-          <circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/>
-        </svg>
-        <span class="font-display font-medium text-lg tracking-tight text-fg whitespace-nowrap">
-          Digitaliza <span class="text-brand italic font-medium">Lab</span>
-        </span>
-      </a>
-
-      <!-- Escritorio -->
-      <ul class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
-        <li><a class="nav-link" href="#inicio">Inicio</a></li>
-        <li><a class="nav-link" href="#soluciones">Soluciones</a></li>
-        <li><a class="nav-link" href="#portafolio">Proyectos</a></li>
-        <li><a class="nav-link" href="/auditoria-web.html">Auditoría Web</a></li>
-        <li><a class="nav-link" href="/blog.html">Recursos</a></li>
-        <li><a class="nav-link" href="#contacto">Contacto</a></li>
-      </ul>
-
-      <div class="flex items-center gap-2">
-        <a href="#contacto" class="btn-interactive btn-primary btn-sm hidden sm:inline-flex js-cta-track" data-cta="nav_primary">
-          Cuéntanos tu proyecto
-        </a>
-        <button id="menuToggle" type="button" class="lg:hidden w-12 h-12 grid place-items-center rounded-full border border-line text-fg hover:bg-surface-2 transition-colors" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        </button>
+  <section id="inicio" class="inicio bloque-naranjo" aria-labelledby="hero-title">
+    <div class="ancho">
+      <h1 id="hero-title">Hacemos <br class="solo-cel">la web <br class="solo-pc">de <br class="solo-cel">tu negocio.</h1>
+    </div>
+    <div class="inicio-b">
+      <div class="hilos" aria-hidden="true"><span class="h-parte"><span class="hilo"></span></span></div>
+      <div class="ancho">
+        <div class="inicio-t">
+          <p class="entrada">Diseño y desarrollo web para negocios en Chile. Tu sitio con textos, dominio, hosting y correo, listo en 72 horas hábiles*.</p>
+          <p class="inicio-p"><strong>{{ precios.landing | clp }}</strong> +&nbsp;IVA <small>Total {{ precios.landing | conIva | clp }} con IVA. Pago único.</small></p>
+          <p class="fila">
+            <a href="#servicios" class="btn-primary js-cta-track" data-cta="hero_producto">Quiero mi web</a>
+            <a href="#portafolio" class="btn-secondary js-cta-track" data-cta="hero_proyectos">Ver proyectos</a>
+          </p>
+          <p class="nota">*Desde que confirmamos tu pago y recibimos tu información completa.</p>
+        </div>
+        <!-- Tres trabajos reales. Cargan de inmediato: son lo primero que se ve -->
+        <div class="inicio-v">
+          <div class="cel"><img src="/assets/img/movil-vision.webp" alt="Sitio de Visión Inspección en celular" width="485" height="992"></div>
+          <div class="cel"><img src="/assets/img/portfolio-menuqr-portada.webp" alt="Menú digital con QR de una venta de empanadas" width="480" height="1039"></div>
+          <div class="cel"><img src="/assets/img/movil-johan.webp" alt="Sitio de Johan Alegría en celular" width="485" height="992"></div>
+        </div>
       </div>
     </div>
-
-    <!-- Celular y tablet: enlaces grandes y el botón principal al final, al alcance del pulgar -->
-    <div id="mobileMenu" class="lg:hidden hidden border-t border-line overflow-hidden mt-1">
-      <ul class="px-4 py-4 flex flex-col gap-1 text-base font-medium">
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="#inicio">Inicio</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="#soluciones">Soluciones</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="#portafolio">Proyectos</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/auditoria-web.html">Auditoría Web</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/blog.html">Recursos</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="#contacto">Contacto</a></li>
-        <li class="mt-2 pt-3 border-t border-line flex flex-col gap-2">
-          <a href="#contacto" class="btn-primary w-full js-cta-track" data-cta="mobile_menu">Cuéntanos tu proyecto</a>
-          <a href="#servicios" class="btn-secondary w-full js-cta-track" data-cta="mobile_menu_producto">Sitio web desde {{ precios.landing | clp }} + IVA</a>
-        </li>
-      </ul>
-    </div>
-    </nav>
-  </div>
-  </header>
-
-  <main id="main-content">
+  </section>
 
   <!-- ============================================
-       HERO: qué es Digitaliza Lab y qué resuelve
+       2. PROYECTOS REALES: solo clientes con permiso (AGENTS.md, regla 7)
+       Un proyecto abierto a la vez: data-abierto del .panel dice cuál (0, 1 o 2). Sin JavaScript se ven los tres.
   ============================================ -->
-  <section id="inicio" aria-labelledby="hero-title" class="relative bg-page text-fg -mt-[74px] pt-[120px] sm:pt-[140px] pb-14 sm:pb-20 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-
-        <div class="lg:col-span-7">
-          <h1 id="hero-title" class="hero-in hero-titulo font-display font-semibold tracking-[-0.035em] leading-[1.02] text-[2.5rem] sm:text-[3.5rem] lg:text-[4.25rem] text-fg max-w-[15ch]">Diseño y desarrollo web para negocios en Chile que quieren crecer.</h1>
-
-          <p class="hero-in mt-6 text-[1.0625rem] sm:text-xl leading-relaxed text-fg-2 max-w-[36rem]" style="--d:120ms">Diseñamos sitios web, tiendas online y soluciones digitales que ayudan a las empresas a mejorar su presencia, optimizar procesos y conectar mejor con sus clientes.</p>
-
-          <div class="hero-in mt-8 flex flex-col sm:flex-row gap-3" style="--d:220ms">
-            <a href="#contacto" class="btn-primary btn-lg js-cta-track" data-cta="hero_contacto">Cuéntanos tu proyecto</a>
-            <a href="#soluciones" class="btn-secondary btn-lg js-cta-track" data-cta="hero_soluciones">Explorar soluciones</a>
-          </div>
-
-          <!-- Acceso al producto de entrada (compra directa): lleva a #servicios, no a cotizar -->
-          <a href="#servicios" class="hero-in hero-producto mt-8 js-cta-track" style="--d:320ms" data-cta="hero_producto">
-            <span class="block text-sm font-semibold text-fg">Sitio Web Informativo desde {{ precios.landing | clp }} + IVA</span>
-            <span class="block text-[13px] text-fg-2 mt-0.5">Total {{ precios.landing | conIva | clp }} con IVA. Dominio, hosting, SSL y correo el primer año. Ver qué incluye</span>
-          </a>
-        </div>
-
-        <!-- Trabajos reales: Visión Inspección (escritorio) y el menú digital QR (celular) -->
-        <figure class="lg:col-span-5 hero-visual">
-          <div class="relative mx-auto max-w-[560px] pb-12 sm:pb-16">
-            <!-- Gráfico abstracto: retícula y nodos conectados; las líneas naranjas se dibujan una sola vez al cargar -->
-            <svg class="hero-red" viewBox="0 0 560 420" fill="none" aria-hidden="true" focusable="false">
-              <g class="hero-reticula">
-                <path d="M0 70H560M0 140H560M0 210H560M0 280H560M0 350H560M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420"/>
-              </g>
-              <path class="hero-traza" pathLength="1" d="M480 70 H400 V140 H320"/>
-              <path class="hero-traza hero-traza-2" pathLength="1" d="M80 350 H160 V280 H240"/>
-              <circle class="hero-nodo" cx="480" cy="70" r="5"/>
-              <circle class="hero-nodo hero-nodo-2" cx="80" cy="350" r="5"/>
-            </svg>
-            <div class="hero-pantalla w-[86%] rounded-2xl shadow-[0_30px_60px_-20px_rgba(17,17,17,0.25)]">
-              <div class="rounded-t-2xl bg-block p-2.5 pb-3">
-                <img src="assets/img/portfolio-vision.webp" alt="Portada del sitio de Visión Inspección, hecho por Digitaliza Lab" width="960" height="600" class="block w-full h-auto rounded" fetchpriority="high">
-              </div>
-              <div class="h-3.5 -mx-[4%] rounded-b-xl bg-line-strong"></div>
+  <section id="portafolio" class="proyectos" aria-labelledby="portafolio-title">
+    <div class="hilos" aria-hidden="true"><span class="hilo h-derecha"></span></div>
+    <div class="ancho">
+      <div class="cab">
+        <h2 id="portafolio-title">Proyectos reales</h2>
+        <p>Sitios y herramientas que hicimos para clientes y que hoy están en uso.</p>
+      </div>
+      <div class="panel" data-abierto="0">
+        <ul class="panel-l">
+          <li class="panel-i">
+            <h3><button type="button" data-proyecto="0" aria-expanded="true" aria-controls="proyecto-vision"><span>Visión Inspección</span>{{ ico("mas", "mas") }}</button></h3>
+            <div class="panel-t" id="proyecto-vision">
+              <p><b>Video inspección de tuberías.</b> Sitio orientado a captar solicitudes, con una propuesta clara y profesional.</p>
+              <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer">Ver visioninspeccion.cl<span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
-            <div class="hero-movil absolute right-0 bottom-0 w-[23%] rounded-[1.6rem] bg-block p-2 shadow-[0_30px_60px_-20px_rgba(17,17,17,0.35)]">
-              <img src="assets/img/portfolio-menuqr-carta.webp" alt="Carta del menú digital QR con el carrito y el total del pedido" width="480" height="1039" class="block w-full h-auto rounded-[1.2rem]">
+          </li>
+          <li class="panel-i">
+            <h3><button type="button" data-proyecto="1" aria-expanded="false" aria-controls="proyecto-johan"><span>Johan Alegría Photography</span>{{ ico("mas", "mas") }}</button></h3>
+            <div class="panel-t" id="proyecto-johan">
+              <p><b>Fotografía profesional.</b> Sitio que transmite elegancia y facilita las reservas por WhatsApp.</p>
+              <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer">Ver johanalegriaphotography.cl<span class="sr-only"> (se abre en otra pestaña)</span></a>
             </div>
-          </div>
-          <figcaption class="text-[13px] text-fg-3 text-center lg:text-left">Proyectos reales: sitio de Visión Inspección y menú digital con QR.</figcaption>
-        </figure>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       SOLUCIONES: las cuatro líneas de negocio
-  ============================================ -->
-  <section id="soluciones" aria-labelledby="soluciones-title" class="relative bg-subtle py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-
-      <div class="max-w-3xl mb-12 sm:mb-16">
-        <h2 id="soluciones-title" class="titulo-seccion">Soluciones según lo que necesita tu negocio</h2>
-        <p class="mt-5 text-base sm:text-lg text-fg-2 leading-relaxed">Desde un sitio web de una página con precio fijo hasta una plataforma hecha a medida. Cuéntanos el problema y te decimos cuál de estas líneas te sirve.</p>
-      </div>
-
-      <div class="divide-y divide-line border-y border-line">
-
-        <!-- Línea 1 -->
-        <article class="sol-row" aria-labelledby="sol-web">
-          <div class="lg:col-span-4">
-            <h3 id="sol-web" class="sol-titulo">Diseño y desarrollo web</h3>
-            <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">Sitios web informativos y landing pages que explican qué haces y hacen fácil contactarte.</p>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="sol-problema"><strong>Resuelve:</strong> tu negocio no tiene sitio, o el que tiene no explica bien lo que ofreces ni facilita que te escriban.</p>
-            <ul class="sol-lista">
-              <li>Sitios web informativos y landing pages</li>
-              <li>Diseño responsive para celular y computador</li>
-              <li>Copywriting: redactamos los textos contigo</li>
-              <li>Formularios y botón de WhatsApp</li>
-              <li>Dominio, hosting, SSL y correo corporativo</li>
-            </ul>
-          </div>
-          <div class="lg:col-span-3 flex flex-col gap-4">
-            <a href="#portafolio" class="sol-ejemplo" aria-label="Ver el proyecto de Johan Alegría Photography en Proyectos">
-              <img src="assets/img/portfolio-johan.webp" alt="Sitio de Johan Alegría Photography" width="960" height="600" loading="lazy" class="block w-full h-auto">
-              <span>Ejemplo real: Johan Alegría Photography</span>
-            </a>
-            <a href="#servicios" class="btn-primary btn-sm js-cta-track" data-cta="soluciones_web_producto">Ver Sitio Web Informativo</a>
-            <a href="#contacto" class="text-sm enlace w-max js-cta-track" data-cta="soluciones_web_medida">¿Varias páginas o actualizar tu sitio? Cotiza</a>
-          </div>
-        </article>
-
-        <!-- Línea 2 -->
-        <article class="sol-row" aria-labelledby="sol-ecommerce">
-          <div class="lg:col-span-4">
-            <h3 id="sol-ecommerce" class="sol-titulo">E-commerce y soluciones digitales</h3>
-            <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">Tiendas, catálogos y menús digitales para vender y recibir pedidos ordenados.</p>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="sol-problema"><strong>Resuelve:</strong> recibes pedidos a mano por WhatsApp o redes sociales y armar cada venta te quita tiempo.</p>
-            <ul class="sol-lista">
-              <li>Tiendas online</li>
-              <li>Catálogos digitales</li>
-              <li>Menús con código QR</li>
-              <li>Carritos de compra</li>
-              <li>Administración de productos, stock y horarios</li>
-            </ul>
-          </div>
-          <div class="lg:col-span-3 flex flex-col gap-4">
-            <a href="#caso-menu-qr" class="sol-ejemplo sol-ejemplo-movil" aria-label="Ver el proyecto del menú digital con QR en Proyectos">
-              <img src="assets/img/portfolio-menuqr-portada.webp" alt="Menú digital con QR en el celular" width="480" height="1039" loading="lazy" class="block h-full w-auto mx-auto">
-              <span>Ejemplo real: menú digital con QR</span>
-            </a>
-            <a href="#contacto" class="btn-secondary btn-sm js-cta-track" data-cta="soluciones_ecommerce">Cotizar tienda o catálogo</a>
-          </div>
-        </article>
-
-        <!-- Línea 3 -->
-        <article class="sol-row" aria-labelledby="sol-automatizacion">
-          <div class="lg:col-span-4">
-            <h3 id="sol-automatizacion" class="sol-titulo">Automatización e integraciones</h3>
-            <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">Conectamos tus herramientas para que los datos y los avisos se muevan solos.</p>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="sol-problema"><strong>Resuelve:</strong> tu equipo repite tareas a mano, como copiar datos entre planillas, responder lo mismo o pasar pedidos de un sistema a otro.</p>
-            <ul class="sol-lista">
-              <li>Automatización de procesos</li>
-              <li>Integración de APIs</li>
-              <li>Flujos de trabajo</li>
-              <li>Asistentes de IA</li>
-              <li>Integraciones con plataformas externas</li>
-            </ul>
-          </div>
-          <div class="lg:col-span-3 flex flex-col gap-4">
-            <!-- Ilustración genérica (no es un proyecto de cliente) -->
-            <figure class="sol-flujo" aria-label="Ejemplo ilustrativo de un flujo automatizado">
-              <ol>
-                <li>Llega un formulario</li>
-                <li>Se guarda en tu planilla o sistema</li>
-                <li>Tu equipo recibe el aviso</li>
-              </ol>
-              <figcaption>Ejemplo ilustrativo de un flujo</figcaption>
-            </figure>
-            <a href="#contacto" class="btn-secondary btn-sm js-cta-track" data-cta="soluciones_automatizacion">Cotizar automatización</a>
-          </div>
-        </article>
-
-        <!-- Línea 4 -->
-        <article class="sol-row" aria-labelledby="sol-medida">
-          <div class="lg:col-span-4">
-            <h3 id="sol-medida" class="sol-titulo">Desarrollo a medida</h3>
-            <p class="mt-3 text-[15px] text-fg-2 leading-relaxed">Software hecho para cómo funciona tu operación, no al revés.</p>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="sol-problema"><strong>Resuelve:</strong> necesitas una herramienta que no existe tal cual en el mercado, o las que hay te obligan a cambiar tu forma de trabajar.</p>
-            <ul class="sol-lista">
-              <li>Aplicaciones web</li>
-              <li>Plataformas digitales</li>
-              <li>Soluciones SaaS</li>
-              <li>Sistemas personalizados</li>
-            </ul>
-          </div>
-          <div class="lg:col-span-3 flex flex-col gap-4">
-            <figure class="sol-flujo" aria-label="Cómo cotizamos un desarrollo a medida">
-              <ol>
-                <li>Nos cuentas qué necesitas</li>
-                <li>Definimos el alcance</li>
-                <li>Recibes propuesta con plazo y precio</li>
-              </ol>
-              <figcaption>Así cotizamos un desarrollo</figcaption>
-            </figure>
-            <a href="#contacto" class="btn-secondary btn-sm js-cta-track" data-cta="soluciones_desarrollo">Cotizar desarrollo</a>
-          </div>
-        </article>
-      </div>
-
-      <!-- Proyectos a medida: lo único que se cotiza (además del Pack Sercotec, que tiene su página) -->
-      <div id="a-medida" class="mt-10 bloque-negro rounded-2xl p-7 sm:p-9 grid lg:grid-cols-12 gap-6 items-center scroll-mt-28">
-        <div class="lg:col-span-8">
-          <h3 class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-fg mb-3">¿Proyecto a medida o cambios en un sitio que ya tienes?</h3>
-          <p class="text-sm sm:text-base text-fg-2 max-w-2xl">Actualización y mantención de sitios web existentes, propios o hechos por otros, tiendas online con carrito, integraciones y APIs, automatizaciones, SaaS y otros desarrollos. Cuéntanos qué necesitas y te enviamos una propuesta con alcance, plazo y precio.</p>
-        </div>
-        <div class="lg:col-span-4 flex flex-col gap-3">
-          <a href="#contacto" class="btn-primary w-full js-cta-track" data-cta="a_medida_formulario">Cotizar proyecto</a>
-          <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full js-cta-track js-asesoria" data-cta="a_medida_asesoria">Agendar asesoría gratuita</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       PROYECTOS REALES (bloque negro: el protagonista de la portada)
-       Solo clientes con permiso. Los diseños de muestra van en la sección siguiente (AGENTS.md, regla 7).
-  ============================================ -->
-  <section id="portafolio" aria-labelledby="portafolio-title" class="bloque-negro relative py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-
-      <div class="max-w-3xl mb-12 sm:mb-16">
-        <h2 id="portafolio-title" class="titulo-seccion">Proyectos reales</h2>
-        <p class="mt-5 text-base sm:text-lg text-fg-2 leading-relaxed">Sitios y herramientas que hicimos para clientes y que hoy están en uso. Cada uno se diseñó desde cero para su negocio.</p>
-        <a href="/portafolio" class="btn-secondary js-cta-track mt-7" data-cta="portfolio_ver_completo">Ver portafolio completo</a>
-      </div>
-
-      <div class="space-y-6 lg:space-y-8">
-
-        <!-- Caso 1: Visión Inspección -->
-        <article class="caso" aria-labelledby="caso-vision-t">
-          <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer" class="caso-media" aria-label="Abrir visioninspeccion.cl en otra pestaña">
-            <img src="assets/img/portfolio-vision.webp" alt="Portada del sitio de Visión Inspección" width="960" height="600" loading="lazy" class="block w-full h-auto">
-          </a>
-          <div class="caso-texto">
-            <h3 id="caso-vision-t" class="caso-titulo">Visión Inspección</h3>
-            <dl class="caso-datos">
-              <div><dt>Rubro</dt><dd>Video inspección de tuberías</dd></div>
-              <div><dt>Necesidad</dt><dd>Presentar el servicio con seriedad ante empresas y particulares que piden presupuesto.</dd></div>
-              <div><dt>Solución</dt><dd>Sitio orientado a captar solicitudes, con una propuesta clara y profesional.</dd></div>
-            </dl>
-            <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer" class="enlace text-sm mt-6 inline-block">Ver visioninspeccion.cl<span class="sr-only"> (se abre en otra pestaña)</span></a>
-          </div>
-        </article>
-
-        <!-- Caso 2: Johan Alegría Photography -->
-        <article class="caso caso-invertido" aria-labelledby="caso-johan-t">
-          <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer" class="caso-media" aria-label="Abrir johanalegriaphotography.cl en otra pestaña">
-            <img src="assets/img/portfolio-johan.webp" alt="Portada del sitio de Johan Alegría Photography" width="960" height="600" loading="lazy" class="block w-full h-auto">
-          </a>
-          <div class="caso-texto">
-            <h3 id="caso-johan-t" class="caso-titulo">Johan Alegría Photography</h3>
-            <dl class="caso-datos">
-              <div><dt>Rubro</dt><dd>Fotografía profesional</dd></div>
-              <div><dt>Necesidad</dt><dd>Mostrar su portafolio de forma profesional para que los clientes vean su trabajo antes de contactarlo.</dd></div>
-              <div><dt>Solución</dt><dd>Sitio que transmite elegancia y facilita las reservas por WhatsApp.</dd></div>
-            </dl>
-            <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer" class="enlace text-sm mt-6 inline-block">Ver johanalegriaphotography.cl<span class="sr-only"> (se abre en otra pestaña)</span></a>
-          </div>
-        </article>
-
-        <!-- Caso 3: Menú digital con QR. En las capturas se ocultan los datos personales de la clienta
-             (dirección, teléfono y datos de pago) y no se enlaza el menú publicado, porque los muestra. -->
-        <article id="caso-menu-qr" class="caso scroll-mt-28" aria-labelledby="caso-menu-t">
-          <div class="caso-media caso-media-moviles">
-            <img src="assets/img/portfolio-menuqr-carta.webp" alt="Carta del menú digital con precios por empanada y el carrito con el total" width="480" height="1039" loading="lazy">
-            <img src="assets/img/portfolio-menuqr-portada.webp" alt="Portada del menú digital con la marca del local y el horario de atención" width="480" height="1039" loading="lazy">
-            <img src="assets/img/portfolio-menuqr-pedido.webp" alt="Pedido en 4 pasos: resumen de las empanadas elegidas antes de enviarlo por WhatsApp" width="480" height="1039" loading="lazy">
-          </div>
-          <div class="caso-texto">
-            <h3 id="caso-menu-t" class="caso-titulo">Menú digital con QR</h3>
-            <dl class="caso-datos">
-              <div><dt>Rubro</dt><dd>Gastronomía (venta de empanadas)</dd></div>
-              <div><dt>Necesidad</dt><dd>Recibir pedidos ordenados desde el celular y poder actualizar la carta sin depender de nadie.</dd></div>
-              <div><dt>Funcionalidades</dt><dd>Carrito de compras · el cliente elige su medio de pago · pedido en 4 pasos enviado por WhatsApp · autoadministrable: el local ajusta el stock, agrega o elimina productos y cambia su horario.</dd></div>
-            </dl>
-            <p class="text-[13px] text-fg-3 mt-5">No enlazamos el menú publicado porque muestra datos personales de la clienta.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="mt-12 flex flex-col sm:flex-row gap-3">
-        <a href="#contacto" class="btn-primary js-cta-track" data-cta="portfolio_cta_proyecto">Cuéntanos tu proyecto</a>
-        <a href="#disenos-muestra" class="btn-secondary">Ver diseños conceptuales</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       DISEÑOS CONCEPTUALES (no son clientes)
-  ============================================ -->
-  <section id="disenos-muestra" aria-labelledby="muestra-title" class="relative bg-page py-16 sm:py-24 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="max-w-3xl mb-10">
-        <h2 id="muestra-title" class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-fg">Diseños conceptuales por rubro</h2>
-        <p class="mt-3 text-sm sm:text-base text-fg-2">Conceptos creados por nuestro equipo para mostrar estilos posibles según el tipo de negocio. <strong class="text-fg">No son sitios de clientes.</strong></p>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
-        {%- set demos = [
-          { url: "/demos/luz-prendida.html", img: "demo-luz-prendida.webp", rubro: "Enfermería a domicilio", nombre: "Luz Prendida", alt: "Diseño de muestra para enfermería a domicilio: Luz Prendida", texto: "Una ventana se abre en la noche y saluda la enfermera. El visitante prende la luz de los cuidados que necesita, amanece mientras baja y el mensaje de WhatsApp se escribe solo." },
-          { url: "/demos/clinica-hebra.html", img: "demo-clinica-hebra.webp", rubro: "Clínica dental y estética facial", nombre: "Clínica Hebra", alt: "Diseño de muestra para clínica dental y estética facial: Clínica Hebra", texto: "El visitante completa una frase con lo que necesita y el mensaje para pedir hora por WhatsApp se escribe solo." },
-          { url: "/demos/cabanas-tres-tejuelas.html", img: "demo-cabanas-tres-tejuelas.webp", rubro: "Arriendo de cabañas", nombre: "Cabañas Tres Tejuelas", alt: "Diseño de muestra para arriendo de cabañas: Cabañas Tres Tejuelas", texto: "La portada pasa de la tarde a la noche. El visitante elige cabaña y noches, ve la luna que le toca y el pedido por WhatsApp se escribe solo." },
-          { url: "/demos/fletes-buen-trecho.html", img: "demo-fletes-buen-trecho.webp", rubro: "Transporte y mudanzas", nombre: "Fletes Buen Trecho", alt: "Diseño de muestra para transporte y mudanzas: Fletes Buen Trecho", texto: "El visitante elige qué lleva y a dónde, y el mensaje para cotizar por WhatsApp se escribe solo." },
-          { url: "/demos/punto-cruz.html", img: "demo-punto-cruz.webp", rubro: "Enfermería a domicilio", nombre: "Punto Cruz", alt: "Diseño de muestra para enfermería a domicilio: Punto Cruz", texto: "Toda la página está bordada en punto cruz. El visitante escribe a quién van a cuidar, el nombre se borda en un paño y el mensaje de WhatsApp se escribe solo." },
-          { url: "https://cfmillans-rgb.github.io/03-valdes-asociados/", img: "demo-valdes.webp", rubro: "Estudio jurídico", nombre: "Valdés & Asociados", alt: "Diseño de muestra para estudio jurídico: Valdés & Asociados", texto: "Sobrio y de autoridad, pensado para abogados que necesitan transmitir confianza." },
-          { url: "https://cfmillans-rgb.github.io/08-taller-rivera/", img: "demo-taller-rivera.webp", rubro: "Taller automotriz", nombre: "Taller Rivera", alt: "Diseño de muestra para taller automotriz: Taller Rivera", texto: "Precios claros y cotizador, para servicios donde la transparencia vende." },
-          { url: "https://cfmillans-rgb.github.io/06-gruas-titan/", img: "demo-gruas-titan.webp", rubro: "Servicios de urgencia", nombre: "Grúas Titán 24/7", alt: "Diseño de muestra para servicios de urgencia: Grúas Titán 24/7", texto: "Una sola acción: llamar. Para negocios que se contratan en minutos." },
-          { url: "https://cfmillans-rgb.github.io/cleanpro-landing/", img: "demo-cleanpro.webp", rubro: "Limpieza de hogares y oficinas", nombre: "CleanPro", alt: "Diseño de muestra para limpieza de hogares y oficinas: CleanPro", texto: "Luminoso y cercano, para servicios a domicilio." }
-        ] %}
-        {%- for d in demos %}
-        <article class="{{ 'sm:col-span-2 ' if loop.first }}lg:col-span-2 bg-surface border border-line rounded-2xl overflow-hidden flex flex-col">
-          <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer" class="block relative aspect-[16/10] overflow-hidden bg-surface-2" aria-label="Ver diseño de muestra: {{ d.nombre }} (se abre en otra pestaña)">
-            <img src="assets/img/{{ d.img }}" alt="{{ d.alt }}" width="799" height="506" loading="lazy" class="w-full h-full object-cover object-top">
-            <span class="absolute top-3 left-3 text-xs font-semibold bg-page text-fg border border-line rounded-full px-2.5 py-1">Diseño de muestra</span>
-          </a>
-          <div class="p-5 flex flex-col flex-1">
-            <span class="text-[13px] font-semibold text-fg-2 mb-1.5">{{ d.rubro }}</span>
-            <h3 class="font-display text-lg font-semibold text-fg mb-2">{{ d.nombre }}</h3>
-            <p class="text-sm text-fg-2 leading-relaxed mb-4 flex-1">{{ d.texto }}</p>
-            <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer" class="enlace text-sm w-max">Ver diseño<span class="sr-only"> {{ d.nombre }} (se abre en otra pestaña)</span></a>
-          </div>
-        </article>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       PRODUCTO DE ENTRADA: Sitio Web Informativo (compra directa, precio fijo)
-       El id «servicios» se mantiene: lo usan los botones de compra, las páginas internas y los anuncios.
-  ============================================ -->
-  <section id="servicios" aria-labelledby="servicios-title" class="relative bg-subtle py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-
-      <div class="grid lg:grid-cols-12 gap-8 mb-12">
-        <div class="lg:col-span-7">
-          <h2 id="servicios-title" class="titulo-seccion">Sitio Web Informativo con precio fijo</h2>
-          <p class="mt-5 text-base sm:text-lg text-fg-2 leading-relaxed">Una página con todo lo que tus clientes necesitan saber: quién eres, qué ofreces y cómo contactarte. Sin cotizar: eliges, pagas y empezamos.</p>
-        </div>
-        <p class="lg:col-span-5 self-end text-xs sm:text-sm text-fg-3 font-mono uppercase tracking-[0.1em] leading-relaxed">
-          Ideal para: <span class="text-fg">abogados</span> · <span class="text-fg">médicos</span> · <a href="/pagina-web-psicologos.html" class="text-fg underline underline-offset-4 decoration-brand hover:decoration-fg">psicólogos</a> · <span class="text-fg">fotógrafos</span> · <span class="text-fg">consultores</span> · <span class="text-fg">constructoras</span>
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Sitio Web Informativo -->
-        <div class="lg:col-span-7 relative bg-surface border-[1.5px] border-brand rounded-2xl p-6 sm:p-8 flex flex-col">
-          <h3 class="font-display text-[1.375rem] font-semibold tracking-[-0.018em] text-fg">Sitio Web Informativo</h3>
-          <div class="mt-4 pb-6 border-b border-line">
-            <span class="text-sm font-semibold text-fg-2 block mb-1">Pago único, sin mensualidades</span>
-            <div class="flex items-baseline gap-2 flex-wrap">
-              <span class="font-display text-5xl font-semibold tracking-[-0.035em] text-fg tabular-nums">{{ precios.landing | clp }}</span>
-              <span class="text-base font-semibold text-fg">+ IVA</span>
+          </li>
+          <!-- Las capturas del menú ocultan los datos personales de la clienta, y no se enlaza el menú publicado porque los muestra -->
+          <li class="panel-i" id="caso-menu-qr">
+            <h3><button type="button" data-proyecto="2" aria-expanded="false" aria-controls="proyecto-menu"><span>Menú digital con QR</span>{{ ico("mas", "mas") }}</button></h3>
+            <div class="panel-t" id="proyecto-menu">
+              <p><b>Venta de empanadas.</b> El cliente arma su carrito y envía el pedido por WhatsApp. El local cambia su carta, su stock y su horario sin depender de nadie.</p>
+              <p class="nota">No enlazamos el menú publicado porque muestra datos personales de la clienta.</p>
             </div>
-            <p class="text-sm text-fg-2 mt-1">Total {{ precios.landing | conIva | clp }} con IVA{% if pagos.cuotasSinInteres > 0 %} · hasta {{ pagos.cuotasSinInteres }} cuotas sin interés en Webpay{% endif %}</p>
+          </li>
+        </ul>
+        <div class="panel-v">
+          <div class="vista vista-1">
+            <div class="win"><img src="/assets/img/pc-vision.webp" alt="Portada del sitio de Visión Inspección en computador" width="1200" height="750" loading="lazy"></div>
+            <div class="cel"><img src="/assets/img/movil-vision.webp" alt="El mismo sitio en celular" width="485" height="992" loading="lazy"></div>
           </div>
+          <div class="vista vista-2">
+            <div class="win"><img src="/assets/img/portfolio-johan.webp" alt="Portada del sitio de Johan Alegría en computador, con atletas en carrera" width="960" height="600" loading="lazy"></div>
+            <div class="cel"><img src="/assets/img/movil-johan.webp" alt="El mismo sitio en celular" width="485" height="992" loading="lazy"></div>
+          </div>
+          <div class="vista vista-3">
+            <div class="cel"><img src="/assets/img/portfolio-menuqr-carta.webp" alt="Carta del menú digital, con precios y botones para agregar empanadas" width="480" height="1039" loading="lazy"></div>
+            <div class="cel"><img src="/assets/img/portfolio-menuqr-portada.webp" alt="Portada del menú digital, con la marca del local" width="480" height="1039" loading="lazy"></div>
+            <div class="cel"><img src="/assets/img/portfolio-menuqr-pedido.webp" alt="Resumen del pedido antes de enviarlo por WhatsApp" width="480" height="1039" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <p class="proyectos-m"><a href="/portafolio" class="enlace js-cta-track" data-cta="portfolio_ver_completo">Ver portafolio completo</a></p>
+    </div>
+  </section>
 
-          <div class="grid sm:grid-cols-2 gap-6 py-6">
+  <!-- ============================================
+       3. SITIO WEB INFORMATIVO (compra directa, precio fijo) Y RENOVACIÓN ANUAL
+       Los id «servicios» y «metodos-pago» se mantienen: los usan los botones de compra, las otras páginas y los anuncios.
+       Precios: src/_data/precios.json. Plazos y garantía: deben coincidir con terminos.html y entrega-y-reembolso.html.
+  ============================================ -->
+  <section id="servicios" class="precio" aria-labelledby="servicios-title">
+    <div class="precio-b">
+      <div class="hilos" aria-hidden="true"><span class="hilo h-cruza"></span><span class="hilo h-entra"></span></div>
+      <div class="ancho">
+        <div class="precio-c">
+          <h2 id="servicios-title">Sitio Web Informativo</h2>
+          <p class="bajada">Una página con todo lo que tus clientes necesitan saber: quién eres, qué ofreces y cómo contactarte.</p>
+          <p class="pildora">Pago único, sin mensualidades</p>
+          <p class="cifra">{{ precios.landing | clp }}<span> +&nbsp;IVA</span></p>
+          <p class="cifra-t">Total {{ precios.landing | conIva | clp }} con IVA{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con Webpay{% endif %}.</p>
+          <div id="metodos-pago">
+            {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te enviamos el formulario de onboarding." } %}
+            {% include "partials/pago-webpay.njk" %}
+          </div>
+        </div>
+
+        <div class="precio-d">
+          <h3>Qué recibes</h3>
+          <ul class="lista">
+            <li>{{ ico("laptop") }}Una página con diseño a medida</li>
+            <li>{{ ico("lapiz") }}Redacción de los textos</li>
+            <li>{{ ico("celular") }}Versión para celular y computador</li>
+            <li>{{ ico("lupa") }}SEO técnico básico</li>
+            <li>{{ ico("chat") }}Formulario y botón de WhatsApp</li>
+            <li>{{ ico("rehacer") }}Una ronda de correcciones</li>
+          </ul>
+          <h3>Incluido el primer año</h3>
+          <ul class="lista lista-2">
+            <li>{{ ico("globo") }}Dominio</li>
+            <li>{{ ico("servidor") }}Hosting</li>
+            <li>{{ ico("candado") }}Certificado SSL</li>
+            <li>{{ ico("correo") }}Correo corporativo</li>
+          </ul>
+          <div class="entrega">
+            {{ ico("calendario") }}
             <div>
-              <h4 class="text-sm font-semibold text-fg mb-3">Qué recibes</h4>
-              <ul class="lista-check">
-                <li>Sitio de una sola página con diseño a medida</li>
-                <li>Copywriting: redacción de los textos</li>
-                <li>Responsive: celular y computador</li>
-                <li>SEO técnico básico</li>
-                <li>Formulario de contacto y botón de WhatsApp</li>
-                <li>Una ronda de correcciones</li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="text-sm font-semibold text-fg mb-3">Incluido el primer año</h4>
-              <ul class="lista-check">
-                <li>Dominio</li>
-                <li>Hosting</li>
-                <li>Certificado SSL</li>
-                <li>Correo corporativo</li>
-              </ul>
-              <p class="mt-4 text-sm text-fg-2">Desde el segundo año: renovación de {{ precios.renovacion | clp }} + IVA al año.</p>
+              <h3>Entrega en 72 horas hábiles</h3>
+              <p>Desde que el pago está confirmado y recibimos tu información completa. Luego tienes 7 días hábiles para tu ronda de correcciones.</p>
+              <p><a href="/entrega-y-reembolso.html">Si nos atrasamos más de 5 días hábiles por causas nuestras y decides no continuar, te devolvemos el 100%</a>.</p>
             </div>
           </div>
-
-          <div class="rounded-xl bg-surface-2 p-4 text-sm text-fg-2 leading-relaxed mb-6">
-            <p><strong class="text-fg">Entrega en 72 horas hábiles</strong>, desde que el pago está confirmado y recibimos tu información completa (onboarding). Después tienes 7 días hábiles para enviarnos tu ronda de correcciones.</p>
-            <p class="mt-2"><a href="/entrega-y-reembolso.html" class="enlace">Si nos atrasamos más de 5 días hábiles por causas nuestras y decides no continuar, te devolvemos el 100%</a>.</p>
-          </div>
-
-          {% set pago = { clave: "landing", nombre: "Sitio Web Informativo", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te enviamos el formulario de onboarding." } %}
-          {% include "partials/pago-webpay.njk" %}
         </div>
 
-        <div class="lg:col-span-5 flex flex-col gap-6">
-          <!-- Renovación Anual -->
-          <div class="bg-surface border border-line rounded-2xl p-6 sm:p-7 flex flex-col">
-            <h3 class="font-display text-[1.25rem] font-semibold tracking-[-0.018em] text-fg">Renovación Anual</h3>
-            <p class="text-[15px] text-fg-2 mt-1 mb-4">Para mantener tu sitio funcionando desde el segundo año.</p>
-            <div class="flex items-baseline gap-2 flex-wrap">
-              <span class="font-display text-4xl font-semibold tracking-[-0.035em] text-fg tabular-nums">{{ precios.renovacion | clp }}</span>
-              <span class="text-base font-semibold text-fg">+ IVA al año</span>
-            </div>
-            <p class="text-sm text-fg-2 mt-1 mb-4">Total {{ precios.renovacion | conIva | clp }} con IVA</p>
-            <ul class="lista-check mb-6">
-              <li>Renovación de dominio y hosting</li>
-              <li>Revisión del funcionamiento del sitio</li>
-              <li>Publicación sin interrupciones</li>
-            </ul>
+        <div class="renovacion" data-abierto="no">
+          <h3>Renovación anual</h3>
+          <p class="renovacion-p">Desde el segundo año: dominio, hosting, revisión del funcionamiento y publicación sin interrupciones.</p>
+          <p class="renovacion-n"><b>{{ precios.renovacion | clp }} + IVA al año</b> Total {{ precios.renovacion | conIva | clp }} con IVA</p>
+          <button type="button" class="btn-secondary" aria-expanded="false" aria-controls="renovacion-pago">Pagar mi renovación</button>
+          <div id="renovacion-pago">
             {% set pago = { clave: "renovacion", nombre: "Renovación Anual", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
             {% include "partials/pago-webpay.njk" %}
           </div>
-
-          <!-- Medios de pago -->
-          <div id="metodos-pago" class="bg-surface border border-line rounded-2xl p-6 sm:p-7 scroll-mt-28">
-            <h3 class="text-base font-semibold text-fg mb-2">Cómo se paga</h3>
-            <p class="text-sm text-fg-2 leading-relaxed">Por <strong class="text-fg">transferencia bancaria</strong> (recomendada: te mostramos los datos de la cuenta al instante) o con <strong class="text-fg">tarjeta de crédito, débito o prepago en Webpay</strong>{% if pagos.cuotasSinInteres > 0 %}, hasta en {{ pagos.cuotasSinInteres }} cuotas sin interés con tarjetas de crédito bancarias{% endif %}. Apenas confirmamos tu pago te emitimos boleta o factura electrónica.</p>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============================================
-       AUDITORÍA WEB INTEGRAL (página propia: auditoria-web.html)
-       El alcance y el precio deben coincidir con el punto 20 de terminos.html. La compra se hace en su página,
-       donde se avisa antes de pagar que no tiene derecho a retracto.
+       4. SERVICIOS A MEDIDA: lo único que se cotiza (además del Pack Sercotec, que tiene su página)
   ============================================ -->
-  <section id="auditoria" aria-labelledby="auditoria-title" class="relative bg-page py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-      <div class="lg:col-span-7">
-        <h2 id="auditoria-title" class="titulo-seccion">¿Ya tienes sitio web? Revisamos si está haciendo su trabajo</h2>
-        <p class="mt-5 text-base sm:text-lg text-fg-2 leading-relaxed">La Auditoría Web Integral revisa tu portada y hasta 8 páginas más, en celular y computador, con 40 criterios en 8 áreas. Sirve para saber qué mejorar antes de invertir en cambios o en publicidad.</p>
-        <ul class="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[15px] text-fg-2">
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Diseño e identidad</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Navegación</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Experiencia en celular</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Conversión</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Contenido</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>SEO básico</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Velocidad</li>
-          <li class="flex gap-2.5"><span class="punto" aria-hidden="true"></span>Funcionamiento técnico</li>
-        </ul>
-        <p class="mt-8 text-sm text-fg-2 leading-relaxed max-w-2xl"><strong class="text-fg">No incluye</strong> implementar los cambios, auditoría de seguridad, SEO avanzado, certificación de accesibilidad, revisión legal ni reuniones. No pedimos contraseñas: revisamos el sitio publicado.</p>
+  {%- set lineas = [
+    { nombre: "Diseño y desarrollo web", texto: "Sitios de varias páginas, y actualización o mantención del que ya tienes, aunque lo haya hecho otra persona.",
+      detalle: "Diseño para celular y computador, textos, formularios, botón de WhatsApp, dominio, hosting, SSL y correo corporativo.", cta: "soluciones_web_medida", boton: "Cotizar sitio" },
+    { nombre: "E-commerce y soluciones digitales", texto: "Tiendas, catálogos y menús digitales para vender y recibir pedidos ordenados.",
+      detalle: "Tiendas online, catálogos, menús con código QR, carritos de compra y administración de productos, stock y horarios.", cta: "soluciones_ecommerce", boton: "Cotizar tienda o catálogo" },
+    { nombre: "Automatización e integraciones", texto: "Conectamos tus herramientas para que los datos y los avisos se muevan solos.",
+      detalle: "Automatización de procesos, integración de APIs, flujos de trabajo, asistentes de IA y conexión con plataformas externas.", cta: "soluciones_automatizacion", boton: "Cotizar automatización" },
+    { nombre: "Desarrollo a medida", texto: "Software hecho para cómo funciona tu operación, no al revés.",
+      detalle: "Aplicaciones web, plataformas digitales, soluciones SaaS y sistemas personalizados.", cta: "soluciones_desarrollo", boton: "Cotizar desarrollo" }
+  ] %}
+  <section id="soluciones" class="soluciones bloque-negro" aria-labelledby="soluciones-title">
+    <div class="hilos" aria-hidden="true"><span class="hilo h-izquierda"></span></div>
+    <div class="ancho" id="a-medida">
+      <div class="cab">
+        <h2 id="soluciones-title">¿Necesitas más que una página?</h2>
+        <p>Cuéntanos qué necesitas y te enviamos una propuesta con alcance, plazo y precio.</p>
       </div>
-      <div class="tarjeta-auditoria lg:col-span-5 bg-surface border border-line rounded-2xl p-6 sm:p-8">
-        <h3 class="font-display text-[1.25rem] font-semibold text-fg">Auditoría Web Integral</h3>
-        <div class="mt-3 flex items-baseline gap-2 flex-wrap">
-          <span class="font-display text-4xl font-semibold tracking-[-0.035em] text-fg tabular-nums">{{ precios.auditoria | clp }}</span>
-          <span class="text-base font-semibold text-fg">+ IVA</span>
+      {%- for l in lineas %}
+      <details class="linea">
+        <summary><h3>{{ l.nombre }}</h3> <span class="linea-p">{{ l.texto }}</span>{{ ico("mas", "mas") }}</summary>
+        <div class="linea-t">
+          <p>{{ l.detalle }}</p>
+          <a href="#formulario" class="enlace js-cta-track" data-cta="{{ l.cta }}">{{ l.boton }}</a>
         </div>
-        <p class="text-sm text-fg-2 mt-1">Total {{ precios.auditoria | conIva | clp }} con IVA · pago único</p>
-        <h4 class="text-sm font-semibold text-fg mt-6 mb-3">Qué recibes</h4>
-        <ul class="lista-check mb-7">
-          <li>Informe en PDF</li>
-          <li>Puntaje general y por área</li>
-          <li>Hasta 15 hallazgos con evidencia</li>
-          <li>Plan de acción priorizado</li>
-          <li>Entrega en 5 días hábiles desde que envías la información de tu sitio</li>
-        </ul>
-        <a href="/auditoria-web.html" class="btn-primary w-full js-cta-track" data-cta="home_auditoria">Ver la Auditoría Web</a>
-      </div>
+      </details>
+      {%- endfor %}
+      <p class="fila">
+        <a href="#formulario" class="btn-primary js-cta-track" data-cta="a_medida_formulario">Cotizar proyecto</a>
+        <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary js-cta-track js-asesoria" data-cta="a_medida_asesoria">Agendar asesoría gratuita</a>
+      </p>
     </div>
   </section>
 
   <!-- ============================================
-       PACK WEB SERCOTEC (landing propia: /sercotec). Solo el acceso, sin duplicar su información.
+       5. DISEÑOS DE MUESTRA: no son clientes, y se dice (AGENTS.md, regla 7)
   ============================================ -->
-  <section aria-labelledby="sercotec-title" class="bg-page pb-16 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="rounded-2xl border border-line bg-subtle p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div>
-          <span class="inline-block text-sm font-semibold text-fg-2 mb-2">Digitaliza Lab · Sercotec</span>
-          <h2 id="sercotec-title" class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.018em] text-fg">¿Te adjudicaste un fondo Sercotec?</h2>
-          <p class="text-[15px] text-fg-2 mt-2 max-w-2xl">Pack Web Sercotec: tu sitio con cotización formal en 24 horas hábiles y los documentos de respaldo para tu rendición. {{ precios.sercotec | clp }} + IVA ({{ precios.sercotec | conIva | clp }} con IVA). Somos un proveedor independiente: no formamos parte de Sercotec ni de los Agentes Operadores.</p>
+  {%- set muestras = [
+    { nombre: "Luz Prendida", rubro: "Enfermería a domicilio", img: "movil-luz-prendida.webp", url: "/demos/luz-prendida.html" },
+    { nombre: "Clínica Hebra", rubro: "Clínica dental y estética", img: "movil-clinica-hebra.webp", url: "/demos/clinica-hebra.html" },
+    { nombre: "Cabañas Tres Tejuelas", rubro: "Arriendo de cabañas", img: "movil-cabanas-tres-tejuelas.webp", url: "/demos/cabanas-tres-tejuelas.html" },
+    { nombre: "Fletes Buen Trecho", rubro: "Transporte y mudanzas", img: "movil-fletes-buen-trecho.webp", url: "/demos/fletes-buen-trecho.html" },
+    { nombre: "Punto Cruz", rubro: "Enfermería a domicilio", img: "movil-punto-cruz.webp", url: "/demos/punto-cruz.html" },
+    { nombre: "Valdés & Asociados", rubro: "Estudio jurídico", img: "movil-valdes.webp", url: "https://cfmillans-rgb.github.io/03-valdes-asociados/" },
+    { nombre: "Taller Rivera", rubro: "Taller automotriz", img: "movil-taller-rivera.webp", url: "https://cfmillans-rgb.github.io/08-taller-rivera/" },
+    { nombre: "Grúas Titán 24/7", rubro: "Servicios de urgencia", img: "movil-gruas-titan.webp", url: "https://cfmillans-rgb.github.io/06-gruas-titan/" },
+    { nombre: "CleanPro", rubro: "Limpieza de hogares y oficinas", img: "movil-cleanpro.webp", url: "https://cfmillans-rgb.github.io/cleanpro-landing/" }
+  ] %}
+  <section id="disenos-muestra" class="muestras" aria-labelledby="muestra-title">
+    <div class="hilos" aria-hidden="true"><span class="hilo h-izquierda"></span></div>
+    <div class="ancho">
+      <div class="cab">
+        <h2 id="muestra-title">Diseños de muestra por rubro</h2>
+        <p>Conceptos creados por nuestro equipo. No son sitios de clientes.</p>
+      </div>
+    </div>
+    <ul class="muestras-l">
+      {%- for m in muestras %}
+      <li><a href="{{ m.url }}" target="_blank" rel="noopener noreferrer"><span class="cel"><img src="/assets/img/{{ m.img }}" alt="Diseño de muestra para {{ m.rubro | lower }}, en celular" width="485" height="992" loading="lazy"></span><b>{{ m.nombre }}</b> {{ m.rubro }}<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <!-- ============================================
+       6. CÓMO TRABAJAMOS: cinco pasos en secuencia y los plazos de cada servicio
+  ============================================ -->
+  <section id="proceso" class="proceso" aria-labelledby="proceso-title">
+    <div class="proceso-a">
+      <div class="ancho">
+        <div class="cab">
+          <h2 id="proceso-title">Cómo trabajamos</h2>
+          <p class="lema">La IA ayuda. El criterio humano hace la diferencia.</p>
         </div>
-        <a href="/sercotec" class="btn-secondary shrink-0 js-cta-track" data-cta="home_pack_sercotec">Ver Pack Web Sercotec</a>
+      </div>
+    </div>
+    <div class="proceso-b">
+      <div class="hilos" aria-hidden="true"><span class="hilo h-dobla"></span><span class="hilo h-sigue"></span></div>
+      <div class="ancho">
+        <ol class="pasos">
+          <li><h3>Diagnóstico</h3><p>Entendemos tu negocio, tus clientes y lo que el proyecto tiene que lograr.</p></li>
+          <li><h3>Propuesta</h3><p>Alcance, plazo y precio por escrito. En precio fijo ya está definida.</p></li>
+          <li><h3>Desarrollo</h3><p>Diseñamos y construimos con tu información, sin plantillas genéricas.</p></li>
+          <li><h3>Pruebas</h3><p>Revisamos en celular y computador, formularios, enlaces y velocidad.</p></li>
+          <li><h3>Entrega</h3><p>Publicamos, aplicamos tu ronda de correcciones y te dejamos todo funcionando.</p></li>
+        </ol>
+        <details class="plazos">
+          <summary>Ver plazos por servicio{{ ico("mas", "mas") }}</summary>
+          <dl>
+            <div><dt>Sitio Web Informativo</dt><dd>Pagas, completas el onboarding y lo entregamos en 72 horas hábiles. Una ronda de correcciones dentro de 7 días hábiles.</dd></div>
+            <div><dt>Proyectos a medida</dt><dd>Plazo, entregables y forma de pago según la propuesta que aceptes.</dd></div>
+            <div><dt>Auditoría Web Integral</dt><dd>Informe en 5 días hábiles desde que envías la información de tu sitio.</dd></div>
+            <div><dt>Pack Web Sercotec</dt><dd>Cotización formal en 24 horas hábiles y desarrollo en 5 a 7 días hábiles.</dd></div>
+          </dl>
+          <p>El detalle de plazos, correcciones y devoluciones está en los <a href="/terminos.html" class="enlace">Términos y Condiciones</a> y en la <a href="/entrega-y-reembolso.html" class="enlace">Política de Entrega y Reembolso</a>.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- ============================================
-       CÓMO TRABAJAMOS: proceso general y condiciones de cada producto
+       7. AUDITORÍA WEB INTEGRAL Y PACK WEB SERCOTEC: solo el acceso; se compran o cotizan en sus páginas
+       El alcance de la auditoría debe coincidir con el punto 20 de terminos.html.
   ============================================ -->
-  <section id="proceso" aria-labelledby="proceso-title" class="relative bg-subtle py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="max-w-3xl mb-12">
-        <h2 id="proceso-title" class="titulo-seccion">Cómo trabajamos</h2>
-        <p class="mt-5 text-base sm:text-lg text-fg-2 leading-relaxed">El mismo orden en cada proyecto, grande o chico. Cambian los plazos y las condiciones de cada producto, que están abajo.</p>
+  <section id="auditoria" class="cuadros" aria-label="Auditoría Web Integral y Pack Web Sercotec">
+    <div class="hilos" aria-hidden="true"><span class="hilo h-lado"></span></div>
+    <div class="ancho">
+      <div class="cuadro">
+        <h2>¿Ya tienes sitio web?</h2>
+        <p>La Auditoría Web Integral lo revisa con 40 criterios en 8 áreas. En 5 días hábiles recibes un informe en PDF con puntaje, hasta 15 hallazgos y un plan de acción.</p>
+        <p class="cuadro-n"><b>{{ precios.auditoria | clp }} + IVA</b> Total {{ precios.auditoria | conIva | clp }} con IVA</p>
+        <a href="/auditoria-web.html" class="btn-primary js-cta-track" data-cta="home_auditoria">Ver la Auditoría Web</a>
       </div>
-
-      <ol class="pasos">
-        <li><span class="paso-n" aria-hidden="true">1</span><h3>Diagnóstico y requerimientos</h3><p>Entendemos tu negocio, tus clientes y lo que el proyecto tiene que lograr.</p></li>
-        <li><span class="paso-n" aria-hidden="true">2</span><h3>Propuesta</h3><p>Alcance, plazo y precio por escrito. En los productos de precio fijo ya está definida.</p></li>
-        <li><span class="paso-n" aria-hidden="true">3</span><h3>Desarrollo</h3><p>Diseñamos y construimos con tu información, sin plantillas genéricas.</p></li>
-        <li><span class="paso-n" aria-hidden="true">4</span><h3>Pruebas</h3><p>Revisamos en celular y computador, formularios, enlaces y velocidad.</p></li>
-        <li><span class="paso-n" aria-hidden="true">5</span><h3>Entrega</h3><p>Publicamos, aplicamos tu ronda de correcciones y te dejamos todo funcionando.</p></li>
-      </ol>
-
-      <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden text-sm">
-        <div class="bg-surface p-5"><h3 class="font-semibold text-fg mb-1.5">Sitio Web Informativo</h3><p class="text-fg-2 leading-relaxed">Pagas, completas el onboarding y lo entregamos en 72 horas hábiles. Una ronda de correcciones dentro de 7 días hábiles.</p></div>
-        <div class="bg-surface p-5"><h3 class="font-semibold text-fg mb-1.5">Proyectos a medida</h3><p class="text-fg-2 leading-relaxed">Plazo, entregables y forma de pago según la propuesta que aceptes.</p></div>
-        <div class="bg-surface p-5"><h3 class="font-semibold text-fg mb-1.5">Auditoría Web Integral</h3><p class="text-fg-2 leading-relaxed">Informe en 5 días hábiles desde que envías la información de tu sitio.</p></div>
-        <div class="bg-surface p-5"><h3 class="font-semibold text-fg mb-1.5">Pack Web Sercotec</h3><p class="text-fg-2 leading-relaxed">Cotización formal en 24 horas hábiles y desarrollo en 5 a 7 días hábiles.</p></div>
-      </div>
-      <p class="mt-4 text-[13px] text-fg-3">El detalle de plazos, correcciones y devoluciones está en los <a href="/terminos.html" class="enlace">Términos y Condiciones</a> y en la <a href="/entrega-y-reembolso.html" class="enlace">Política de Entrega y Reembolso</a>.</p>
-    </div>
-  </section>
-
-  <!-- ============================================
-       CONFIANZA: testimonios (no se editan) y marcas de clientes
-  ============================================ -->
-  <section aria-labelledby="testimonios-title" class="relative bg-page py-16 sm:py-24 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="max-w-3xl mb-12">
-        <h2 id="testimonios-title" class="titulo-seccion">Lo que dicen nuestros clientes</h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-          <figure class="border-t border-line pt-6 flex flex-col">
-            <blockquote class="text-base leading-relaxed text-fg-2 flex-1">"Necesitábamos algo que representara bien nuestro trabajo en obra. <span class="text-fg">La web quedó exactamente como la imaginábamos</span> — profesional, clara y sin relleno. El proceso fue sorprendentemente rápido y sin vueltas."</blockquote>
-            <figcaption class="mt-5 flex items-center gap-4"><div class="w-10 h-10 rounded-full border border-line bg-surface-2 grid place-items-center text-fg font-semibold text-sm flex-shrink-0" aria-hidden="true">E</div>
-                <div class="text-left">
-                  <div class="text-fg text-sm font-semibold">Esteban</div>
-                  <div class="text-[13px] text-fg-3">SMS · Constructora</div>
-                </div></figcaption>
-          </figure>
-          <figure class="border-t border-line pt-6 flex flex-col">
-            <blockquote class="text-base leading-relaxed text-fg-2 flex-1">"En nuestra industria la primera impresión importa cuando mandas un presupuesto. <span class="text-fg">Desde que tenemos la web los clientes llegan mucho más convencidos</span> — y cerrar proyectos se hizo bastante más fácil."</blockquote>
-            <figcaption class="mt-5 flex items-center gap-4"><div class="w-10 h-10 rounded-full border border-line bg-surface-2 grid place-items-center text-fg font-semibold text-sm flex-shrink-0" aria-hidden="true">N</div>
-                <div class="text-left">
-                  <div class="text-fg text-sm font-semibold">Nicolás</div>
-                  <div class="text-[13px] text-fg-3">Visión Inspección</div>
-                </div></figcaption>
-          </figure>
-          <figure class="border-t border-line pt-6 flex flex-col">
-            <blockquote class="text-base leading-relaxed text-fg-2 flex-1">"Necesitaba una landing para captar datos de mis clientes y <span class="text-fg">Digitaliza Lab entendió el estilo de Svara al tiro</span> — quedé encantada con el resultado. Súper profesionales."</blockquote>
-            <figcaption class="mt-5 flex items-center gap-4"><div class="w-10 h-10 rounded-full border border-line bg-surface-2 grid place-items-center text-fg font-semibold text-sm flex-shrink-0" aria-hidden="true">F</div>
-                <div class="text-left">
-                  <div class="text-fg text-sm font-semibold">Francisca</div>
-                  <div class="text-[13px] text-fg-3">Svara · Tienda de Velas</div>
-                </div></figcaption>
-          </figure>
-          <figure class="border-t border-line pt-6 flex flex-col">
-            <blockquote class="text-base leading-relaxed text-fg-2 flex-1">"Tenía mi negocio sin presencia web y necesitaba algo profesional rápido. <span class="text-fg">En menos de una semana ya tenía mi landing funcionando</span> — los clientes ahora me encuentran directo por Google."</blockquote>
-            <figcaption class="mt-5 flex items-center gap-4"><div class="w-10 h-10 rounded-full border border-line bg-surface-2 grid place-items-center text-fg font-semibold text-sm flex-shrink-0" aria-hidden="true">A</div>
-                <div class="text-left">
-                  <div class="text-fg text-sm font-semibold">Alex</div>
-                  <div class="text-[13px] text-fg-3">Emprendedor</div>
-                </div></figcaption>
-          </figure>
-          <figure class="border-t border-line pt-6 flex flex-col">
-            <blockquote class="text-base leading-relaxed text-fg-2 flex-1">"Soy fotógrafo y necesitaba mostrar mi portafolio de forma profesional. <span class="text-fg">Digitaliza Lab fue súper rápida y el resultado quedó impecable</span> — mis clientes ahora ven mi trabajo antes de contactarme."</blockquote>
-            <figcaption class="mt-5 flex items-center gap-4"><div class="w-10 h-10 rounded-full border border-line bg-surface-2 grid place-items-center text-fg font-semibold text-sm flex-shrink-0" aria-hidden="true">J</div>
-                <div class="text-left">
-                  <div class="text-fg text-sm font-semibold">Johan Alegría</div>
-                  <div class="text-[13px] text-fg-3">Fotógrafo</div>
-                </div></figcaption>
-          </figure>
-      </div>
-
-      <!-- MARCAS -->
-      <div class="mt-16 sm:mt-20 pt-10 border-t border-line">
-        <h3 class="text-[15px] font-semibold text-fg-2 mb-6">Marcas que han trabajado con nosotros</h3>
-        <ul class="brands-track">
-          <li class="brand-pill"><span class="text-sm text-fg font-semibold">SMS</span> <span class="text-[13px] text-fg-3">Constructora</span></li>
-          <li class="brand-pill"><span class="text-sm text-fg font-semibold">Visión Inspección</span> <span class="text-[13px] text-fg-3">Mantenciones</span></li>
-          <li class="brand-pill"><span class="text-sm text-fg font-semibold">Svara</span> <span class="text-[13px] text-fg-3">Tienda de Velas</span></li>
-          <li class="brand-pill"><span class="text-sm text-fg font-semibold">Peluca de Carla</span> <span class="text-[13px] text-fg-3">Peluquería</span></li>
-          <li class="brand-pill"><span class="text-sm text-fg font-semibold">Nicolás Plaza</span> <span class="text-[13px] text-fg-3">Fotografía</span></li>
-        </ul>
+      <div class="cuadro">
+        <h2>¿Te adjudicaste un fondo Sercotec?</h2>
+        <p>Pack Web Sercotec: tu sitio, con cotización formal en 24 horas hábiles y documentos para tu rendición. Somos un proveedor independiente: no formamos parte de Sercotec ni de los Agentes Operadores.</p>
+        <p class="cuadro-n"><b>{{ precios.sercotec | clp }} + IVA</b> Total {{ precios.sercotec | conIva | clp }} con IVA</p>
+        <a href="/sercotec" class="btn-primary js-cta-track" data-cta="home_pack_sercotec">Ver Pack Web Sercotec</a>
       </div>
     </div>
   </section>
 
   <!-- ============================================
-       PREGUNTAS FRECUENTES (contenido en faqGrupos, al principio del archivo: también arma el JSON-LD)
+       8. TESTIMONIOS (los textos no se editan) Y MARCAS
+       Uno a la vez: data-voz-activa dice cuál (0 a 4). Sin JavaScript se ven los cinco.
   ============================================ -->
-  <section id="faq" aria-labelledby="faq-title" class="relative bg-subtle py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4">
-        <h2 id="faq-title" class="titulo-seccion">Preguntas frecuentes</h2>
-        <p class="mt-5 text-base text-fg-2 leading-relaxed">¿No está tu pregunta? <a href="#contacto" class="enlace">Escríbenos</a> y te respondemos en horario laboral.</p>
-      </div>
-      <div class="lg:col-span-8 space-y-10">
-        {%- for g in faqGrupos %}
-        <div>
-          <h3 class="text-sm font-semibold text-fg-3 mb-2">{{ g.grupo }}</h3>
-          <div class="bg-surface border border-line rounded-2xl px-2 sm:px-4">
-            {%- for f in g.items %}
-            <details class="group px-3 sm:px-4 border-b border-line last:border-0"{% if loop.first and g.abierta %} open{% endif %}>
-              <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none select-none rounded-lg">
-                <span class="font-display text-base sm:text-lg font-medium text-fg">{{ f.q }}</span>
-                <span class="w-8 h-8 rounded-full border border-line-strong grid place-items-center flex-shrink-0 group-hover:border-fg transition-colors" aria-hidden="true">
-                  <svg class="w-4 h-4 text-fg transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
-                </span>
-              </summary>
-              <div class="pr-10"><p class="text-fg-2 text-sm sm:text-base leading-relaxed">{{ f.a | safe }}</p></div>
-            </details>
-            {%- endfor %}
-          </div>
-        </div>
+  {%- set voces = [
+    { nombre: "Esteban", rubro: "SMS, constructora", texto: "Necesitábamos algo que representara bien nuestro trabajo en obra. La web quedó exactamente como la imaginábamos — profesional, clara y sin relleno. El proceso fue sorprendentemente rápido y sin vueltas." },
+    { nombre: "Nicolás", rubro: "Visión Inspección", texto: "En nuestra industria la primera impresión importa cuando mandas un presupuesto. Desde que tenemos la web los clientes llegan mucho más convencidos — y cerrar proyectos se hizo bastante más fácil." },
+    { nombre: "Francisca", rubro: "Svara, tienda de velas", texto: "Necesitaba una landing para captar datos de mis clientes y Digitaliza Lab entendió el estilo de Svara al tiro — quedé encantada con el resultado. Súper profesionales." },
+    { nombre: "Alex", rubro: "Emprendedor", texto: "Tenía mi negocio sin presencia web y necesitaba algo profesional rápido. En menos de una semana ya tenía mi landing funcionando — los clientes ahora me encuentran directo por Google." },
+    { nombre: "Johan Alegría", rubro: "Fotógrafo", texto: "Soy fotógrafo y necesitaba mostrar mi portafolio de forma profesional. Digitaliza Lab fue súper rápida y el resultado quedó impecable — mis clientes ahora ven mi trabajo antes de contactarme." }
+  ] %}
+  <section class="voces" data-voz-activa="0" aria-labelledby="testimonios-title">
+    <div class="hilos" aria-hidden="true"><span class="hilo h-lado"></span></div>
+    <div class="ancho">
+      <h2 id="testimonios-title">Lo que dicen nuestros clientes</h2>
+      <div class="voces-q" aria-live="polite">
+        {%- for v in voces %}
+        <figure class="voz"><blockquote>{{ v.texto }}</blockquote><figcaption><b>{{ v.nombre }}</b> {{ v.rubro }}</figcaption></figure>
         {%- endfor %}
       </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       RECURSOS Y BLOG
-  ============================================ -->
-  <section aria-labelledby="recursos-title" class="relative bg-page py-16 sm:py-24 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-        <div class="max-w-2xl">
-          <h2 id="recursos-title" class="titulo-seccion">Recursos para decidir mejor</h2>
-          <p class="mt-5 text-base text-fg-2 leading-relaxed">Guías prácticas sobre diseño web, SEO local y seguridad, con fuentes citadas.</p>
-        </div>
-        <a href="/blog.html" class="btn-secondary btn-sm shrink-0">Ver todas las guías</a>
-      </div>
-
-      {%- set guias = [
-        { url: "blog/diseno-web-chile.html", tema: "Diseño web", titulo: articulos["diseno-web-chile"], texto: "Velocidad, SEO local, textos claros, confianza legal y un contacto que funcione." },
-        { url: "blog/landing-page-chile.html", tema: "Landing pages", titulo: articulos["landing-page-chile"], texto: "Los siete bloques que necesita una landing y los errores que más se repiten." },
-        { url: "blog/agencia-digital-santiago.html", tema: "Contratar", titulo: articulos["agencia-digital-santiago"], texto: "Precio total con IVA, dominio a tu nombre, plazos y costo del segundo año." },
-        { url: "blog/seo-local-chile.html", tema: "SEO local", titulo: articulos["seo-local-chile"], texto: "Perfil de Empresa, reseñas y sitio web: cómo aparecer en el mapa de Google en tu zona." },
-        { url: "blog/webs-abogados-medicos.html", tema: "Abogados y médicos", titulo: articulos["webs-abogados-medicos"], texto: "Qué permiten los códigos de ética y qué datos no pedir en un formulario." },
-        { url: "blog/certificado-ssl.html", tema: "Seguridad", titulo: articulos["certificado-ssl"], texto: "Los avisos de Chrome, certificados que duran menos y cómo revisar tu sitio." }
-      ] %}
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden">
-        {%- for g in guias %}
-        <a href="{{ g.url }}" class="guia group bg-surface hover:bg-subtle p-6 sm:p-8 flex flex-col gap-3 transition-colors">
-          <span class="text-[13px] font-semibold text-fg-3">{{ g.tema }}</span>
-          <h3 class="font-display text-lg sm:text-xl font-semibold tracking-[-0.015em] text-fg leading-snug">{{ g.titulo }}</h3>
-          <p class="text-fg-2 text-sm leading-relaxed flex-1">{{ g.texto }}</p>
-          <span class="text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-1">Leer guía</span>
-        </a>
+      <div class="voces-n" role="group" aria-label="Elige un testimonio">
+        {%- for v in voces %}
+        <button type="button" data-voz="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><b>{{ v.nombre }}</b> {{ v.rubro }}</button>
         {%- endfor %}
       </div>
-      <p class="mt-6 text-sm text-fg-3">También: <a href="/blog/ciberseguridad-pymes.html" class="enlace">{{ articulos["ciberseguridad-pymes"] }}</a> y <a href="/blog/prevencion-ddos.html" class="enlace">{{ articulos["prevencion-ddos"] }}</a>.</p>
+      <div class="marcas">
+        <p id="marcas-title">Han trabajado con nosotros</p>
+        <ul aria-labelledby="marcas-title"><li>SMS Constructora</li><li>Visión Inspección</li><li>Svara</li><li>Peluca de Carla</li><li>Nicolás Plaza</li></ul>
+      </div>
     </div>
   </section>
 
   <!-- ============================================
-       CIERRE COMERCIAL Y CONTACTO
+       9. PREGUNTAS FRECUENTES (contenido en faqGrupos, al principio del archivo: también arma el JSON-LD)
+       Las que llevan «vista» (1 a 5) quedan a la vista, en ese orden; las demás, dentro de «Ver las … preguntas».
   ============================================ -->
-  <section id="contacto" aria-labelledby="contacto-title" class="bloque-negro relative py-16 sm:py-24 lg:py-28 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+  {%- macro pregunta(f) %}
+        <details class="pregunta"><summary><span>{{ f.q }}</span>{{ ico("mas", "mas") }}</summary><p>{{ f.a | safe }}</p></details>
+  {%- endmacro %}
+  {%- set totalPreguntas = 0 %}
+  {%- for g in faqGrupos %}{% set totalPreguntas = totalPreguntas + g.items.length %}{% endfor %}
+  <section id="faq" class="preguntas" aria-labelledby="faq-title">
+    <div class="hilos" aria-hidden="true"><span class="hilo h-lado"></span></div>
+    <div class="ancho">
+      <div class="preguntas-c">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <p>¿No está tu pregunta? <a href="#contacto" class="enlace">Escríbenos</a> y te respondemos en horario laboral.</p>
+      </div>
+      <div class="preguntas-l">
+        {%- for n in [1, 2, 3, 4, 5] %}{% for g in faqGrupos %}{% for f in g.items %}{% if f.vista == n %}{{ pregunta(f) }}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+        <details class="mas-preguntas">
+          <summary>Ver las {{ totalPreguntas }} preguntas</summary>
+          {%- for g in faqGrupos %}{% for f in g.items %}{% if not f.vista %}{{ pregunta(f) }}{% endif %}{% endfor %}{% endfor %}
+        </details>
+      </div>
+    </div>
+  </section>
 
-      <div class="max-w-3xl mb-12">
-        <h2 id="contacto-title" class="titulo-seccion">Conversemos sobre tu proyecto</h2>
-        <p class="mt-5 text-base sm:text-lg text-fg-2 leading-relaxed">Elige cómo prefieres empezar. Te respondemos en horario laboral: {{ empresa.horario | lower }}.</p>
+  <!-- ============================================
+       10. CONTACTO: WhatsApp, correo, asesoría gratuita y formulario
+       En celular el formulario empieza cerrado (data-abierto) y se abre al llegar desde un enlace de cotizar.
+  ============================================ -->
+  <section id="contacto" class="contacto bloque-naranjo" aria-labelledby="contacto-title">
+    <div class="contacto-a">
+      <div class="hilos" aria-hidden="true"><span class="hilo h-cierra"></span></div>
+      <div class="ancho"><h2 id="contacto-title">Conversemos <br>sobre tu web.</h2></div>
+    </div>
+    <div class="ancho contacto-b">
+      <div class="contacto-t">
+        <p class="entrada">Te respondemos de {{ empresa.horario | lower }}.</p>
+        <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" class="btn-primary btn-chat js-wa-link" data-source="cierre_whatsapp" data-message="Hola Digitaliza Lab, tengo una consulta.">{{ ico("chat") }}<span>Escribir por WhatsApp</span></a>
+        <ul>
+          <li><b>{{ empresa.whatsappVisible }}</b></li>
+          <li><a href="mailto:{{ empresa.email }}" class="js-email">{{ empresa.email }}</a></li>
+          <li id="asesoria">
+            <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="js-cta-track js-asesoria" data-cta="asesoria_agendar">Agendar asesoría gratuita<span class="sr-only"> (se abre en otra pestaña)</span></a>
+            <p>{{ empresa.asesoriaDuracion }} por Google Meet, sin costo ni compromiso. Si quieres aprovecharla mejor, completa antes el <a href="{{ empresa.asesoriaDiagnosticoUrl }}" target="_blank" rel="noopener noreferrer" class="js-cta-track" data-cta="asesoria_diagnostico">diagnóstico inicial<span class="sr-only"> (se abre en otra pestaña)</span></a>.</p>
+          </li>
+        </ul>
       </div>
 
-      <!-- Cuatro caminos, uno por tipo de cliente -->
-      <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-        <li><a href="#formulario" class="camino js-cta-track" data-cta="cierre_cotizar"><strong>Solicitar cotización</strong><span>Para proyectos a medida, tiendas, automatizaciones o cambios en tu sitio.</span></a></li>
-        <li><a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" class="camino js-wa-link" data-source="cierre_whatsapp" data-message="Hola Digitaliza Lab, tengo una consulta."><strong>Escribir por WhatsApp</strong><span>{{ empresa.whatsappVisible }}</span></a></li>
-        <li id="asesoria" class="scroll-mt-28"><a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="camino js-cta-track js-asesoria" data-cta="asesoria_agendar"><strong>Agendar asesoría gratuita</strong><span>{{ empresa.asesoriaDuracion }} por Google Meet, sin costo ni compromiso. Se abre en otra pestaña.</span></a></li>
-        <li><a href="#servicios" class="camino js-cta-track" data-cta="cierre_producto"><strong>Contratar Sitio Web Informativo</strong><span>{{ precios.landing | clp }} + IVA (total {{ precios.landing | conIva | clp }}). Sin cotizar.</span></a></li>
-      </ul>
-
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-
-        <div class="lg:col-span-5 space-y-6">
-          <div class="rounded-2xl border border-line p-6">
-            <h3 class="text-base font-semibold text-fg mb-3">Asesoría gratuita</h3>
-            <ul class="space-y-2.5 text-sm text-fg-2">
-              <li>{{ empresa.asesoriaDuracion }} por videollamada de Google Meet.</li>
-              <li>{{ empresa.asesoriaHorario }}.</li>
-              <li>Revisamos lo que necesitas: un sitio nuevo, mejorar el que tienes o un proyecto a medida.</li>
-              <li>¿Quieres aprovecharla mejor? Completa antes el <a href="{{ empresa.asesoriaDiagnosticoUrl }}" target="_blank" rel="noopener noreferrer" class="enlace js-cta-track" data-cta="asesoria_diagnostico">diagnóstico inicial</a>.</li>
-            </ul>
-            <a href="{{ empresa.asesoriaUrl }}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm mt-5 js-cta-track js-asesoria" data-cta="asesoria_agendar_detalle">Ver horarios disponibles</a>
+      <div id="formulario" class="formulario bloque-claro" data-abierto="no">
+        <h3><span class="solo-pc">Cuéntanos tu proyecto</span><button type="button" class="solo-cel" aria-expanded="false" aria-controls="whatsappForm">Cuéntanos tu proyecto{{ ico("mas", "mas") }}</button></h3>
+        <form id="whatsappForm" novalidate>
+          <div class="campo">
+            <label for="nombreCliente">Nombre</label>
+            <input type="text" id="nombreCliente" placeholder="Carolina Reyes" required aria-required="true" autocomplete="name">
           </div>
-
-          <ul class="space-y-2 text-sm">
-            <li><a href="mailto:{{ empresa.email }}" class="contacto-canal js-email"><span class="text-fg-3">Correo</span><span class="text-fg font-medium">{{ empresa.email }}</span></a></li>
-            <li><a href="{{ empresa.instagram }}" target="_blank" rel="noopener noreferrer" class="contacto-canal"><span class="text-fg-3">Instagram</span><span class="text-fg font-medium">@digitaliza.lab</span></a></li>
-            <li><a href="{{ empresa.facebook }}" target="_blank" rel="noopener noreferrer" class="contacto-canal"><span class="text-fg-3">Facebook</span><span class="text-fg font-medium">Digitaliza Lab</span></a></li>
-          </ul>
-        </div>
-
-        <div id="formulario" class="lg:col-span-7 scroll-mt-28">
-          <div class="bg-surface border border-line rounded-2xl p-6 sm:p-9">
-            <h3 class="font-display text-[1.375rem] font-semibold tracking-[-0.018em] text-fg">Cuéntanos tu proyecto</h3>
-            <p class="text-[15px] text-fg-2 mt-2 mb-6 pb-6 border-b border-line">Al enviar se abre WhatsApp con tu mensaje listo. Te contactamos en horario laboral con una propuesta clara.</p>
-
-            <form id="whatsappForm" novalidate class="space-y-5">
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="nombreCliente" class="block text-sm font-semibold text-fg mb-2">Nombre</label>
-                  <input type="text" id="nombreCliente" class="campo" placeholder="Carolina Reyes" required aria-required="true" autocomplete="name">
-                </div>
-                <div>
-                  <label for="rubroCliente" class="block text-sm font-semibold text-fg mb-2">Empresa o rubro <span class="font-normal text-fg-3">(opcional)</span></label>
-                  <input type="text" id="rubroCliente" class="campo" placeholder="Constructora, tienda de ropa, estudio jurídico..." autocomplete="organization">
-                </div>
-              </div>
-
-              <div>
-                <label for="contactoCliente" class="block text-sm font-semibold text-fg mb-2">Correo o WhatsApp</label>
-                <input type="text" id="contactoCliente" class="campo" placeholder="correo@dominio.com o +56 9 1234 5678" required aria-required="true" aria-describedby="formFeedback" autocomplete="email">
-              </div>
-
-              <div>
-                <label for="tipoProyecto" class="block text-sm font-semibold text-fg mb-2">¿Qué necesitas? <span class="font-normal text-fg-3">(opcional)</span></label>
-                <select id="tipoProyecto" class="campo">
-                  <option value="">Elige una opción</option>
-                  <option>Sitio web de varias páginas</option>
-                  <option>Actualizar o mantener mi sitio actual</option>
-                  <option>Tienda online o catálogo</option>
-                  <option>Automatización o integración</option>
-                  <option>Desarrollo a medida</option>
-                  <option>No estoy seguro</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="mensajeCliente" class="block text-sm font-semibold text-fg mb-2">Mensaje <span class="font-normal text-fg-3">(opcional)</span></label>
-                <textarea id="mensajeCliente" rows="3" class="campo resize-none" placeholder="Cuéntanos brevemente qué quieres lograr"></textarea>
-              </div>
-
-              <button type="submit" class="btn-primary w-full mt-2">Enviar por WhatsApp</button>
-
-              <div id="formFeedback" class="text-sm text-center text-fg-2 min-h-[1.25rem]" role="status" aria-live="polite"></div>
-            </form>
+          <div class="campo">
+            <label for="contactoCliente">Correo o WhatsApp</label>
+            <input type="text" id="contactoCliente" placeholder="correo@dominio.com o +56 9 1234 5678" required aria-required="true" aria-describedby="formFeedback" autocomplete="email">
           </div>
-        </div>
-
+          <div class="campo">
+            <label for="rubroCliente">Empresa o rubro <span>(opcional)</span></label>
+            <input type="text" id="rubroCliente" placeholder="Constructora, tienda de ropa, estudio jurídico..." autocomplete="organization">
+          </div>
+          <div class="campo">
+            <label for="tipoProyecto">¿Qué necesitas? <span>(opcional)</span></label>
+            <select id="tipoProyecto">
+              <option value="">Elige una opción</option>
+              <option>Sitio web de varias páginas</option>
+              <option>Actualizar o mantener mi sitio actual</option>
+              <option>Tienda online o catálogo</option>
+              <option>Automatización o integración</option>
+              <option>Desarrollo a medida</option>
+              <option>No estoy seguro</option>
+            </select>
+          </div>
+          <div class="campo campo-ancho">
+            <label for="mensajeCliente">Mensaje <span>(opcional)</span></label>
+            <textarea id="mensajeCliente" rows="3" placeholder="Cuéntanos brevemente qué quieres lograr"></textarea>
+          </div>
+          <div class="formulario-f">
+            <button type="submit" class="btn-primary">Enviar por WhatsApp</button>
+            <p class="nota">Al enviar se abre WhatsApp con tu mensaje listo.</p>
+          </div>
+          <div id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </section>
 
   </main>
 
-  <footer class="bloque-negro relative">
-    <div class="pie-acento" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-8">
+  {% include "partials/pie.njk" %}
 
-      <!-- CTA final -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 mb-12 border-b border-line">
-        <p class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-fg max-w-xl">¿Tienes un proyecto en mente? Conversemos.</p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="#contacto" class="btn-primary js-cta-track" data-cta="footer_proyecto">Cuéntanos tu proyecto</a>
-          <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" data-source="footer_cta" class="btn-secondary js-wa-link" data-message="Hola Digitaliza Lab, tengo una consulta.">Escribir por WhatsApp</a>
-        </div>
-      </div>
+  <!-- Botón flotante de WhatsApp: se esconde mientras se ve Contacto o el pie -->
+  <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" class="js-wa-link" id="waFloat" aria-label="Chat en WhatsApp" title="Chat en WhatsApp" data-source="wa_float">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  </a>
 
-      <div class="grid sm:grid-cols-2 md:grid-cols-12 gap-8 mb-12">
-        <div class="sm:col-span-2 md:col-span-4">
-          <a href="#inicio" class="inline-flex items-center gap-2.5 mb-4">
-            <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
-              <rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/>
-              <text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text>
-              <circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/>
-            </svg>
-            <span class="font-display text-xl text-fg">Digitaliza<span class="text-brand italic font-medium"> Lab</span></span>
-          </a>
-          <p class="text-sm text-fg-2 max-w-sm mb-5">Diseño y desarrollo web en Chile: sitios web, tiendas online, automatizaciones y desarrollo a medida.</p>
-          <div class="flex gap-2">
-            <a href="{{ empresa.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Digitaliza Lab" class="w-11 h-11 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-brand transition-colors">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-            <a href="{{ empresa.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Digitaliza Lab" class="w-11 h-11 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-brand transition-colors">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-            <a href="mailto:{{ empresa.email }}" aria-label="Correo de Digitaliza Lab" class="js-email w-11 h-11 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-brand transition-colors">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <nav class="md:col-span-3" aria-label="Soluciones">
-          <h2 class="text-sm font-semibold text-fg mb-4">Soluciones</h2>
-          <ul class="space-y-1 text-sm">
-            <li><a href="#servicios" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Sitio Web Informativo</a></li>
-            <li><a href="#soluciones" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">E-commerce y automatización</a></li>
-            <li><a href="#a-medida" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Proyectos a medida</a></li>
-            <li><a href="/auditoria-web.html" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Auditoría Web Integral</a></li>
-            <li><a href="/sercotec" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Pack Web Sercotec</a></li>
-            <li><a href="/pagina-web-psicologos.html" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Página web para psicólogos</a></li>
-          </ul>
-        </nav>
-
-        <nav class="md:col-span-2" aria-label="Digitaliza Lab">
-          <h2 class="text-sm font-semibold text-fg mb-4">Digitaliza Lab</h2>
-          <ul class="space-y-1 text-sm">
-            <li><a href="#portafolio" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Proyectos</a></li>
-            <li><a href="/portafolio" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Portafolio completo</a></li>
-            <li><a href="#proceso" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Cómo trabajamos</a></li>
-            <li><a href="#faq" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Preguntas frecuentes</a></li>
-            <li><a href="/blog.html" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Recursos</a></li>
-          </ul>
-        </nav>
-
-        <div class="md:col-span-3">
-          <h2 class="text-sm font-semibold text-fg mb-4">Contacto</h2>
-          <ul class="space-y-1 text-sm">
-            <li><a href="mailto:{{ empresa.email }}" class="js-email inline-block py-1 text-fg-2 hover:text-fg transition-colors">{{ empresa.email }}</a></li>
-            <li><a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola,%20tengo%20una%20consulta" data-source="footer_link" class="js-wa-link inline-block py-1 text-fg-2 hover:text-fg transition-colors" data-message="Hola Digitaliza Lab, tengo una consulta.">{{ empresa.whatsappVisible }}</a></li>
-            <li class="py-1 text-fg-2">{{ empresa.horario }}</li>
-            <li class="py-1 text-fg-2">{{ empresa.direccion }}, {{ empresa.comuna }}, {{ empresa.ciudad }}</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Franja final (data-pie-final: al verse, los botones flotantes se esconden en celular y tablet) -->
-      <div data-pie-final class="pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-fg-3">
-        <span>© {{ anio }} {{ empresa.razonSocial }} · <span class="whitespace-nowrap">RUT {{ empresa.rut }}</span></span>
-        <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
-          <a href="/terminos.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Términos</a>
-          <a href="/privacidad.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Privacidad</a>
-          <a href="/entrega-y-reembolso.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Entrega y Reembolso</a>
-          <a href="/datos-empresa.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Datos de la empresa</a>
-          <button type="button" data-cookie-settings class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Configurar cookies</button>
-          <span>Hecho en Chile</span>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============================================
-       STICKY CTA BAR (appears after scrolling past hero)
-  ============================================ -->
-  <div id="stickyCta" class="bloque-negro" aria-hidden="true">
-    <span class="sticky-label">Sitio web todo incluido</span>
-    <span class="sticky-price">{{ precios.landing | clp }} <span class="text-xs text-fg-2 font-normal">+ IVA</span></span>
-    <a href="#servicios" class="btn-interactive btn-primary btn-sm js-cta-track" data-cta="sticky_bar">
-      Contratar
-      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </a>
-  </div>
-
-
-
-  <!-- ============================================
-       SCRIPTS
-  ============================================ -->
-  <script>
-    /* ============================================================
-       Digitaliza Lab — script principal
-       Menú del celular · WhatsApp · Formulario · Medición GA4
-       · Barra de avance · Volver arriba · Barra inferior
-       ============================================================ */
-
-    document.addEventListener('DOMContentLoaded', function () {
-      'use strict';
-
-      const WA_NUMBER  = '{{ empresa.whatsapp }}';
-      const WA_DEFAULT = 'Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.';
-      const EMAIL      = '{{ empresa.email }}';
-
-      /* -------- GA4 helper (seguro si gtag no cargó) -------- */
-      function track(eventName, params) {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', eventName, params || {});
-        }
-      }
-
-      /* -------- Mobile menu -------- */
-      const toggle = document.getElementById('menuToggle');
-      const menu = document.getElementById('mobileMenu');
-      if (toggle && menu) {
-        const navMenu = document.getElementById('mainNav');
-        function setMenu(isOpen) {
-          menu.classList.toggle('hidden', !isOpen);
-          toggle.setAttribute('aria-expanded', String(isOpen));
-          toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-          if (navMenu) navMenu.classList.toggle('menu-abierto', isOpen);
-        }
-        toggle.addEventListener('click', function () { setMenu(menu.classList.contains('hidden')); });
-        menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-        // Escape cierra el menú y devuelve el foco al botón
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); toggle.focus(); }
-        });
-      }
-
-      /* -------- WhatsApp links + tracking -------- */
-      document.querySelectorAll('.js-wa-link').forEach((el) => {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          const msg = encodeURIComponent(this.dataset.message || WA_DEFAULT);
-          track('click_whatsapp', {
-            source: this.dataset.source || 'generic',
-            location: this.closest('[id]')?.id || 'unknown',
-          });
-          window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
-        });
-      });
-
-      /* -------- CTA tracking (botones con clase js-cta-track) -------- */
-      document.querySelectorAll('.js-cta-track').forEach((el) => {
-        el.addEventListener('click', function () {
-          track('click_cta', {
-            cta_id: this.dataset.cta || 'unknown',
-            cta_text: (this.textContent || '').trim().slice(0, 60),
-          });
-        });
-      });
-
-      /* -------- Correo y asesoría (eventos de GA4; gtag solo existe con consentimiento) -------- */
-      document.querySelectorAll('.js-email').forEach((el) => {
-        el.addEventListener('click', function () { track('click_email', { location: this.closest('[id]')?.id || 'footer' }); });
-      });
-      document.querySelectorAll('.js-asesoria').forEach((el) => {
-        // Mide el clic hacia la agenda de Google Calendar; la reserva se confirma allá, no aquí.
-        el.addEventListener('click', function () { track('book_consultation', { cta_id: this.dataset.cta || 'unknown' }); });
-      });
-
-      /* -------- Form -------- */
-      const form = document.getElementById('whatsappForm');
-      const feedback = document.getElementById('formFeedback');
-
-      // Cierre del mensaje según desde dónde llegó la persona al formulario: los botones de cotizar
-      // (soluciones, bloque #a-medida y «Solicitar cotización») marcan el mensaje como proyecto a medida.
-      const CTA_A_MEDIDA = ['a_medida_formulario', 'soluciones_web_medida', 'soluciones_ecommerce', 'soluciones_automatizacion', 'soluciones_desarrollo', 'cierre_cotizar'];
-      let motivoContacto = 'general';
-      document.querySelectorAll('a[href="#contacto"], a[href="#formulario"]').forEach(function (a) {
-        a.addEventListener('click', function () {
-          motivoContacto = CTA_A_MEDIDA.indexOf(a.getAttribute('data-cta')) !== -1 ? 'a_medida' : 'general';
-        });
-      });
-
-      // Respaldos que se muestran siempre al enviar: el navegador no avisa si WhatsApp se abrió.
-      function mostrarRespaldos(texto) {
-        if (!feedback) return;
-        const clases = 'btn-secondary btn-sm';
-        const wa = document.createElement('a');
-        wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(texto);
-        wa.target = '_blank';
-        wa.rel = 'noopener noreferrer';
-        wa.className = clases;
-        wa.textContent = 'Abrir WhatsApp';
-        wa.addEventListener('click', function () { track('form_whatsapp_fallback', { method: 'whatsapp_link', motivo: motivoContacto }); });
-        const correo = document.createElement('a');
-        correo.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Consulta desde el sitio web') + '&body=' + encodeURIComponent(texto);
-        correo.className = clases;
-        correo.textContent = 'Enviar por correo';
-        correo.addEventListener('click', function () { track('form_email_fallback', { method: 'email', motivo: motivoContacto }); });
-        const botones = document.createElement('div');
-        botones.className = 'mt-3 flex flex-wrap justify-center gap-3';
-        botones.append(wa, correo);
-        const linea = document.createElement('p');
-        linea.textContent = 'Abrimos WhatsApp con tu mensaje. ¿No se abrió? Envíalo desde aquí:';
-        feedback.replaceChildren(linea, botones);
-      }
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const nombre   = (document.getElementById('nombreCliente')?.value   || '').trim();
-          const rubro    = (document.getElementById('rubroCliente')?.value    || '').trim();
-          const contacto = (document.getElementById('contactoCliente')?.value || '').trim();
-          const mensaje  = (document.getElementById('mensajeCliente')?.value  || '').trim();
-          const tipo     = (document.getElementById('tipoProyecto')?.value    || '').trim();
-
-          // Campos obligatorios: se marcan con aria-invalid y el foco va al primero que falta
-          const faltan = [['nombreCliente', nombre], ['contactoCliente', contacto]].filter(([, v]) => !v).map(([id]) => document.getElementById(id));
-          [document.getElementById('nombreCliente'), document.getElementById('contactoCliente')].forEach((c) => c && c.removeAttribute('aria-invalid'));
-          if (faltan.length) {
-            faltan.forEach((c) => c && c.setAttribute('aria-invalid', 'true'));
-            if (feedback) feedback.textContent = 'Falta ' + (!nombre ? 'tu nombre' : 'un correo o WhatsApp') + (faltan.length > 1 ? ' y un correo o WhatsApp' : '') + ' para poder responderte.';
-            if (faltan[0]) faltan[0].focus();
-            track('form_submit_incomplete', { missing: !nombre ? 'nombre' : 'contacto' });
-            return;
-          }
-
-          const lines = [
-            'Hola Digitaliza Lab, me pongo en contacto desde el sitio web.',
-            '',
-            `Nombre: ${nombre}`,
-            rubro ? `Empresa / Rubro: ${rubro}` : null,
-            tipo ? `Necesito: ${tipo}` : null,
-            `Contacto: ${contacto}`,
-            mensaje ? `\nMensaje: ${mensaje}` : null,
-            '',
-            motivoContacto === 'a_medida' ? 'Quisiera cotizar un proyecto a medida.' : 'Quisiera más información.',
-          ].filter((l) => l !== null).join('\n');
-
-          // El formulario solo abre WhatsApp: no sabemos si la persona envía el mensaje,
-          // así que se registra como "abrió WhatsApp desde el formulario", no como lead confirmado.
-          track('form_whatsapp_open', {
-            method: 'whatsapp_form',
-            rubro: rubro || 'no_especificado',
-            motivo: motivoContacto,
-          });
-
-          window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
-          // No se borra lo escrito: si WhatsApp no se abrió, la persona no pierde su mensaje.
-          mostrarRespaldos(lines);
-        });
-      }
-
-
-      /* -------- SCROLL PROGRESS BAR -------- */
-      (function () {
-        const bar = document.getElementById('scrollProgress');
-        if (!bar) return;
-        function updateProgress() {
-          const scrollTop = window.scrollY;
-          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-          bar.style.transform = 'scaleX(' + (progress / 100) + ')';
-        }
-        window.addEventListener('scroll', updateProgress, { passive: true });
-        updateProgress();
-      })();
-
-      /* -------- BACK TO TOP BUTTON -------- */
-      (function () {
-        const btn = document.getElementById('backToTop');
-        if (!btn) return;
-        window.addEventListener('scroll', () => {
-          btn.classList.toggle('visible', window.scrollY > 400);
-        }, { passive: true });
-        btn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      })();
-
-      /* -------- PIE: los botones flotantes se esconden en la franja final -------- */
-      /* En celular y tablet tapaban «Entrega y Reembolso», «Datos de la empresa» y «Configurar cookies».
-         Mientras se ve la franja final del pie, body lleva .pie-final-visible (el CSS los esconde bajo 1024 px). */
-      (function () {
-        const fin = document.querySelector('[data-pie-final]');
-        if (!fin || !('IntersectionObserver' in window)) return;
-        new IntersectionObserver((entradas) => {
-          document.body.classList.toggle('pie-final-visible', entradas[0].isIntersecting);
-        }).observe(fin);
-      })();
-
-      /* -------- STICKY CTA BAR -------- */
-      (function () {
-        const bar = document.getElementById('stickyCta');
-        const contactSection = document.getElementById('contacto');
-        if (!bar) return;
-
-        window.addEventListener('scroll', () => {
-          const scrollY = window.scrollY;
-          const contactTop = contactSection ? contactSection.getBoundingClientRect().top + scrollY - window.innerHeight : Infinity;
-          const show = scrollY > 600 && scrollY < contactTop;
-          bar.classList.toggle('visible', show);
-          document.body.classList.toggle('sticky-cta-on', show);
-          document.documentElement.style.setProperty('--sticky-h', bar.offsetHeight + 'px');
-
-        }, { passive: true });
-      })();
-
-      /* -------- MOTION: revelado al entrar en pantalla (una sola vez) -------- */
-      (function () {
-        const html = document.documentElement;
-        if (!html.classList.contains('motion') || !('IntersectionObserver' in window)) return;
-        // Elementos que aparecen; los hermanos se escalonan con --i (máx. 5 pasos de 90 ms)
-        const grupos = ['.titulo-seccion', '.pasos', '.sol-row', '.caso', '#disenos-muestra article', 'figure.border-t', '.camino', '.guia', '.tarjeta-auditoria', '#faq details']; 
-        const items = new Set();
-        grupos.forEach((sel) => document.querySelectorAll(sel).forEach((el) => items.add(el)));
-        const io = new IntersectionObserver((entradas) => {
-          entradas.forEach((en) => {
-            if (!en.isIntersecting) return;
-            en.target.classList.add('is-visible');
-            io.unobserve(en.target);
-          });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-        items.forEach((el) => {
-          if (!el.classList.contains('titulo-seccion') && !el.classList.contains('pasos')) {
-            el.classList.add('reveal');
-            const hermanos = el.parentElement ? [...el.parentElement.children].filter((h) => items.has(h)) : [];
-            el.style.setProperty('--i', Math.min(hermanos.indexOf(el), 5));
-          }
-          io.observe(el);
-        });
-        // Pasos del proceso: cada línea naranja con su propio retraso
-        document.querySelectorAll('.pasos li').forEach((li, i) => li.style.setProperty('--i', i));
-      })();
-
-      /* -------- MOTION: los mockups del hero siguen al puntero (solo mouse, movimiento sutil) -------- */
-      (function () {
-        const hero = document.getElementById('inicio');
-        const pantalla = hero && hero.querySelector('.hero-pantalla');
-        const movil = hero && hero.querySelector('.hero-movil');
-        if (!pantalla || !movil || !document.documentElement.classList.contains('motion') || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        let raf = 0;
-        hero.addEventListener('pointermove', (e) => {
-          if (raf) return;
-          raf = requestAnimationFrame(() => {
-            raf = 0;
-            const r = hero.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            pantalla.style.transform = `translate3d(${x * -8}px, ${y * -6}px, 0)`;
-            movil.style.transform = `translate3d(${x * 14}px, ${y * 10}px, 0)`;
-          });
-        });
-        hero.addEventListener('pointerleave', () => { pantalla.style.transform = ''; movil.style.transform = ''; });
-      })();
-
-      /* -------- SMOOTH SCROLL con offset para navbar sticky -------- */
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', function (e) {
-          const targetId = this.getAttribute('href');
-          if (targetId === '#' || targetId === '#main-content') return;
-          const target = document.querySelector(targetId);
-          if (!target) return;
-          e.preventDefault();
-          const navHeight = document.getElementById('mainNav')?.offsetHeight || 80;
-          const offset = navHeight + 24;
-          const top = target.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        });
-      });
-
-    });
-  </script>
-
-
-
-
+  {% include "partials/portada-js.njk" %}
   {% include "partials/pago-webpay-js.njk" %}
 </body>
 </html>

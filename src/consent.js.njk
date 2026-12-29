@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
   var GA_ID = '{{ empresa.gaId }}';
 {% raw %}  var STORAGE_KEY = 'dl_consent_v1';
   var root = document.documentElement;
-  var privacyHref = (location.pathname.indexOf('/blog/') !== -1 ? '../' : '') + 'privacidad.html';
+  var privacyHref = '/privacidad.html';  // desde la raíz: una página de error puede estar en cualquier dirección
 
   /* ---------- Almacenamiento de la decisión ---------- */
   function readConsent() {
@@ -90,40 +90,39 @@ eleventyExcludeFromCollections: true
   }
 
   /* ---------- Interfaz ---------- */
-  /* Colores: los tokens de partials/tema.css. El banner lleva la clase .bloque-negro, como el menú y el pie;
+  /* Colores: los tokens de partials/tema.css. El banner lleva la clase .bloque-negro, como el pie;
      cada var() trae un valor de respaldo por si alguna página no cargara tema.css. */
   var CSS = '' +
     '#dl-consent{position:fixed;left:10px;right:10px;bottom:10px;z-index:10000;' +
-    'background:var(--color-bg,#111);border:1px solid var(--color-border,#2e2e2e);border-radius:16px;color:var(--color-text-2,#d1d5db);' +
-    'font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;line-height:1.5;' +
-    'box-shadow:0 10px 30px -14px rgba(17,17,17,.45);padding:14px 16px;' +
+    'background:var(--color-bg,#12110a);border:1px solid var(--color-border,#45433a);border-radius:24px;color:var(--color-text-2,#cfcbc1);' +
+    'font-family:var(--letra,system-ui,sans-serif);font-size:13px;line-height:1.5;' +
+    'padding:16px 18px;' +
     'display:flex;flex-direction:column;gap:10px}' +
     '#dl-consent[hidden]{display:none}' +
     '#dl-consent .dlc-text{margin:0}' +
-    '#dl-consent h2{display:inline;margin:0 4px 0 0;font-size:inherit;font-weight:600;color:var(--color-text,#fff);letter-spacing:-.01em}' +
-    '#dl-consent p{display:inline;margin:0;color:var(--color-text-2,#d1d5db)}' +
-    '#dl-consent a{color:var(--color-text,#fff);text-decoration:underline;text-decoration-color:var(--color-accent,#e07a3a);text-decoration-thickness:2px;text-underline-offset:3px}' +
+    '#dl-consent h2{display:inline;margin:0 4px 0 0;font-size:inherit;font-weight:750;color:var(--color-text,#fff);letter-spacing:-.01em}' +
+    '#dl-consent p{display:inline;margin:0;color:var(--color-text-2,#cfcbc1)}' +
+    '#dl-consent a{color:var(--color-text,#fff);text-decoration:underline;text-decoration-color:var(--color-accent,#fc5f02);text-decoration-thickness:2px;text-underline-offset:3px}' +
     '#dl-consent .dlc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}' +
-    '#dl-consent button{font:inherit;font-weight:600;font-size:13px;cursor:pointer;border-radius:999px;padding:9px 16px;' +
-    'border:1.5px solid var(--color-border-strong,#444);background:transparent;color:var(--color-text,#fff);transition:background-color .2s,border-color .2s,color .2s}' +
+    '#dl-consent button{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border-radius:999px;padding:9px 16px;' +
+    'border:1.5px solid var(--color-border-strong,#5c594e);background:transparent;color:var(--color-text,#fff);transition:background-color .2s,border-color .2s,color .2s}' +
     '#dl-consent button:hover{border-color:var(--color-text,#fff)}' +
-    '#dl-consent button.dlc-primary{background:var(--color-accent,#e07a3a);border-color:var(--color-accent,#e07a3a);color:var(--color-on-accent,#111)}' +
-    '#dl-consent button.dlc-primary:hover{background:var(--color-accent-hover,#eb8a4f);border-color:var(--color-accent-hover,#eb8a4f)}' +
-    '#dl-consent button.dlc-link{background:none;border-color:transparent;color:var(--color-text-2,#d1d5db);text-decoration:underline;text-underline-offset:3px;padding:9px 6px}' +
+    '#dl-consent button.dlc-primary{background:var(--color-accent,#fc5f02);border-color:var(--color-accent,#fc5f02);color:var(--color-on-accent,#12110a)}' +
+    '#dl-consent button.dlc-primary:hover{background:var(--color-accent-hover,#ff7a2b);border-color:var(--color-accent-hover,#ff7a2b)}' +
+    '#dl-consent button.dlc-link{background:none;border-color:transparent;color:var(--color-text-2,#cfcbc1);text-decoration:underline;text-underline-offset:3px;padding:9px 6px}' +
     '#dl-consent button.dlc-link:hover{color:var(--color-text,#fff)}' +
     '#dl-consent [data-dlc="reject"],#dl-consent [data-dlc="accept"]{flex:1 1 auto}' +
-    '#dl-consent button:focus-visible,#dl-consent input:focus-visible{outline:2px solid var(--color-focus,#e07a3a);outline-offset:3px}' +
-    '#dl-consent .dlc-prefs{border-top:1px solid var(--color-border,#2e2e2e);padding-top:4px}' +
-    '#dl-consent .dlc-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-border,#2e2e2e)}' +
+    '#dl-consent button:focus-visible,#dl-consent input:focus-visible{outline:2px solid var(--color-focus,#fff);outline-offset:3px}' +
+    '#dl-consent .dlc-prefs{border-top:1px solid var(--color-border,#45433a);padding-top:4px}' +
+    '#dl-consent .dlc-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-border,#45433a)}' +
     '#dl-consent .dlc-row:last-child{border-bottom:0}' +
-    '#dl-consent .dlc-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--color-accent,#e07a3a);flex-shrink:0}' +
-    '#dl-consent .dlc-row strong{color:var(--color-text,#fff);font-weight:600;display:block}' +
-    '#dl-consent .dlc-row span{color:var(--color-text-3,#9ca3af);font-size:13px}' +
-    /* Mientras el banner está abierto, los botones flotantes no se le montan encima. */
-    'html.dl-consent-open #waFloat,html.dl-consent-open #backToTop,html.dl-consent-open #stickyCta{visibility:hidden}' +
+    '#dl-consent .dlc-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--color-accent,#fc5f02);flex-shrink:0}' +
+    '#dl-consent .dlc-row strong{color:var(--color-text,#fff);font-weight:700;display:block}' +
+    '#dl-consent .dlc-row span{color:var(--color-text-3,#a19d93);font-size:13px}' +
+    /* Mientras el banner está abierto, el WhatsApp flotante de la portada no se le monta encima. */
+    'html.dl-consent-open #waFloat{visibility:hidden}' +
     '@media (min-width:768px){' +
       'html.dl-consent-open #waFloat{visibility:visible;bottom:84px}' +
-      'html.dl-consent-open #backToTop{visibility:visible;bottom:146px}' +
       '#dl-consent{left:16px;right:16px;bottom:12px;flex-direction:row;align-items:center;gap:20px;padding:8px 10px 8px 22px;font-size:13.5px}' +
       '#dl-consent button{padding:8px 16px}' +
       '#dl-consent .dlc-text{flex:1 1 auto;min-width:0}' +

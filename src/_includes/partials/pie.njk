@@ -1,0 +1,57 @@
+{#- El pie del sitio, el mismo en todas las páginas. Uso:  {% include "partials/pie.njk" %}
+    Los datos salen de src/_data/empresa.json y los títulos de las guías, de src/_data/articulos.json.
+    No lleva id: los clics de aquí se miden con location «unknown» o «footer», y así se distinguen de los de la página.
+    Rutas absolutas, porque la 404 se muestra en cualquier dirección. Los estilos están en partials/pie.css. -#}
+{%- set enPortada = page.url == "/" -%}
+{%- set aPortada = "" if enPortada else "/" -%}
+<footer class="pie bloque-negro">
+    <div class="pie-w">
+      <div class="pie-m">
+        <a class="logo" href="{{ '#inicio' if enPortada else '/' }}" aria-label="Digitaliza Lab, inicio">{% include "partials/logo.njk" %}</a>
+        <p><span>{{ empresa.direccion }},</span> <span>{{ empresa.comuna }}, {{ empresa.ciudad }}</span></p>
+        <p><a href="mailto:{{ empresa.email }}" class="js-email">{{ empresa.email }}</a><br><a href="https://wa.me/{{ empresa.whatsapp }}" class="js-wa-link" data-source="footer_link" data-message="Hola Digitaliza Lab, tengo una consulta.">{{ empresa.whatsappVisible }}</a></p>
+        <p>{{ empresa.horario }}</p>
+      </div>
+      <div class="pie-c">
+        <h2>Servicios</h2>
+        <ul>
+          <li><a href="{{ aPortada }}#servicios">Sitio Web Informativo</a></li>
+          <li><a href="{{ aPortada }}#soluciones">E-commerce y automatización</a></li>
+          <li><a href="{{ aPortada }}#a-medida">Proyectos a medida</a></li>
+          <li><a href="/auditoria-web.html">Auditoría Web Integral</a></li>
+          <li><a href="/sercotec">Pack Web Sercotec</a></li>
+          <li><a href="/pagina-web-psicologos.html">Página web para psicólogos</a></li>
+        </ul>
+      </div>
+      <div class="pie-c">
+        <h2>Digitaliza Lab</h2>
+        <ul>
+          <li><a href="{{ aPortada }}#portafolio">Proyectos</a></li>
+          <li><a href="/portafolio">Portafolio completo</a></li>
+          <li><a href="{{ aPortada }}#proceso">Cómo trabajamos</a></li>
+          <li><a href="{{ aPortada }}#faq">Preguntas frecuentes</a></li>
+          <li class="pie-cel"><a href="/blog.html">Guías</a></li>
+          <li><a href="{{ empresa.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="{{ empresa.facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="pie-c pie-g">
+        <h2>Guías para decidir mejor</h2>
+        <ul>
+          {%- for g in ["diseno-web-chile", "agencia-digital-santiago", "seo-local-chile"] %}
+          <li><a href="/blog/{{ g }}.html">{{ articulos[g] }}</a></li>
+          {%- endfor %}
+          <li><a href="/blog.html">Ver todas las guías</a></li>
+        </ul>
+      </div>
+      <p class="pie-dominio" aria-hidden="true">digitalizalab.cl</p>
+      <div class="pie-legal">
+        <p>© {{ anio }} {{ empresa.razonSocial }}, <span>RUT {{ empresa.rut }}</span>. Hecho en Chile.</p>
+        <a href="/terminos.html">Términos</a>
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/entrega-y-reembolso.html">Entrega y Reembolso</a>
+        <a href="/datos-empresa.html">Datos de la empresa</a>
+        <button type="button" data-cookie-settings>Configurar cookies</button>
+      </div>
+    </div>
+  </footer>

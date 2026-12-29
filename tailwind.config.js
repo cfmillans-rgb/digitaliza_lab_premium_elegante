@@ -22,9 +22,7 @@ module.exports = {
     extend: {
       colors: colores,
       fontFamily: {
-        display: ['Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: 'var(--letra)', // definida en src/_includes/partials/tema.css
       },
     },
   },

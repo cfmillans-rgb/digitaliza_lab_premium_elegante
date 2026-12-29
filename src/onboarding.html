@@ -19,36 +19,33 @@ formulario: "https://docs.google.com/forms/d/e/1FAIpQLSd-KCzUZgtKYoNN17NLSUu4Vlx
   <meta property="og:url" content="https://digitalizalab.cl/onboarding">
   <meta property="og:title" content="Formulario de inicio de tu sitio web">
   <meta property="og:description" content="Respóndelo para que empecemos a diseñar tu Sitio Web Informativo.">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Digitaliza Lab — Agencia digital de diseño web en Chile">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {% include "partials/icono.njk" %}
   <script>location.replace({{ formulario | dump | safe }});</script>
   <meta http-equiv="refresh" content="0; url={{ formulario }}">
-  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/fuentes.njk" %}
   <style>
 {% include "partials/tema.css" %}
   </style>
   <style>
-    html, body { margin: 0; background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    main { max-width: 36rem; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
-    .logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-bottom: 3.5rem; }
-    .logo span { font-size: 1.1rem; font-weight: 500; color: var(--color-text); white-space: nowrap; }
-    .logo em { color: var(--color-accent); font-weight: 500; }
-    .kicker { font-size: 0.95rem; font-weight: 600; color: var(--color-text-2); margin: 0 0 1rem; }
-    h1 { font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; color: var(--color-text); margin: 0 0 1rem; }
+    html, body { margin: 0; background: var(--color-bg); color: var(--color-text-2); font-family: var(--letra); -webkit-font-smoothing: antialiased; }
+    main { max-width: 36rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .logo { margin-bottom: 3.5rem; }
+    .kicker { font-size: 0.95rem; font-weight: 700; color: var(--color-text-2); margin: 0 0 1rem; }
+    h1 { font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; color: var(--color-text); margin: 0 0 1rem; }
     p { font-size: 1.05rem; line-height: 1.7; color: var(--color-text-2); margin: 0 0 2rem; }
     .nota { font-size: 0.9rem; margin: 2rem 0 0; }
-    .nota a { color: var(--color-text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .nota a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
     <a href="/" class="logo">
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/><text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text><circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/></svg>
-      <span>Digitaliza<em> Lab</em></span>
+      {% include "partials/logo.njk" %}
     </a>
     <p class="kicker">Sitio Web Informativo</p>
     <h1>Te llevamos al formulario de inicio</h1>

@@ -13,7 +13,6 @@
   <meta name="description" content="Guías prácticas con fuentes citadas sobre diseño web, landing pages, SEO local y seguridad para negocios en Chile. Recursos de Digitaliza Lab.">
   <meta name="author" content="Digitaliza Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#111111">
 
   <!-- ================== OPEN GRAPH ================== -->
   <meta property="og:type" content="blog">
@@ -21,7 +20,7 @@
   <meta property="og:title" content="Blog de Diseño Web y SEO Local | Digitaliza Lab">
   <meta property="og:description" content="Guías sobre diseño web en Chile, landing pages y SEO local.">
   <meta property="og:url" content="https://digitalizalab.cl/blog.html">
-  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta property="og:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_CL">
@@ -30,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blog de Diseño Web y SEO Local | Digitaliza Lab">
   <meta name="twitter:description" content="Guías sobre diseño web en Chile, landing pages y SEO local.">
-  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=2">
+  <meta name="twitter:image" content="https://digitalizalab.cl/assets/img/og-image.png?v=3">
   <meta name="twitter:image:alt" content="Digitaliza Lab — Blog de diseño web y SEO">
 
   <!-- ================== SCHEMA.ORG JSON-LD ================== -->
@@ -89,8 +88,8 @@
   </script>
 
   <link rel="canonical" href="https://digitalizalab.cl/blog.html">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/icono.njk" %}
+  {% include "partials/fuentes.njk" %}
   <style>
 {% include "partials/tema.css" %}
   </style>
@@ -100,87 +99,30 @@
   <style>
     /* Estilos propios del índice del blog (los colores están en partials/tema.css) */
     body { -webkit-font-smoothing: antialiased; }
-    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: 'Inter', system-ui, sans-serif; }
-    /* Menú del celular abierto: la cápsula pasa a panel redondeado parejo. La clase la pone el script «Menú». */
-    @media (max-width: 1023px) { #mainNav.menu-abierto { border-radius: 1.75rem; } }
+    html, body { background: var(--color-bg); color: var(--color-text-2); font-family: var(--letra); }
     /* Tarjetas de guías */
-    .seo-kw-badge { font-size: 0.8125rem; font-weight: 600; color: var(--color-text-2); margin-bottom: 0.75rem; }
+    .seo-kw-badge { font-size: 0.8125rem; font-weight: 700; color: var(--color-text-2); margin-bottom: 0.75rem; }
     .seo-kw-badge::first-letter { text-transform: uppercase; }
-    .seo-guide-h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-text); margin: 0 0 0.5rem; }
+    .seo-guide-h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; color: var(--color-text); margin: 0 0 0.5rem; }
     .seo-guide-h3 em { font-style: normal; }
   </style>
 </head>
 
 <body class="bg-page text-fg-2 font-sans antialiased">
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[9999] bg-brand text-on-brand font-semibold px-4 py-2 rounded-md">Saltar al contenido principal</a>
-
-
-    <!-- ============================================
-       NAVBAR
-  ============================================ -->
-  <header role="banner">
-  <nav id="mainNav" class="bloque-negro fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl rounded-full border border-line shadow-[0_10px_30px_-14px_rgba(17,17,17,0.45)]">
-    <div class="px-5 py-3 flex items-center justify-between gap-4">
-
-      <a href="/" class="flex items-center gap-2.5 group">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/>
-          <text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text>
-          <circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/>
-        </svg>
-        <span class="font-display text-lg font-medium tracking-tight whitespace-nowrap text-fg">
-          Digitaliza<span class="text-brand font-medium italic"> Lab</span>
-        </span>
-      </a>
-
-      <!-- Desktop links -->
-      <ul class="hidden lg:flex items-center gap-1 text-[13.5px] font-medium">
-        <li><a class="relative px-3 py-2 text-fg-2 hover:text-fg transition-colors group" href="/">Inicio<span class="absolute inset-x-0 bottom-0 h-[2px] bg-brand scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
-        <li><a class="relative px-3 py-2 text-fg-2 hover:text-fg transition-colors group" href="/#soluciones">Soluciones<span class="absolute inset-x-0 bottom-0 h-[2px] bg-brand scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
-        <li><a class="relative px-3 py-2 text-fg-2 hover:text-fg transition-colors group" href="/#portafolio">Proyectos<span class="absolute inset-x-0 bottom-0 h-[2px] bg-brand scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
-        <li><a class="relative px-3 py-2 text-fg-2 hover:text-fg transition-colors group" href="/auditoria-web.html">Auditoría Web<span class="absolute inset-x-0 bottom-0 h-[2px] bg-brand scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
-        <li><a class="relative px-3 py-2 text-fg" href="/blog.html" aria-current="page">Recursos<span class="absolute inset-x-0 bottom-0 h-[2px] bg-brand"></span></a></li>
-        <li><a class="relative px-3 py-2 text-fg-2 hover:text-fg transition-colors group" href="/#contacto">Contacto<span class="absolute inset-x-0 bottom-0 h-[2px] bg-brand scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span></a></li>
-      </ul>
-
-      <div class="flex items-center gap-3">
-        <a href="/#contacto" class="btn-interactive btn-primary btn-sm hidden sm:inline-flex js-cta-track" data-cta="nav_primary">
-          Cuéntanos tu proyecto
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <button id="menuToggle" class="lg:hidden w-12 h-12 grid place-items-center rounded-full border border-line text-fg hover:bg-surface-2 transition-colors" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div id="mobileMenu" class="lg:hidden hidden border-t border-line rounded-b-[2rem] overflow-hidden mt-1">
-      <ul class="px-4 py-4 flex flex-col gap-1 text-base font-medium">
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/">Inicio</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/#soluciones">Soluciones</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/#portafolio">Proyectos</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/auditoria-web.html">Auditoría Web</a></li>
-        <li><a class="block px-4 py-3 text-fg font-semibold rounded-xl bg-surface-2" href="/blog.html" aria-current="page">Recursos</a></li>
-        <li><a class="block px-4 py-3 text-fg-2 hover:text-fg rounded-xl hover:bg-surface-2 transition-colors" href="/#contacto">Contacto</a></li>
-        <li class="mt-2 pt-3 border-t border-line"><a href="/#contacto" class="btn-primary w-full js-cta-track" data-cta="mobile_menu">Cuéntanos tu proyecto</a></li>
-      </ul>
-    </div>
-  </nav>
-  </header>
+  {% include "partials/barra.njk" %}
 
   <main id="main-content" role="main">
 
 
   <!-- BLOG HERO -->
-  <header class="relative bg-page pt-36 pb-20 border-b border-line">
+  <header class="relative bg-page pt-14 pb-20 border-b border-line">
     <div class="max-w-3xl mx-auto px-6 relative">
-      <a href="/" class="inline-flex items-center gap-2 py-1 text-sm font-semibold text-fg-2 hover:text-fg mb-9 transition-colors group">
+      <a href="/" class="inline-flex items-center gap-2 py-1 text-sm font-bold text-fg-2 hover:text-fg mb-9 transition-colors group">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-x-1 transition-transform"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
         Inicio Digitaliza Lab
       </a>
-      <span class="block text-[15px] font-semibold text-fg-2 mb-3">Guías Digitaliza Lab</span>
-      <h1 class="font-display text-[2.25rem] sm:text-[3.5rem] font-semibold leading-[1.05] tracking-[-0.03em] text-fg mb-6">
+      <span class="block text-[15px] font-bold text-fg-2 mb-3">Guías Digitaliza Lab</span>
+      <h1 class="text-[2.25rem] sm:text-[3.5rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-fg mb-6">
         Recursos para<br>crecer online en Chile
       </h1>
       <p class="text-fg-2 text-lg leading-relaxed max-w-xl">
@@ -195,8 +137,8 @@
 
     <!-- Header -->
     <div class="text-center mb-16">
-      <span class="inline-block text-[15px] font-semibold text-fg-2 mb-3">Guías Digitaliza Lab</span>
-      <h2 class="font-display text-[1.875rem] sm:text-[2.625rem] font-semibold leading-[1.1] tracking-[-0.028em] text-fg">
+      <span class="inline-block text-[15px] font-bold text-fg-2 mb-3">Guías Digitaliza Lab</span>
+      <h2 class="text-[1.875rem] sm:text-[2.625rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-fg">
         Recursos para hacer crecer tu presencia online
       </h2>
       <p class="mt-5 text-fg-2 max-w-xl mx-auto text-base leading-relaxed">
@@ -211,56 +153,56 @@
         <div class="seo-kw-badge">diseño web chile</div>
         <h3 class="seo-guide-h3">Diseño Web en Chile: lo que <em>realmente importa</em> en 2026</h3>
         <p class="text-sm text-fg-2 mt-2">Velocidad móvil, SEO local y redacción en español chileno para convertir.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/landing-page-chile.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">landing page chile</div>
         <h3 class="seo-guide-h3">Landing Page en Chile: anatomía de <em>una página que convierte</em></h3>
         <p class="text-sm text-fg-2 mt-2">Los siete bloques de una landing que convierte y cómo prepararla para Google Ads y Meta Ads.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/agencia-digital-santiago.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">agencia digital santiago</div>
         <h3 class="seo-guide-h3">Agencia Digital en Santiago: <em>qué preguntar antes de contratar</em></h3>
         <p class="text-sm text-fg-2 mt-2">Las preguntas que conviene hacer antes de pagar, y cómo reconocer una buena respuesta.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/webs-abogados-medicos.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">diseño web abogados · diseño web médicos</div>
         <h3 class="seo-guide-h3">Webs para abogados y médicos: <em>confianza sin romper las reglas</em></h3>
         <p class="text-sm text-fg-2 mt-2">Cómo generar confianza profesional desde el primer clic.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/seo-local-chile.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">seo local chile</div>
         <h3 class="seo-guide-h3">SEO Local en Chile: <em>aparecer primero cuando más importa</em></h3>
         <p class="text-sm text-fg-2 mt-2">Perfil de Empresa, reseñas y sitio web: cómo aparecer en el mapa de Google en tu zona.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/ciberseguridad-pymes.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">seguridad web chile</div>
         <h3 class="seo-guide-h3">Ciberseguridad para pymes: <em>protege los datos de tus clientes</em></h3>
         <p class="text-sm text-fg-2 mt-2">Verificación en dos pasos, correo protegido, respaldos y lo que exige la ley en Chile.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/certificado-ssl.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">certificado ssl · https</div>
         <h3 class="seo-guide-h3">SSL y HTTPS en 2026: <em>por qué ya no son opcionales</em></h3>
         <p class="text-sm text-fg-2 mt-2">Los nuevos avisos de Chrome, certificados que duran menos y cómo revisar tu sitio.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
       <a href="blog/prevencion-ddos.html" class="bg-surface border border-line rounded-2xl p-6 hover:border-fg transition-colors group block">
         <div class="seo-kw-badge">prevención de hackeo · ddos</div>
         <h3 class="seo-guide-h3">Ataques DDoS y bots: <em>cómo prevenir caídas de tu sitio</em></h3>
         <p class="text-sm text-fg-2 mt-2">Qué son, qué dicen las cifras de 2026 y qué medidas los frenan.</p>
-        <span class="inline-flex items-center gap-1 text-sm font-semibold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
+        <span class="inline-flex items-center gap-1 text-sm font-bold text-fg underline decoration-brand decoration-2 underline-offset-4 mt-4">Leer guía →</span>
       </a>
 
     </div>
@@ -271,105 +213,17 @@
   <!-- CTA FINAL: compra directa (precio fijo, a #servicios) o venta consultiva (a #contacto) -->
   <section class="bg-page border-t border-line py-24">
     <div class="max-w-3xl mx-auto px-6 text-center">
-      <h2 class="font-display text-[1.875rem] sm:text-[2.625rem] font-semibold leading-[1.1] tracking-[-0.028em] text-fg mb-5">¿Listo para el siguiente paso?</h2>
+      <h2 class="text-[1.875rem] sm:text-[2.625rem] font-extrabold leading-[1.1] tracking-[-0.04em] text-fg mb-5">¿Listo para el siguiente paso?</h2>
       <p class="text-fg-2 mb-10 max-w-lg mx-auto text-lg">Contrata tu Sitio Web Informativo con precio fijo, revisa tu sitio actual con una auditoría o cuéntanos tu proyecto a medida.</p>
-      <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <a href="/#servicios" class="btn-primary px-8 text-base">Ver Sitio Web Informativo</a>
-        <a href="/auditoria-web.html" class="btn-secondary px-8 text-base">Ver Auditoría Web</a>
-        <a href="/#contacto" class="btn-secondary px-8 text-base">Cuéntanos tu proyecto</a>
+      <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-3">
+        <a href="/#servicios" class="btn-primary px-7 text-base">Ver Sitio Web Informativo</a>
+        <a href="/auditoria-web.html" class="btn-secondary px-7 text-base">Ver Auditoría Web</a>
+        <a href="/#contacto" class="btn-secondary px-7 text-base">Cuéntanos tu proyecto</a>
       </div>
     </div>
   </section>
   </main>
 
-  <!-- ============================================
-         FOOTER
-  ============================================ -->
-
-  <footer role="contentinfo" class="bloque-negro relative pt-16 pb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid md:grid-cols-12 gap-8 mb-12">
-
-        <div class="md:col-span-5">
-          <a href="/" class="inline-flex items-center gap-2.5 mb-4 group">
-            <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
-              <rect x="1" y="1" width="30" height="30" rx="8" stroke="rgba(255,138,66,0.7)" stroke-width="1.5" fill="rgba(255,138,66,0.08)"/>
-              <text x="16" y="21.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#ff8a42" letter-spacing="-0.5">DL</text>
-              <circle cx="26" cy="7" r="2.5" fill="#ff8a42" opacity="0.9"/>
-            </svg>
-            <span class="font-display text-xl text-fg">Digitaliza<span class="text-brand italic font-medium"> Lab</span></span>
-          </a>
-          <p class="text-sm text-fg-2 max-w-sm mb-5">Diseño y desarrollo web en Chile: sitios web, tiendas online, automatizaciones y desarrollo a medida.</p>
-          <div class="flex gap-2">
-            <a href="https://www.instagram.com/digitaliza.lab/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-fg transition-colors">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61577511797419" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-fg transition-colors">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-            <a href="mailto:{{ empresa.email }}" aria-label="Correo" class="w-10 h-10 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-fg transition-colors">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-            <a href="https://wa.me/{{ empresa.whatsapp }}" data-source="footer_social" class="js-wa-link w-10 h-10 rounded-lg border border-line grid place-items-center text-fg-2 hover:text-fg hover:border-fg transition-colors" aria-label="WhatsApp"
-               data-message="Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="md:col-span-3">
-          <h3 class="text-sm font-semibold text-fg mb-4">Secciones</h3>
-          <ul class="space-y-1 text-sm">
-            <li><a href="/#soluciones" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Soluciones</a></li>
-            <li><a href="/#servicios" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Sitio Web Informativo</a></li>
-            <li><a href="/#portafolio" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Proyectos</a></li>
-            <li><a href="/auditoria-web.html" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Auditoría Web Integral</a></li>
-            <li><a href="/sercotec" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Pack Web Sercotec</a></li>
-            <li><a href="/#faq" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">Preguntas frecuentes</a></li>
-          </ul>
-        </div>
-
-        <div class="md:col-span-4">
-          <h3 class="text-sm font-semibold text-fg mb-4">Contacto</h3>
-          <ul class="space-y-1 text-sm">
-            <li><a href="mailto:{{ empresa.email }}" class="inline-block py-1 text-fg-2 hover:text-fg transition-colors">{{ empresa.email }}</a></li>
-            <li><a href="https://wa.me/{{ empresa.whatsapp }}" data-source="footer_link" class="js-wa-link inline-block py-1 text-fg-2 hover:text-fg transition-colors" data-message="Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.">{{ empresa.whatsappVisible }}</a></li>
-            <li><span class="text-fg-2">Santiago, Chile</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Bottom bar -->
-      <div class="pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-fg-3">
-        <span>© {{ anio }} Digitaliza Lab SpA · <span style="white-space: nowrap;">RUT {{ empresa.rut }}</span></span>
-        <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
-          <a href="terminos.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Términos</a>
-          <a href="privacidad.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Privacidad</a>
-          <a href="entrega-y-reembolso.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Entrega y Reembolso</a>
-          <a href="datos-empresa.html" class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Datos de la empresa</a>
-          <button type="button" data-cookie-settings class="inline-block py-1 text-fg-3 hover:text-fg transition-colors">Configurar cookies</button>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-
-
-      // Mobile Menu
-      const menuToggle = document.getElementById('menuToggle');
-      const mobileMenu = document.getElementById('mobileMenu');
-      if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', () => {
-          const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-          menuToggle.setAttribute('aria-expanded', !isExpanded);
-          mobileMenu.classList.toggle('hidden');
-          document.getElementById('mainNav')?.classList.toggle('menu-abierto', !isExpanded);
-        });
-      }
-
-    });
-  </script>
+  {% include "partials/pie.njk" %}
 </body>
 </html>

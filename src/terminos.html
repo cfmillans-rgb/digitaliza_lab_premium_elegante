@@ -10,8 +10,8 @@
   <title>Términos y Condiciones | Digitaliza Lab</title>
   <meta name="description" content="Términos y condiciones de servicio aplicables a la contratación de desarrollo de sitios web con Digitaliza Lab SpA.">
   <meta name="robots" content="noindex, follow">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  {% set fuentes = "inter" %}{% include "partials/fuentes.njk" %}
+  {% include "partials/icono.njk" %}
+  {% include "partials/fuentes.njk" %}
   <style>
 {% include "partials/tema.css" %}
   </style>
@@ -21,10 +21,9 @@
   </style>
 </head>
 <body>
-  <!-- NAV -->
-  {% include "partials/nav-legal.njk" %}
+  {% include "partials/barra.njk" %}
 
-  <main class="legal-main">
+  <main class="legal-main" id="main-content">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb">
       <ol class="migas">
@@ -257,8 +256,7 @@
     </article>
   </main>
 
-  <!-- FOOTER -->
-  {% include "partials/footer-legal.njk" %}
+  {% include "partials/pie.njk" %}
 
 </body>
 </html>
