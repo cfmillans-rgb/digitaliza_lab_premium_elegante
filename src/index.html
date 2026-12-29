@@ -280,7 +280,7 @@
       <div class="ancho">
         <div class="inicio-t">
           <p class="entrada">Diseño y desarrollo web para negocios en Chile. Tu sitio con textos, dominio, hosting y correo, listo en 72 horas hábiles*.</p>
-          <p class="inicio-p"><strong>{{ precios.landing | clp }}</strong> +&nbsp;IVA<small>Total {{ precios.landing | conIva | clp }} con IVA. Pago único.</small></p>
+          <p class="inicio-p"><strong>{{ precios.landing | clp }}</strong> +&nbsp;IVA <small>Total {{ precios.landing | conIva | clp }} con IVA. Pago único.</small></p>
           <p class="fila">
             <a href="#servicios" class="btn-primary js-cta-track" data-cta="hero_producto">Quiero mi web</a>
             <a href="#portafolio" class="btn-secondary js-cta-track" data-cta="hero_proyectos">Ver proyectos</a>
@@ -404,7 +404,7 @@
         <div class="renovacion" data-abierto="no">
           <h3>Renovación anual</h3>
           <p class="renovacion-p">Desde el segundo año: dominio, hosting, revisión del funcionamiento y publicación sin interrupciones.</p>
-          <p class="renovacion-n"><b>{{ precios.renovacion | clp }} + IVA al año</b>Total {{ precios.renovacion | conIva | clp }} con IVA</p>
+          <p class="renovacion-n"><b>{{ precios.renovacion | clp }} + IVA al año</b> Total {{ precios.renovacion | conIva | clp }} con IVA</p>
           <button type="button" class="btn-secondary" aria-expanded="false" aria-controls="renovacion-pago">Pagar mi renovación</button>
           <div id="renovacion-pago">
             {% set pago = { clave: "renovacion", nombre: "Renovación Anual", clasePrincipal: "btn-primary", claseSecundaria: "btn-secondary", nota: "Después del pago te escribimos para coordinar." } %}
@@ -437,7 +437,7 @@
       </div>
       {%- for l in lineas %}
       <details class="linea">
-        <summary><h3>{{ l.nombre }}</h3><span class="linea-p">{{ l.texto }}</span>{{ ico("mas", "mas") }}</summary>
+        <summary><h3>{{ l.nombre }}</h3> <span class="linea-p">{{ l.texto }}</span>{{ ico("mas", "mas") }}</summary>
         <div class="linea-t">
           <p>{{ l.detalle }}</p>
           <a href="#formulario" class="enlace js-cta-track" data-cta="{{ l.cta }}">{{ l.boton }}</a>
@@ -474,7 +474,7 @@
     </div>
     <ul class="muestras-l">
       {%- for m in muestras %}
-      <li><a href="{{ m.url }}" target="_blank" rel="noopener noreferrer"><span class="cel"><img src="/assets/img/{{ m.img }}" alt="Diseño de muestra para {{ m.rubro | lower }}, en celular" width="485" height="992" loading="lazy"></span><b>{{ m.nombre }}</b>{{ m.rubro }}<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="{{ m.url }}" target="_blank" rel="noopener noreferrer"><span class="cel"><img src="/assets/img/{{ m.img }}" alt="Diseño de muestra para {{ m.rubro | lower }}, en celular" width="485" height="992" loading="lazy"></span><b>{{ m.nombre }}</b> {{ m.rubro }}<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
       {%- endfor %}
     </ul>
   </section>
@@ -525,13 +525,13 @@
       <div class="cuadro">
         <h2>¿Ya tienes sitio web?</h2>
         <p>La Auditoría Web Integral lo revisa con 40 criterios en 8 áreas. En 5 días hábiles recibes un informe en PDF con puntaje, hasta 15 hallazgos y un plan de acción.</p>
-        <p class="cuadro-n"><b>{{ precios.auditoria | clp }} + IVA</b>Total {{ precios.auditoria | conIva | clp }} con IVA</p>
+        <p class="cuadro-n"><b>{{ precios.auditoria | clp }} + IVA</b> Total {{ precios.auditoria | conIva | clp }} con IVA</p>
         <a href="/auditoria-web.html" class="btn-primary js-cta-track" data-cta="home_auditoria">Ver la Auditoría Web</a>
       </div>
       <div class="cuadro">
         <h2>¿Te adjudicaste un fondo Sercotec?</h2>
         <p>Pack Web Sercotec: tu sitio, con cotización formal en 24 horas hábiles y documentos para tu rendición. Somos un proveedor independiente: no formamos parte de Sercotec ni de los Agentes Operadores.</p>
-        <p class="cuadro-n"><b>{{ precios.sercotec | clp }} + IVA</b>Total {{ precios.sercotec | conIva | clp }} con IVA</p>
+        <p class="cuadro-n"><b>{{ precios.sercotec | clp }} + IVA</b> Total {{ precios.sercotec | conIva | clp }} con IVA</p>
         <a href="/sercotec" class="btn-primary js-cta-track" data-cta="home_pack_sercotec">Ver Pack Web Sercotec</a>
       </div>
     </div>
@@ -554,12 +554,12 @@
       <h2 id="testimonios-title">Lo que dicen nuestros clientes</h2>
       <div class="voces-q" aria-live="polite">
         {%- for v in voces %}
-        <figure class="voz"><blockquote>{{ v.texto }}</blockquote><figcaption><b>{{ v.nombre }}</b>{{ v.rubro }}</figcaption></figure>
+        <figure class="voz"><blockquote>{{ v.texto }}</blockquote><figcaption><b>{{ v.nombre }}</b> {{ v.rubro }}</figcaption></figure>
         {%- endfor %}
       </div>
       <div class="voces-n" role="group" aria-label="Elige un testimonio">
         {%- for v in voces %}
-        <button type="button" data-voz="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><b>{{ v.nombre }}</b>{{ v.rubro }}</button>
+        <button type="button" data-voz="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><b>{{ v.nombre }}</b> {{ v.rubro }}</button>
         {%- endfor %}
       </div>
       <div class="marcas">
@@ -668,140 +668,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
   </a>
 
-  <script>
-    /* Medición (GA4, solo con consentimiento), WhatsApp y formulario de la portada */
-    document.addEventListener('DOMContentLoaded', function () {
-      'use strict';
-
-      const WA_NUMBER  = '{{ empresa.whatsapp }}';
-      const WA_DEFAULT = 'Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.';
-      const EMAIL      = '{{ empresa.email }}';
-
-      /* -------- GA4 helper (seguro si gtag no cargó) -------- */
-      function track(eventName, params) {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', eventName, params || {});
-        }
-      }
-
-      /* -------- WhatsApp links + tracking -------- */
-      document.querySelectorAll('.js-wa-link').forEach((el) => {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          const msg = encodeURIComponent(this.dataset.message || WA_DEFAULT);
-          track('click_whatsapp', {
-            source: this.dataset.source || 'generic',
-            location: this.closest('[id]')?.id || 'unknown',
-          });
-          window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
-        });
-      });
-
-      /* -------- CTA tracking (botones con clase js-cta-track) -------- */
-      document.querySelectorAll('.js-cta-track').forEach((el) => {
-        el.addEventListener('click', function () {
-          track('click_cta', {
-            cta_id: this.dataset.cta || 'unknown',
-            cta_text: (this.textContent || '').trim().slice(0, 60),
-          });
-        });
-      });
-
-      /* -------- Correo y asesoría (eventos de GA4; gtag solo existe con consentimiento) -------- */
-      document.querySelectorAll('.js-email').forEach((el) => {
-        el.addEventListener('click', function () { track('click_email', { location: this.closest('[id]')?.id || 'footer' }); });
-      });
-      document.querySelectorAll('.js-asesoria').forEach((el) => {
-        // Mide el clic hacia la agenda de Google Calendar; la reserva se confirma allá, no aquí.
-        el.addEventListener('click', function () { track('book_consultation', { cta_id: this.dataset.cta || 'unknown' }); });
-      });
-
-      /* -------- Form -------- */
-      const form = document.getElementById('whatsappForm');
-      const feedback = document.getElementById('formFeedback');
-
-      // Cierre del mensaje según desde dónde llegó la persona al formulario: los botones de cotizar
-      // (soluciones, bloque #a-medida y «Solicitar cotización») marcan el mensaje como proyecto a medida.
-      const CTA_A_MEDIDA = ['a_medida_formulario', 'soluciones_web_medida', 'soluciones_ecommerce', 'soluciones_automatizacion', 'soluciones_desarrollo', 'cierre_cotizar'];
-      let motivoContacto = 'general';
-      document.querySelectorAll('a[href="#contacto"], a[href="#formulario"]').forEach(function (a) {
-        a.addEventListener('click', function () {
-          motivoContacto = CTA_A_MEDIDA.indexOf(a.getAttribute('data-cta')) !== -1 ? 'a_medida' : 'general';
-        });
-      });
-
-      // Respaldos que se muestran siempre al enviar: el navegador no avisa si WhatsApp se abrió.
-      function mostrarRespaldos(texto) {
-        if (!feedback) return;
-        const clases = 'btn-secondary btn-sm';
-        const wa = document.createElement('a');
-        wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(texto);
-        wa.target = '_blank';
-        wa.rel = 'noopener noreferrer';
-        wa.className = clases;
-        wa.textContent = 'Abrir WhatsApp';
-        wa.addEventListener('click', function () { track('form_whatsapp_fallback', { method: 'whatsapp_link', motivo: motivoContacto }); });
-        const correo = document.createElement('a');
-        correo.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Consulta desde el sitio web') + '&body=' + encodeURIComponent(texto);
-        correo.className = clases;
-        correo.textContent = 'Enviar por correo';
-        correo.addEventListener('click', function () { track('form_email_fallback', { method: 'email', motivo: motivoContacto }); });
-        const botones = document.createElement('div');
-        botones.className = 'fila';
-        botones.append(wa, correo);
-        const linea = document.createElement('p');
-        linea.textContent = 'Abrimos WhatsApp con tu mensaje. ¿No se abrió? Envíalo desde aquí:';
-        feedback.replaceChildren(linea, botones);
-      }
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const nombre   = (document.getElementById('nombreCliente')?.value   || '').trim();
-          const rubro    = (document.getElementById('rubroCliente')?.value    || '').trim();
-          const contacto = (document.getElementById('contactoCliente')?.value || '').trim();
-          const mensaje  = (document.getElementById('mensajeCliente')?.value  || '').trim();
-          const tipo     = (document.getElementById('tipoProyecto')?.value    || '').trim();
-
-          // Campos obligatorios: se marcan con aria-invalid y el foco va al primero que falta
-          const faltan = [['nombreCliente', nombre], ['contactoCliente', contacto]].filter(([, v]) => !v).map(([id]) => document.getElementById(id));
-          [document.getElementById('nombreCliente'), document.getElementById('contactoCliente')].forEach((c) => c && c.removeAttribute('aria-invalid'));
-          if (faltan.length) {
-            faltan.forEach((c) => c && c.setAttribute('aria-invalid', 'true'));
-            if (feedback) feedback.textContent = 'Falta ' + (!nombre ? 'tu nombre' : 'un correo o WhatsApp') + (faltan.length > 1 ? ' y un correo o WhatsApp' : '') + ' para poder responderte.';
-            if (faltan[0]) faltan[0].focus();
-            track('form_submit_incomplete', { missing: !nombre ? 'nombre' : 'contacto' });
-            return;
-          }
-
-          const lines = [
-            'Hola Digitaliza Lab, me pongo en contacto desde el sitio web.',
-            '',
-            `Nombre: ${nombre}`,
-            rubro ? `Empresa / Rubro: ${rubro}` : null,
-            tipo ? `Necesito: ${tipo}` : null,
-            `Contacto: ${contacto}`,
-            mensaje ? `\nMensaje: ${mensaje}` : null,
-            '',
-            motivoContacto === 'a_medida' ? 'Quisiera cotizar un proyecto a medida.' : 'Quisiera más información.',
-          ].filter((l) => l !== null).join('\n');
-
-          // El formulario solo abre WhatsApp: no sabemos si la persona envía el mensaje,
-          // así que se registra como "abrió WhatsApp desde el formulario", no como lead confirmado.
-          track('form_whatsapp_open', {
-            method: 'whatsapp_form',
-            rubro: rubro || 'no_especificado',
-            motivo: motivoContacto,
-          });
-
-          window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
-          // No se borra lo escrito: si WhatsApp no se abrió, la persona no pierde su mensaje.
-          mostrarRespaldos(lines);
-        });
-      }
-    });
-  </script>
-
+  {% include "partials/portada-js.njk" %}
   {% include "partials/pago-webpay-js.njk" %}
 </body>
 </html>

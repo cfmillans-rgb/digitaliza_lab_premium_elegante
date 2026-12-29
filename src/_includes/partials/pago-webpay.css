@@ -16,5 +16,6 @@
     .pago-nota { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--color-text-3); text-align: center; }
     .pago-nota strong { color: var(--color-text); font-weight: 700; }
     .pago-recomendado { color: var(--color-text); font-weight: 700; }
-    .pago-ya-pague a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 2px; }
+    .pago-ya-pague a { position: relative; color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 2px; }
+    .pago-ya-pague a::after { content: ""; position: absolute; left: 0; right: 0; top: -0.5rem; bottom: -0.5rem; }  /* más alto para el dedo */
     .pago-ya-pague a:hover { text-decoration-color: currentColor; }

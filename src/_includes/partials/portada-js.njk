@@ -1,0 +1,203 @@
+{#- Comportamiento y medición de la portada. Uso:  {% include "partials/portada-js.njk" %}  al final de src/index.html
+    Medición: GA4 recibe algo solo si la persona aceptó la analítica (gtag lo crea consent.js). Los nombres de los eventos están en AGENTS.md.
+    Sin este guion se ven los tres proyectos, los cinco testimonios, el pago de la renovación y el formulario completo. -#}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      const WA_NUMBER  = '{{ empresa.whatsapp }}';
+      const WA_DEFAULT = 'Hola Digitaliza Lab, quisiera información sobre el servicio de sitio web.';
+      const EMAIL      = '{{ empresa.email }}';
+
+      /* -------- GA4 helper (seguro si gtag no cargó) -------- */
+      function track(eventName, params) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      }
+
+      /* -------- WhatsApp links + tracking -------- */
+      document.querySelectorAll('.js-wa-link').forEach((el) => {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          const msg = encodeURIComponent(this.dataset.message || WA_DEFAULT);
+          track('click_whatsapp', {
+            source: this.dataset.source || 'generic',
+            location: this.closest('[id]')?.id || 'unknown',
+          });
+          window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        });
+      });
+
+      /* -------- CTA tracking (botones con clase js-cta-track) -------- */
+      // El texto se manda como se lee en pantalla, sin los avisos para lectores de pantalla
+      function textoVisible(el) {
+        const copia = el.cloneNode(true);
+        copia.querySelectorAll('.sr-only').forEach((x) => x.remove());
+        return copia.textContent.trim().slice(0, 60);
+      }
+      document.querySelectorAll('.js-cta-track').forEach((el) => {
+        el.addEventListener('click', function () {
+          track('click_cta', { cta_id: this.dataset.cta || 'unknown', cta_text: textoVisible(this) });
+        });
+      });
+
+      /* -------- Correo y asesoría (eventos de GA4; gtag solo existe con consentimiento) -------- */
+      document.querySelectorAll('.js-email').forEach((el) => {
+        el.addEventListener('click', function () { track('click_email', { location: this.closest('[id]')?.id || 'footer' }); });
+      });
+      document.querySelectorAll('.js-asesoria').forEach((el) => {
+        // Mide el clic hacia la agenda de Google Calendar; la reserva se confirma allá, no aquí.
+        el.addEventListener('click', function () { track('book_consultation', { cta_id: this.dataset.cta || 'unknown' }); });
+      });
+
+      /* -------- Lo que se abre: proyectos, testimonios, renovación y formulario --------
+         El CSS muestra u oculta según data-abierto y data-voz-activa. Aquí se cambia ese dato y se anuncia el estado. */
+      const panel = document.querySelector('.panel');
+      const proyectos = document.querySelectorAll('[data-proyecto]');
+      function abrirProyecto(n) {
+        panel.dataset.abierto = n;
+        proyectos.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.proyecto === String(n))));
+      }
+      proyectos.forEach((b) => b.addEventListener('click', () => abrirProyecto(b.dataset.proyecto)));
+
+      const voces = document.querySelector('.voces');
+      const nombres = document.querySelectorAll('[data-voz]');
+      function abrirVoz(n) {
+        voces.dataset.vozActiva = n;
+        nombres.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.voz === String(n))));
+      }
+      nombres.forEach((b) => b.addEventListener('click', () => {
+        abrirVoz(b.dataset.voz);
+        // En celular la fila se corre hasta mostrar el nombre completo
+        const fila = b.parentElement, f = fila.getBoundingClientRect(), r = b.getBoundingClientRect();
+        if (r.right > f.right - 20) fila.scrollLeft += r.right - f.right + 20;
+        else if (r.left < f.left + 20) fila.scrollLeft -= f.left - r.left + 20;
+      }));
+
+      // Un botón que abre y cierra su caja. Devuelve la función para abrirla o cerrarla desde otra parte.
+      function plegable(caja, boton) {
+        function poner(abierto) {
+          caja.dataset.abierto = abierto ? 'si' : 'no';
+          boton.setAttribute('aria-expanded', String(abierto));
+        }
+        boton.addEventListener('click', () => poner(caja.dataset.abierto !== 'si'));
+        return poner;
+      }
+      const renovacion = document.querySelector('.renovacion');
+      plegable(renovacion, renovacion.querySelector('[aria-controls]'));
+      const formulario = document.getElementById('formulario');
+      const ponerFormulario = plegable(formulario, formulario.querySelector('[aria-controls]'));
+      function abrirFormulario() { ponerFormulario(true); }
+
+      /* -------- Llegar a un punto de la página --------
+         El desplazamiento lo hace el navegador (scroll-behavior y scroll-padding-top): aquí solo se abre antes lo que la persona viene a ver. */
+      function alLlegar(hash) {
+        if (hash === '#formulario') abrirFormulario();
+        if (hash === '#caso-menu-qr') abrirProyecto(2);
+      }
+      document.addEventListener('click', function (e) {
+        const a = e.target.closest('a[href^="#"]');
+        if (a) alLlegar(a.hash);
+      });
+      window.addEventListener('hashchange', () => alLlegar(location.hash));
+      alLlegar(location.hash);
+      // Al abrir el tercer proyecto se cierra el primero, que está más arriba: hay que volver a apuntar
+      if (location.hash === '#caso-menu-qr') document.getElementById('caso-menu-qr').scrollIntoView({ behavior: 'instant' });
+
+      /* -------- WhatsApp flotante: se esconde mientras se ve Contacto o el pie -------- */
+      const flotante = document.getElementById('waFloat');
+      if ('IntersectionObserver' in window) {
+        const enPantalla = new Set();
+        const observador = new IntersectionObserver((entradas) => {
+          entradas.forEach((en) => { if (en.isIntersecting) enPantalla.add(en.target); else enPantalla.delete(en.target); });
+          flotante.classList.toggle('fuera', enPantalla.size > 0);
+        });
+        [document.getElementById('contacto'), document.querySelector('.pie')].forEach((el) => observador.observe(el));
+      }
+
+      /* -------- Formulario -------- */
+      const form = document.getElementById('whatsappForm');
+      const feedback = document.getElementById('formFeedback');
+
+      // Cierre del mensaje según desde dónde llegó la persona al formulario: los botones de cotizar
+      // (las cuatro líneas de servicio y «Cotizar proyecto») marcan el mensaje como proyecto a medida.
+      const CTA_A_MEDIDA = ['a_medida_formulario', 'soluciones_web_medida', 'soluciones_ecommerce', 'soluciones_automatizacion', 'soluciones_desarrollo'];
+      let motivoContacto = 'general';
+      document.querySelectorAll('a[href="#contacto"], a[href="#formulario"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          motivoContacto = CTA_A_MEDIDA.indexOf(a.getAttribute('data-cta')) !== -1 ? 'a_medida' : 'general';
+        });
+      });
+
+      // Respaldos que se muestran siempre al enviar: el navegador no avisa si WhatsApp se abrió.
+      function mostrarRespaldos(texto) {
+        if (!feedback) return;
+        const clases = 'btn-secondary btn-sm';
+        const wa = document.createElement('a');
+        wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(texto);
+        wa.target = '_blank';
+        wa.rel = 'noopener noreferrer';
+        wa.className = clases;
+        wa.textContent = 'Abrir WhatsApp';
+        wa.addEventListener('click', function () { track('form_whatsapp_fallback', { method: 'whatsapp_link', motivo: motivoContacto }); });
+        const correo = document.createElement('a');
+        correo.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Consulta desde el sitio web') + '&body=' + encodeURIComponent(texto);
+        correo.className = clases;
+        correo.textContent = 'Enviar por correo';
+        correo.addEventListener('click', function () { track('form_email_fallback', { method: 'email', motivo: motivoContacto }); });
+        const botones = document.createElement('div');
+        botones.className = 'fila';
+        botones.append(wa, correo);
+        const linea = document.createElement('p');
+        linea.textContent = 'Abrimos WhatsApp con tu mensaje. ¿No se abrió? Envíalo desde aquí:';
+        feedback.replaceChildren(linea, botones);
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nombre   = (document.getElementById('nombreCliente')?.value   || '').trim();
+          const rubro    = (document.getElementById('rubroCliente')?.value    || '').trim();
+          const contacto = (document.getElementById('contactoCliente')?.value || '').trim();
+          const mensaje  = (document.getElementById('mensajeCliente')?.value  || '').trim();
+          const tipo     = (document.getElementById('tipoProyecto')?.value    || '').trim();
+
+          // Campos obligatorios: se marcan con aria-invalid y el foco va al primero que falta
+          const faltan = [['nombreCliente', nombre], ['contactoCliente', contacto]].filter(([, v]) => !v).map(([id]) => document.getElementById(id));
+          [document.getElementById('nombreCliente'), document.getElementById('contactoCliente')].forEach((c) => c && c.removeAttribute('aria-invalid'));
+          if (faltan.length) {
+            faltan.forEach((c) => c && c.setAttribute('aria-invalid', 'true'));
+            if (feedback) feedback.textContent = 'Falta ' + (!nombre ? 'tu nombre' : 'un correo o WhatsApp') + (faltan.length > 1 ? ' y un correo o WhatsApp' : '') + ' para poder responderte.';
+            if (faltan[0]) faltan[0].focus();
+            track('form_submit_incomplete', { missing: !nombre ? 'nombre' : 'contacto' });
+            return;
+          }
+
+          const lines = [
+            'Hola Digitaliza Lab, me pongo en contacto desde el sitio web.',
+            '',
+            `Nombre: ${nombre}`,
+            rubro ? `Empresa / Rubro: ${rubro}` : null,
+            tipo ? `Necesito: ${tipo}` : null,
+            `Contacto: ${contacto}`,
+            mensaje ? `\nMensaje: ${mensaje}` : null,
+            '',
+            motivoContacto === 'a_medida' ? 'Quisiera cotizar un proyecto a medida.' : 'Quisiera más información.',
+          ].filter((l) => l !== null).join('\n');
+
+          // El formulario solo abre WhatsApp: no sabemos si la persona envía el mensaje,
+          // así que se registra como "abrió WhatsApp desde el formulario", no como lead confirmado.
+          track('form_whatsapp_open', {
+            method: 'whatsapp_form',
+            rubro: rubro || 'no_especificado',
+            motivo: motivoContacto,
+          });
+
+          window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
+          // No se borra lo escrito: si WhatsApp no se abrió, la persona no pierde su mensaje.
+          mostrarRespaldos(lines);
+        });
+      }
+    });
+  </script>

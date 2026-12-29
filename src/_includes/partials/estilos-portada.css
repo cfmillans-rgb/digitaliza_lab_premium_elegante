@@ -23,6 +23,10 @@
     .portada h1 { font-size: 19vw; line-height: 0.87; letter-spacing: -0.05em; }
     .portada h2 { font-size: min(2.4375rem, 12vw); }
     .portada h3 { font-size: 1.375rem; letter-spacing: -0.025em; line-height: 1.15; }
+    /* Enlaces sueltos: se ven igual, pero responden al dedo en una franja más alta que la letra */
+    .panel-t a, .proyectos-m a, .linea-t a, .contacto-t li > a { position: relative; }
+    .panel-t a::after, .proyectos-m a::after, .linea-t a::after, .contacto-t li > a::after { content: ""; position: absolute; left: 0; right: 0; top: -0.5rem; bottom: -0.5rem; }
+    html { scroll-padding-bottom: 5.5rem; }  /* al recorrer con teclado, el botón de WhatsApp no tapa lo elegido */
     .entrada { font-size: 1.15625rem; font-weight: 550; line-height: 1.35; text-wrap: pretty; }
     .nota { font-size: 0.9375rem; line-height: 1.4; color: var(--color-text-2); }
     .cab { display: grid; gap: 0.625rem; margin-bottom: 1.125rem; }
@@ -179,11 +183,11 @@
     .voces-q { display: grid; gap: 1.75rem; margin: 0.875rem 0 1.125rem; }
     .voz blockquote { font-size: min(1.5rem, 7.5vw); font-weight: 750; letter-spacing: -0.03em; line-height: 1.18; text-wrap: pretty; }
     .voz figcaption { margin-top: 0.5rem; color: var(--color-text-2); }
-    .voz figcaption b { margin-right: 0.4em; font-weight: 700; color: var(--color-text); }
+    .voz figcaption b { margin-right: 0.15em; font-weight: 700; color: var(--color-text); }
     .js .voz { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.35s ease; }
     .js .voces[data-voz-activa="0"] .voz:nth-child(1), .js .voces[data-voz-activa="1"] .voz:nth-child(2), .js .voces[data-voz-activa="2"] .voz:nth-child(3), .js .voces[data-voz-activa="3"] .voz:nth-child(4), .js .voces[data-voz-activa="4"] .voz:nth-child(5) { opacity: 1; visibility: visible; }
     .js .voz figcaption { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .voces-n { display: flex; gap: 0.625rem; margin: 0 calc(var(--margen) * -1); padding: 0.5rem var(--margen) 0.75rem; overflow-x: auto; scrollbar-width: none; }
+    .voces-n { display: flex; gap: 0.625rem; margin: 0 calc(var(--margen) * -1); padding: 0.5rem var(--margen) 0.75rem; overflow-x: auto; scroll-behavior: smooth; scroll-padding: 0 var(--margen); scrollbar-width: none; }
     .voces-n button { flex: none; padding: 0.625rem 1.25rem; border-radius: 1.75rem; background: var(--color-tint); font-size: 0.9375rem; line-height: 1.3; text-align: left; color: var(--color-text); }
     .voces-n b { display: block; font-size: 1.0625rem; font-weight: 700; }
     .voces-n button[aria-pressed="true"] { background: var(--color-block); color: var(--color-bg); }
@@ -235,6 +239,8 @@
     /* Botón flotante de WhatsApp */
     #waFloat { position: fixed; right: 1rem; bottom: 1.25rem; z-index: 40; display: grid; place-items: center; width: 3.375rem; height: 3.375rem; border: 2px solid var(--color-bg); border-radius: 50%; background: var(--color-block); color: var(--color-bg); transition: transform 0.25s ease-out, opacity 0.2s; }
     #waFloat svg { width: 1.6rem; height: 1.6rem; }
+    /* Se esconde mientras se ve Contacto o el pie, también con el aviso de cookies abierto (consent.js.njk lo levanta) */
+    html body #waFloat.fuera { opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: transform 0.25s ease-out, opacity 0.2s, visibility 0s 0.25s; }
 
     @media (hover: hover) {
       .linea summary:hover h3 { color: var(--color-linea); }
