@@ -41,7 +41,7 @@
       html:not(.js) .barra-l a { font-size: 1.0625rem; font-weight: 700; color: inherit; }
     }
     @media (min-width: 56.25em) {
-      :root { --barra-alto: 5.25rem; --margen: max(40px, 4.45vw); }
+      :root { --barra-alto: 5.25rem; --margen: clamp(40px, 4.45vw, 76px); }
       .barra-w { gap: 1.875rem; }
       .barra .logo { font-size: 1.625rem; }
       .barra .logo-m { width: 2.875rem; height: 2.875rem; }
