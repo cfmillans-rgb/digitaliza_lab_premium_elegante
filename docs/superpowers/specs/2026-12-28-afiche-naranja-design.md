@@ -41,7 +41,7 @@ Se mantienen todos los `id` que usan los anuncios, las otras páginas y las UTM.
 | --- | --- | --- | --- |
 | 1 | Barra | `mainNav` | Naranja y siempre visible. Logo; Proyectos, Precio, Servicios, Auditoría y Preguntas; botón negro «Quiero mi web, $99.990 + IVA». En celular: logo, botón con el precio y «Menú». |
 | 2 | Inicio | `inicio` | Fondo naranja. «Hacemos la web de tu negocio.», qué incluye, precio con y sin IVA, «Quiero mi web», «Ver proyectos», la nota del plazo y tres trabajos en celular. |
-| 3 | Proyectos reales | `portafolio`, `caso-menu-qr` | Un panel con tres nombres grandes; al tocar uno cambian el texto y la captura. Enlace a `/portafolio`. |
+| 3 | Proyectos reales | `portafolio`, `caso-menu-qr` | Un panel durazno con tres nombres grandes; al tocar uno cambian el texto y la captura. El abierto lleva una línea naranja; los otros dos, un «+». Enlace a `/portafolio`. |
 | 4 | Sitio Web Informativo | `servicios`, `metodos-pago` | Precio en grande, qué recibes, qué incluye el primer año, plazo, garantía y las dos formas de pago. Al final, la renovación anual. |
 | 5 | ¿Necesitas más que una página? | `soluciones`, `a-medida` | Bloque negro. Cuatro líneas de servicio que se abren, cada una con su enlace para cotizar. «Cotizar proyecto» y «Agendar asesoría gratuita». |
 | 6 | Diseños de muestra por rubro | `disenos-muestra` | Ocho celulares en fila; cada uno abre su diseño en otra pestaña. Aviso visible: no son sitios de clientes. |
@@ -68,6 +68,7 @@ Se mantienen todos los `id` que usan los anuncios, las otras páginas y las UTM.
 
 ## Cómo funciona
 
+- **Panel de proyectos.** El nombre abierto va en negro, con un tramo vertical de la línea naranja a su izquierda, del mismo alto que el nombre. Los otros dos van en gris (`--color-text-2`) con un «+» negro a la derecha, el mismo signo que ya usan servicios y preguntas. Al abrir uno, la línea crece de arriba hacia abajo y su «+» desaparece; el espacio del signo se reserva siempre, para que ningún nombre cambie de renglones. En computador la captura llega siempre hasta el borde inferior del panel.
 - **Pago.** Se usa el mismo `partials/pago-webpay.njk`: mismos enlaces, orden (transferencia primero), casilla, avisos, textos y medición. Solo cambia su aspecto.
 - **Renovación.** «Pagar mi renovación» abre ahí mismo las dos formas de pago, con el mismo bloque y la clave `renovacion`.
 - **Menú.** Proyectos lleva a `#portafolio`, Precio a `#servicios`, Servicios a `#soluciones`, Preguntas a `#faq` y Auditoría a `/auditoria-web.html`, como hoy.
@@ -103,8 +104,8 @@ Los valores viven solo en `partials/tema.css`. Se conservan los nombres de las v
 - `.bloque-naranjo` (nueva): fondo naranjo, texto negro, títulos y línea blancos; dentro, el botón principal es negro con letra blanca.
 - El color de la barra del navegador en celular (`theme-color`) pasa a naranjo en todo el sitio.
 - El verde de «Recomendado» y de los vistos pasa a negro. Queda verde solo el aviso de «copiado» en la página de pedido.
-- El sitio usa naranjo, negro, blanco, grises y durazno. **Propuesta:** el panel de proyectos va en durazno; en la maqueta lleva el color de cada cliente (azul, dorado y burdeo), que no son de la marca. Los colores de cada cliente siguen en `/portafolio`.
-- Contraste medido: negro sobre naranjo 6,1:1; blanco sobre naranjo 3,1:1, así que el blanco va solo en títulos y en el logo (24 px o más, o 19 px en negrita); naranjo sobre blanco 3,1:1, solo en íconos, líneas y fondos de botón; gris sobre blanco 7,8:1 y sobre durazno 6,7:1.
+- El sitio usa naranjo, negro, blanco, grises y durazno. El panel de proyectos va en durazno; los colores de cada cliente quedan solo en `/portafolio`.
+- Contraste medido: negro sobre naranjo 6,1:1; blanco sobre naranjo 3,1:1, así que el blanco va solo en títulos y en el logo (24 px o más, o 19 px en negrita); naranjo sobre blanco 3,1:1, solo en íconos, líneas y fondos de botón; gris sobre blanco 7,8:1 y sobre durazno 6,7:1. Naranjo sobre durazno da 2,7:1: la línea del proyecto abierto acompaña a otras señales (color del nombre, texto abierto y `aria-expanded`), nunca va sola.
 
 ### Letra
 
@@ -171,6 +172,10 @@ Además de la portada, 20 páginas reciben las piezas nuevas sin cambiar su cont
 2. Se revisa una copia privada desde el computador y el celular.
 3. Se publica solo con aprobación. Si algo sale mal, se revierte ese cambio y el sitio vuelve solo a la versión anterior.
 
+## Decidido
+
+- Panel de proyectos en durazno.
+
 ## Por decidir
 
-- Color del panel de proyectos: durazno (propuesta) o el color de cada cliente, como en la maqueta.
+- Señal del proyecto abierto: línea en el abierto y «+» en los otros dos (propuesta, ya puesta en la maqueta). Se comparó con la línea sola, una flecha y una píldora.
