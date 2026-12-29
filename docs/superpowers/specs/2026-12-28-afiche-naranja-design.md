@@ -224,7 +224,6 @@ No estaban en este diseño. Donde sirve, se indica qué hacer si alguna no conve
 ## Detalles menores pendientes
 
 - Diez imágenes que ya no se usan (`demo-*.webp` y `portfolio-vision.webp`): borrarlas solo si no se usan fuera del sitio.
-- El enlace a Privacidad del aviso de cookies es relativo: en una página de error con dirección profunda (`/algo/otra-cosa`) no funciona. Ya era así.
 - Con la letra del sistema al 150–200 % en 320 px, `/sercotec` y `/blog.html` se pasan de ancho; también `/sercotec` al 200 % entre 900 y 1.024 px. Ya pasaba, y ahora pasa menos.
 - En 320 px, algunos botones quedan en dos renglones.
 - En 900 px justos sobran 20 px a la derecha si el equipo no tiene Figtree, Arial ni Roboto.

@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
   var GA_ID = '{{ empresa.gaId }}';
 {% raw %}  var STORAGE_KEY = 'dl_consent_v1';
   var root = document.documentElement;
-  var privacyHref = (location.pathname.indexOf('/blog/') !== -1 ? '../' : '') + 'privacidad.html';
+  var privacyHref = '/privacidad.html';  // desde la raíz: una página de error puede estar en cualquier dirección
 
   /* ---------- Almacenamiento de la decisión ---------- */
   function readConsent() {
