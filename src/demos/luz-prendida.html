@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Luz Prendida, diseño de muestra | Digitaliza Lab</title>
+<meta name="description" content="Diseño de muestra de Digitaliza Lab para un servicio de enfermería a domicilio. El negocio es inventado.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Diseño de muestra: página independiente, con identidad propia (no usa los colores ni las fuentes del sitio). */
+@font-face{font-family:"Newsreader";font-weight:400 500;font-display:swap;src:url(../assets/fonts/newsreader-latin-opsz-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 700;font-display:swap;src:url(../assets/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light;--noche:#0a2f3a;--noche2:#0e3f4b;--muro:#155f6b;--muro2:#114f5a;--teal:#19818e;--agua:#189fa5;--marco:#eaf5f3;--luz:#ffd487;--luz2:#ffeac4;--flor:#e8695c;--azul:#1f3f60;--tinta:#0d2c38;--tit:Newsreader,"Iowan Old Style",Georgia,serif;--txt:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--noche)}
+body{margin:0;color:#fff;background:var(--noche);font:18px/1.55 var(--txt);overflow-x:clip}
+h1,h2,h3{font-family:var(--tit);font-weight:400;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,88px);line-height:.98}
+p{margin:0}a{color:inherit}svg{display:block}symbol,.flores,.pots{overflow:visible}
+.w{max-width:1280px;margin:auto;padding-inline:clamp(20px,4vw,48px)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:4px;border-radius:4px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:60px;padding:12px 30px;border-radius:30px;background:var(--azul);color:#fff;font:600 19px/1.2 var(--txt);text-decoration:none}
+.wa{border:0;cursor:pointer}.wa:hover{background:#2b557f}.wa svg{width:24px;height:24px;flex:none}
+
+.aviso{background:#061d26;color:#cfe3e4;text-align:center;font-size:15px;line-height:1.4;padding:8px 16px}.aviso a{font-weight:700;color:#fff}
+.top .marca{display:flex;align-items:center;gap:11px;font:500 25px/1 var(--tit);letter-spacing:-.02em}.marca svg{width:28px;height:28px}
+dialog{border:0;border-radius:10px;max-width:min(560px,calc(100vw - 32px));padding:32px;color:var(--tinta);background:#fff6e4;box-shadow:0 30px 90px #000a}
+dialog::backdrop{background:#061d26c7}
+dialog h3{font-size:32px;line-height:1.1;margin-bottom:10px}
+dialog .msj{font:400 23px/1.4 var(--tit);background:#fff;border-radius:4px 18px 18px 18px;padding:18px 22px;margin-block:18px 24px}
+
+/* 1. la ventana */
+.noche{position:relative;overflow:clip;min-height:max(700px,100svh);background:linear-gradient(180deg,#072430 0%,#0d4350 52%,#1c7580 100%)}
+.cielo{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;z-index:6;inset:0 0 auto;padding-top:26px}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.top a{text-decoration:none;font-weight:600;padding:10px 0;white-space:nowrap}
+.top a:last-child:not(.marca){border-bottom:2px solid var(--luz);padding-bottom:4px}
+.top a:hover{color:var(--luz)}
+.dicho{position:relative;z-index:4;pointer-events:none}
+h1{font-size:clamp(58px,8.7vw,136px);line-height:.88;letter-spacing:-.045em;padding-top:clamp(150px,27svh,280px);width:52%}
+h1 span{display:block}
+.dicho p{margin-top:30px;font-size:21px;line-height:1.45;max-width:20em}
+.casa{position:absolute;z-index:2;top:13svh;bottom:0;right:0;width:47.5%}
+.muro{position:absolute;inset:0;background:linear-gradient(90deg,#0008 0,#0000 30px),repeating-linear-gradient(180deg,#0000 0 33px,#0a3c4780 33px 36px),linear-gradient(180deg,#0f4b56,#17626d)}
+.muro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;background:#1d6e7a;box-shadow:3px 0 0 #0b3a44}
+.brillo{position:absolute;inset:0;background:radial-gradient(58% 48% at 50% 48%,#ffc96e66,#ffc96e26 48%,#ffc96e00 74%)}
+.alero{position:absolute;left:-70px;right:0;top:-46px;height:64px;background:linear-gradient(180deg,#072430,#0a2f3a 70%,#1d6e7a 70%,#1d6e7a 78%,#0b3a44 78%);clip-path:polygon(0 100%,60px 0,100% 0,100% 100%)}
+.vent{position:absolute;left:50%;top:45%;translate:-50% -50%;width:min(27vw,410px,52svh);aspect-ratio:41/50;perspective:1500px}
+.marco{position:absolute;inset:-18px -18px -8px;background:var(--marco);border-radius:3px;box-shadow:0 0 0 3px #0b3a4466,0 0 90px 10px #ffc96e4d}
+.dentro{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 70% at 74% 20%,#fff3d6,#ffdc9a 46%,#eeb56a)}
+.dentro>svg{position:absolute;inset:0;width:100%;height:100%}
+.dentro .ester{overflow:visible}
+.hoja{position:absolute;top:0;bottom:0;width:50%;border:11px solid var(--marco);background:linear-gradient(200deg,#fff6dff0,#ffd88cf2);transform-origin:0 50%;box-shadow:inset 0 0 0 1px #9fc3c3}
+.hoja::after{content:"";position:absolute;inset:calc(50% - 6px) 0 auto;height:12px;background:var(--marco)}
+.hoja.i{left:0;transform:rotateY(-122deg)}
+.hoja.d{right:0;transform-origin:100% 50%;transform:rotateY(122deg)}
+.alf{position:absolute;left:-40px;right:-40px;bottom:-30px;height:26px;background:linear-gradient(180deg,#fff,#cfe3e1);border-radius:2px;box-shadow:0 10px 0 -2px #0b3a4480}
+.flores{position:absolute;left:-46px;right:-46px;bottom:-8px;width:calc(100% + 92px);height:auto}
+.placa{position:absolute;left:50%;translate:-50% 0;bottom:-112px;background:#1f3f60;border:3px solid #fff;outline:2px solid #1f3f60;border-radius:7px;padding:8px 20px 9px;text-align:center;font:500 25px/1.1 var(--tit);white-space:nowrap}
+.placa small{display:block;font:500 15px/1.2 var(--txt);margin-top:2px}
+@media(prefers-reduced-motion:no-preference){
+ .hoja.i{animation:abre-i 2.3s cubic-bezier(.5,0,.16,1) .7s backwards}
+ .hoja.d{animation:abre-d 2.3s cubic-bezier(.5,0,.16,1) .7s backwards}
+ .brillo{animation:luz 2.2s ease-out .9s backwards}
+ @keyframes abre-i{from{transform:rotateY(0)}}
+ @keyframes abre-d{from{transform:rotateY(0)}}
+ @keyframes luz{from{opacity:.25}}
+ .mano{transform-box:view-box;animation:hola .62s ease-in-out 2.5s 6 alternate}
+ .puerta .mano{animation-play-state:paused}.abre .mano{animation-play-state:running;animation-delay:1.6s}
+ @keyframes hola{from{transform:rotate(0)}to{transform:rotate(17deg)}}
+ .ojos{transform-box:fill-box;transform-origin:50% 60%;animation:pestaneo 5.2s linear 3s infinite}
+ @keyframes pestaneo{0%,95%,100%{transform:scaleY(1)}97.500%{transform:scaleY(.08)}}
+}
+
+/* 2. la luz en el suelo */
+.carta{position:relative;background:#0a2f3a;overflow:clip}
+.haz{position:absolute;inset:0;clip-path:polygon(53% 0,95% 0,99% 100%,24% 100%);background:linear-gradient(180deg,#ffd487 0,#ffe6b8 30%,#ffefd2 100%)}
+.haz::before,.haz::after{content:"";position:absolute;background:#d79a4a38}
+.haz::before{inset:0;clip-path:polygon(75.300% 0,77% 0,62.500% 100%,58% 100%)}
+.haz::after{left:0;right:0;top:46%;height:26px}
+.carta .w{position:relative;color:var(--tinta);padding-block:clamp(110px,15vw,220px) clamp(90px,10vw,150px)}
+.carta div div{margin-left:46%;max-width:600px}
+.michi{position:absolute;left:clamp(20px,18vw,330px);bottom:0;width:clamp(150px,17vw,250px);height:auto}
+.carta p{font:400 clamp(25px,2.5vw,34px)/1.36 var(--tit);letter-spacing:-.012em}
+.carta p+p{margin-top:1em}
+.carta .firma{font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.03em;margin-top:.9em}
+.carta .firma small{display:block;font:500 18px/1.4 var(--txt);letter-spacing:0;margin-top:10px}
+
+/* 3. la casa */
+.hogar{position:relative;background:#0a2f3a;padding-top:clamp(90px,11vw,170px);overflow:clip}
+.hogar .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.hogar .intro p{font-size:20px;color:#d5e8e8}
+.edif{position:relative;margin-top:clamp(50px,6vw,90px)}
+.techo{width:100%;height:clamp(90px,15vw,210px)}
+.pared{background:repeating-linear-gradient(180deg,#0000 0 33px,#0a3c4766 33px 36px),linear-gradient(180deg,#0f4b56,#19707b);padding-block:clamp(30px,4vw,56px) 0}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(30px,5vw,80px)}
+.v{position:relative;display:block;cursor:pointer}
+.v input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:3}
+.vid{position:relative;display:block;aspect-ratio:4/3;margin:10px 14px 0;perspective:900px}
+.vid::before{content:"";position:absolute;inset:-11px -11px -4px;background:#cfe0df;border-radius:2px;transition:box-shadow .7s,background .7s}
+.vid::after{content:"";position:absolute;left:-24px;right:-24px;bottom:-16px;height:14px;background:linear-gradient(180deg,#fff,#c4d9d8);border-radius:2px}
+.vid>svg{position:absolute;inset:0;width:100%;height:100%;background:#0c3945;transition:background .7s;--a:#2f7480;--b:#245f6b;--c:#3f8a95;--d:#2a6a76;--m:#2a6a76}
+.h{position:absolute;top:0;bottom:0;width:50%;border:7px solid #cfe0df;background:linear-gradient(160deg,#7fb5bb40,#0c394533 40%,#7fb5bb1f);transition:transform 1s cubic-bezier(.4,0,.15,1),border-color .7s;transform-origin:0 50%}
+.h::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 4px);height:8px;background:#cfe0df}
+.h.r{right:0;transform-origin:100% 50%}
+.v:hover .h.l{transform:rotateY(-24deg)}.v:hover .h.r{transform:rotateY(24deg)}
+.v :checked~.vid .h.l{transform:rotateY(-103deg)}.v :checked~.vid .h.r{transform:rotateY(103deg)}
+.v :checked~.vid::before{background:#fff;box-shadow:0 0 90px 26px #ffc96e73}
+.v :checked~.vid>svg{background:#ffdf9f;--a:#19818e;--b:#fff;--c:#e8695c;--d:#1f3f60;--m:#b47a4d}
+.v :focus-visible~.vid{outline:3px solid var(--luz);outline-offset:18px}
+.v h3{font-size:clamp(25px,2.2vw,31px);line-height:1.08;margin-top:40px}
+.v p{margin-top:9px;color:#dcecec;font-size:17px;line-height:1.5}
+.v .est{display:inline-block;margin-top:12px;font-weight:600;font-size:16px;border-bottom:2px solid #ffffff66;padding-bottom:2px}
+.v :checked~.est{color:var(--luz);border-color:var(--luz)}
+.v:hover .est{border-color:var(--luz)}
+.jardin{width:100%;height:clamp(90px,11vw,170px);margin-top:clamp(40px,5vw,70px)}
+
+/* 4. la visita */
+.visita{position:relative;background:#0a2f3a;transition:background-color 1.4s;--s:#0a2f3a}
+.visita .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}
+.mom{grid-column:1;grid-row:1;padding-inline:max(clamp(20px,4vw,48px),calc(50vw - 592px)) 50px}
+.mom>div:last-child{min-height:112svh}
+.mom>div{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
+.mom h2{font-size:clamp(42px,4.9vw,74px)}
+.mom p{margin-top:20px;font-size:21px;max-width:23em}
+.mom>div>*{transition:opacity .6s,color 1.4s}
+.js .mom>div:not(.on)>*{opacity:.32}
+.escena{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;align-self:start}
+.escena svg{width:100%;height:100%}
+.escena svg *{transition:opacity 1.1s,fill 1.4s,transform 1.2s cubic-bezier(.4,0,.2,1)}
+.visita[data-p="5"]{background:#bfe0dc;color:var(--tinta)}
+.visita[data-p="4"]{background:#17616c}
+.visita[data-p="3"]{background:#114f5b}.visita[data-p="2"]{background:#0d3f4b}
+.x{opacity:0}
+[data-p="1"] .e1,[data-p="2"] .e2,[data-p="3"] .e3,[data-p="4"] .e4,[data-p="5"] .e5{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .cola{animation:cola 3.4s ease-in-out infinite;transform-origin:0 0;transform-box:fill-box}
+ .vapor{animation:vapor 4s ease-in-out infinite}
+ @keyframes cola{50%{transform:rotate(9deg)}}
+ @keyframes vapor{50%{transform:translateY(-7px);opacity:.35}}
+}
+
+/* 5. la puerta */
+.alba{position:relative;overflow:clip;color:var(--tinta);background:linear-gradient(180deg,#bfe0dc 0,#d9ebe0 34%,#ffe9c2 78%)}
+.alba .cielo{inset:auto 0 0;height:min(64%,640px)}
+.alba form{position:relative;z-index:2;padding-bottom:70px}
+.alba .w{position:relative;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:40px 80px;padding-top:clamp(70px,9vw,140px)}
+.alba h2{font-size:clamp(52px,6.900vw,96px);line-height:.94;letter-spacing:-.04em}
+.frase{font:400 clamp(27px,2.800vw,37px)/1.62 var(--tit);letter-spacing:-.012em;margin-top:clamp(34px,4vw,56px);max-width:19em}
+.frase u{text-decoration:none;border-bottom:2px solid var(--teal);color:#0f6672}
+.frase input,.frase select{font:inherit;line-height:1.2;letter-spacing:inherit;color:#0f6672;background:#ffffff8c;border:0;border-bottom:2px solid var(--teal);border-radius:8px 8px 0 0;padding:1px 10px 2px;height:46px;max-width:100%;vertical-align:baseline;cursor:pointer}
+.frase input::placeholder{color:#3d7780;opacity:1}
+.frase select{field-sizing:content}#comuna{width:7.6em}#dia{width:7.6em;font-size:.84em}
+.frase :focus-visible{outline-color:var(--azul);outline-offset:2px}
+.frase .el{color:inherit}
+.acc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:34px}
+.nota{margin-top:16px;font-size:16px;max-width:32em}
+.port{position:relative;align-self:end;height:clamp(600px,56vw,740px)}
+.port .muro{inset:0 -60vw 0 -24px;background:repeating-linear-gradient(180deg,#0000 0 33px,#0d59643d 33px 36px),linear-gradient(180deg,#2f99a2,#3aa7ab)}
+.port .muro::before{background:#e8f5f3;box-shadow:3px 0 0 #1c7a84}
+.port .techito{position:absolute;left:-64px;right:-60vw;top:-60px;height:78px;background:linear-gradient(180deg,#14535f 0 74%,#eef7f5 74% 88%,#0f4650 88%);clip-path:polygon(0 100%,56px 0,100% 0,100% 100%)}
+.puerta{position:absolute;left:50%;translate:-50% 0;bottom:74px;width:clamp(214px,20vw,262px);aspect-ratio:340/690;perspective:1500px}
+.puerta::before{content:"";position:absolute;inset:-18px -18px 0;background:#fff;box-shadow:0 0 0 2px #1c7a8440,0 12px 50px #ffe2a4}
+.puerta .foto{position:absolute;inset:0;overflow:hidden;background:#c3b28e}
+.puerta .foto svg{position:absolute;inset:0;width:100%;height:100%}
+.puerta .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#5b3b1240,#0000 14% 90%,#5b3b1230),linear-gradient(180deg,#3b240c8c,#3b240c00 5%)}
+.hj{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(-112deg);background:linear-gradient(90deg,#c8483d,#dd5c50);border:2px solid #a83a31}
+.hj::before{content:"";position:absolute;inset:7% 13% 52%;border:7px solid #fff;background:linear-gradient(90deg,#fff 0 0) 50%/7px 100% no-repeat,linear-gradient(#fff 0 0) 50%/100% 7px no-repeat,#ffe3a6}
+.hj::after{content:"";position:absolute;inset:56% 13% 7%;border:3px solid #a83a31;box-shadow:inset 0 0 0 2px #e87a6f}
+.js .port:not(.abre) .hj{transform:rotateY(0)}
+.hj{transition:transform 2s cubic-bezier(.45,0,.15,1) .35s}
+.timbre{position:absolute;left:calc(50% + clamp(107px,10vw,131px) + 40px);bottom:360px;width:34px;height:52px;border-radius:9px;background:#fff;box-shadow:0 2px 0 #1c7a84}
+.timbre::after{content:"";position:absolute;inset:16px 8px;border-radius:50%;width:18px;height:18px;background:var(--flor);box-shadow:0 0 0 0 #ffd48700}
+@media(prefers-reduced-motion:no-preference){.abre .timbre::after{animation:ring 1s ease-out 2}@keyframes ring{40%{box-shadow:0 0 0 14px #ffd487cc}100%{box-shadow:0 0 0 26px #ffd48700}}}
+.entrada{position:absolute;left:-24px;right:-60vw;bottom:0;height:74px;background:linear-gradient(180deg,#f3ead6 0 14px,#d8c9a8 14px 18px,#8dbfa8 18px)}
+.pots{position:absolute;left:50%;translate:-50% 0;bottom:44px;width:620px;height:auto;pointer-events:none}
+
+.datos{background:#fff6e4;color:var(--tinta)}
+.datos .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 44px;padding-block:clamp(50px,6vw,84px)}
+.datos h3{font-size:29px;line-height:1.1}
+.datos p{margin-top:10px;font-size:17px}
+.datos a{font-weight:700;color:#a4352a}
+footer{background:#fff6e4;color:#4a5f68;font-size:15px;padding-bottom:26px}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;border-top:1px solid #e3d5b6;padding-top:20px;max-width:1184px;padding-inline:0}
+
+.pill{position:fixed;z-index:9;right:24px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--luz);color:var(--tinta);border-radius:28px;min-height:54px;padding:10px 26px;font-weight:600;text-decoration:none;display:none;align-items:center;white-space:nowrap;box-shadow:0 8px 30px #0006}
+.pill.ver{display:flex}
+
+@media(max-width:860px){
+ .noche{min-height:0}.luna{display:none}
+ h1{width:auto;padding-top:116px;font-size:clamp(62px,18.500vw,120px)}
+ .dicho p{margin-top:20px;font-size:19px;max-width:17em}
+ .casa{position:relative;top:auto;width:auto;margin:84px 0 0 7vw;height:auto;padding:96px 0 170px}
+ .vent{position:relative;left:auto;top:auto;translate:none;margin:auto;width:min(66vw,430px)}
+ .alero{left:-30px}
+ .carta .haz{clip-path:polygon(26% 0,92% 0,100% 7%,100% 100%,0 100%,0 9%)}
+ .haz::before{clip-path:polygon(58% 0,61% 0,56% 100%,48% 100%)}
+ .carta div div{margin:0}.michi{left:auto;right:24px;width:132px}.carta .w{padding-bottom:70px}
+ .hogar .intro{grid-template-columns:minmax(0,1fr)}
+ .vs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .visita .g{display:block}
+ .escena{top:0;height:auto;z-index:2}
+ .escena svg{height:50svh}
+ .mom{padding-inline:clamp(20px,4vw,48px)}
+ .mom>div{min-height:62svh;justify-content:flex-start;padding-top:44px}
+ .mom h2{font-size:clamp(42px,11vw,70px)}.mom p{font-size:19px;margin-top:14px}
+ .alba .w{grid-template-columns:minmax(0,1fr)}.alba form{padding-bottom:16px}.mom>div:last-child{min-height:74svh}
+ .port{height:600px;margin-top:90px}
+ .port .muro{inset:0 -20vw 0 10px}.port .techito{left:-14px;right:-20vw}
+ .entrada{left:-20vw;right:-20vw}
+ .datos .w{grid-template-columns:minmax(0,1fr)}
+ footer .w{margin-inline:clamp(20px,4vw,48px)}
+}
+@media(max-width:560px){
+ .pill{right:auto;left:50%;translate:-50% 0}
+ .vs{grid-template-columns:minmax(0,1fr);gap:46px}
+ .vid{margin-inline:22px;aspect-ratio:3/2}
+ .v h3{margin-top:34px;font-size:30px}
+ .placa{font-size:23px}
+ .acc .wa{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" d="M3.2 20.800l1.300-4.600A9 9 0 1 1 8 19.600z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M8.300 10.400h7.400M8.300 13.800h4.600"/></symbol>
+ <symbol id="cardenal" viewBox="0 0 120 130" overflow="visible">
+  <g fill="#0f5a4e"><circle cx="30" cy="74" r="17"/><circle cx="92" cy="72" r="18"/><circle cx="60" cy="80" r="21"/></g>
+  <g fill="#1f7f68"><circle cx="44" cy="62" r="15"/><circle cx="78" cy="60" r="15"/><circle cx="18" cy="62" r="11"/><circle cx="104" cy="58" r="11"/><circle cx="60" cy="70" r="12"/></g>
+  <path d="M44 60Q42 40 36 28M78 58q2-24 8-34M60 66V20" stroke="#1f7f68" stroke-width="3" fill="none"/>
+  <g fill="#c94a40"><circle cx="30" cy="24" r="9"/><circle cx="42" cy="26" r="9"/><circle cx="36" cy="16" r="9"/><circle cx="80" cy="22" r="9"/><circle cx="92" cy="24" r="8"/><circle cx="54" cy="14" r="9"/><circle cx="67" cy="15" r="9"/></g>
+  <g fill="#f08375"><circle cx="34" cy="20" r="6"/><circle cx="85" cy="14" r="9"/><circle cx="84" cy="20" r="5"/><circle cx="60" cy="6" r="9"/><circle cx="58" cy="13" r="5"/><circle cx="40" cy="22" r="4"/></g>
+  <path d="M32 86h56l-7 42H39z" fill="#c87347"/><path d="M28 80h64v12H28z" fill="#dc8a5a"/><path d="M74 92h13l-6 36h-10z" fill="#a95b35"/>
+ </symbol>
+ <symbol id="cara" viewBox="0 0 200 220" overflow="visible">
+  <g fill="#2e1d1b"><circle cx="100" cy="46" r="34"/><circle cx="64" cy="56" r="29"/><circle cx="136" cy="56" r="29"/><circle cx="44" cy="84" r="27"/><circle cx="156" cy="84" r="27"/><circle cx="42" cy="114" r="22"/><circle cx="158" cy="114" r="22"/><circle cx="52" cy="138" r="17"/><circle cx="148" cy="138" r="17"/></g>
+  <path d="M80 140h40v62l-20 24-20-24z" fill="#b06f49"/>
+  <circle cx="54" cy="118" r="10" fill="#c98459"/><circle cx="146" cy="118" r="10" fill="#b9754d"/><circle cx="53" cy="134" r="4.500" fill="#ffd487"/><circle cx="147" cy="134" r="4.500" fill="#ffd487"/>
+  <path d="M54 104q0-48 46-48t46 48q0 34-16 50-14 14-30 14t-30-14q-16-16-16-50z" fill="#d8966a"/><path d="M122 62q24 10 24 42 0 34-16 50-14 14-30 14 30-18 30-60 0-28-8-46z" fill="#c98459"/>
+  <circle cx="70" cy="131" r="10" fill="#e8695c" opacity=".38"/><circle cx="130" cy="131" r="10" fill="#e8695c" opacity=".38"/>
+  <path d="M68 100q9-8 20-4M112 96q11-4 20 4" fill="none" stroke="#2e1d1b" stroke-width="4.500" stroke-linecap="round"/>
+  <g class="ojos" fill="#2e1d1b"><ellipse cx="79" cy="114" rx="5" ry="6"/><ellipse cx="121" cy="114" rx="5" ry="6"/><circle cx="81" cy="112" r="1.700" fill="#fff"/><circle cx="123" cy="112" r="1.700" fill="#fff"/></g>
+  <path d="M101 113q-8 13-1 16 4 1 7-1" fill="none" stroke="#a9663f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 138q20 7 40 0-4 19-20 19t-20-19z" fill="#8a2c2a"/><path d="M82 139q18 6 36 0-2 7-18 7t-18-7z" fill="#fff"/>
+  <g fill="#2e1d1b"><circle cx="72" cy="70" r="17"/><circle cx="98" cy="62" r="19"/><circle cx="125" cy="69" r="17"/><circle cx="57" cy="86" r="12"/><circle cx="143" cy="86" r="12"/></g>
+  <g fill="none" stroke="#6b4438" stroke-width="3.500" stroke-linecap="round"><path d="M88 34q10-10 22-4M52 46q6-12 18-12M126 42q12-2 18 8M30 82q2-10 10-14M160 74q10 4 12 14M88 60q6-8 16-6M64 70q4-8 12-6M118 66q8-4 14 2M34 116q0-7 5-11M162 108q7 4 7 11"/></g>
+ </symbol>
+</svg>
+
+<p class="aviso">Diseño de muestra de <a href="https://digitalizalab.cl/">Digitaliza Lab</a>. Luz Prendida es un servicio inventado.</p>
+<header class="noche" id="inicio">
+ <svg class="cielo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="estrellas" fill="#fff"></g><path class="luna" d="M560 128a34 34 0 1 0 34 46 28 28 0 0 1-34-46z" fill="#ffeac4"/>
+  <path d="M0 700l90-50 60 28 120-92 70 44 60-28 150 104 90-40 130 74 150-40 200 60 320-26v200H0z" fill="#145462"/>
+  <path d="M0 720q160-70 330-30t330-10 330 20 450-30v230H0z" fill="#0c3c48"/>
+  <g fill="#092f3a"><path d="M40 760l60-44 60 44v60H40zM210 780l46-36 46 36v40h-92zM350 752l66-46 66 46v68H350zM520 778l50-36 50 36v42H520zM640 760l64-46 64 46v60H640z"/><path d="M0 812h1440v88H0z"/></g>
+  <g fill="#ffd487"><path d="M88 768h22v22H88zM404 762h24v24h-24zM446 762h14v24h-14zM694 768h20v22h-20z"/></g><g fill="#ffd487" opacity=".45"><path d="M246 786h18v16h-18zM560 786h18v16h-18z"/></g>
+ </svg>
+ <div class="top"><div class="w"><a class="marca" href="#inicio"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 3h28v28H3z" fill="#ffd487"/><path d="M3 3h28v28H3zM17 3v28M3 17h28" fill="none" stroke="#eaf5f3" stroke-width="4"/></svg>Luz Prendida</a><a href="#puerta">Escríbeme</a></div></div>
+ <div class="dicho"><div class="w"><h1><span>Si no puedes ir,</span> <span>voy yo.</span></h1><p>Enfermería en tu casa,<br>en Talca y alrededores.</p></div></div>
+ <div class="casa"><div class="muro"></div><div class="brillo"></div><div class="alero"></div>
+  <div class="vent"><div class="marco"></div>
+   <div class="dentro"><svg viewBox="0 0 410 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h410v500H0z" fill="none"/><g opacity=".5"><path d="M24 70h84v104H24z" fill="#c98b45"/><path d="M33 79h66v86H33z" fill="#fff1d2"/><path d="M33 150l24-28 16 16 26-34v61H33z" fill="#d9a766"/></g></svg>
+    <svg viewBox="0 0 410 500" preserveAspectRatio="none" aria-hidden="true"><path d="M410 0v500h-52q26-120 10-250T340 0z" fill="#fffaf0"/><path d="M410 0v500h-20q10-160-6-290T372 0z" fill="#f1dcb4"/><path d="M352 0q26 130 24 250t-14 250" fill="none" stroke="#e3c793" stroke-width="3"/><path d="M0 0v500h26q-12-120 0-250T50 0z" fill="#fffaf0"/><path d="M0 0v500h8q-6-150 2-290T24 0z" fill="#f1dcb4"/><path d="M0 0h410v18q-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0-20 14-41 0z" fill="#fffaf0"/></svg>
+    <svg class="ester" viewBox="0 0 410 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ester, una enfermera dibujada, saluda desde la ventana">
+     <path d="M92 500V392q0-66 66-78l44-12 44 12q66 12 66 78v108z" fill="#19818e"/><path d="M246 314q66 12 66 78v108h-42V392q0-52-40-82z" fill="#136b77"/>
+     <path d="M160 312l42 62 42-62-14-6-28 38-28-38z" fill="#eaf5f3"/><path d="M174 306l28 42 28-42z" fill="#c98459"/>
+     <use href="#cara" x="72" y="46" width="260" height="286"/>
+     <path d="M166 312q-12 50 6 78 20 20 34 46M240 312q12 40 2 74" fill="none" stroke="#1f3f60" stroke-width="7" stroke-linecap="round"/><circle cx="208" cy="444" r="14" fill="#cfe0df"/><circle cx="208" cy="444" r="7.500" fill="#1f3f60"/><path d="M242 384q-12 4-12 20M242 384q12 4 12 20" fill="none" stroke="#1f3f60" stroke-width="6" stroke-linecap="round"/>
+     <g transform="translate(150 -14)"><path d="M118 396h12v12h-12z" fill="#ffd487"/><path d="M124 408v8" stroke="#ffd487" stroke-width="4"/><circle cx="124" cy="425" r="11" fill="#ffd487"/><circle cx="124" cy="425" r="7.500" fill="#fff"/><path d="M124 420v5h4" stroke="#1f3f60" stroke-width="2" fill="none"/></g>
+     <path d="M306 366q30 40 34 92" stroke="#136b77" stroke-width="58" stroke-linecap="round" fill="none"/>
+     <g class="mano" style="transform-origin:344px 462px"><path d="M344 462q6-60-2-116" stroke="#d8966a" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M322 414h44" stroke="#1f3f60" stroke-width="9"/><g transform="translate(338 286) scale(1.180) rotate(4)"><path d="M-2 0l-1-26M9-2l4-30M20-1l9-26M-13 6l-9-20" stroke="#d8966a" stroke-width="11.500" stroke-linecap="round" fill="none"/><path d="M30 14q14 0 17-14" stroke="#d8966a" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M-19 4q22-12 46 0 6 26-8 38h-26q-16-14-12-38z" fill="#d8966a"/><path d="M-6 20q12 8 24 0" stroke="#b9754d" stroke-width="2.500" fill="none" stroke-linecap="round"/></g></g>
+     <path d="M98 384q-26 40-22 92" stroke="#1b8a97" stroke-width="54" stroke-linecap="round" fill="none"/><path d="M86 484q70-12 146-2" stroke="#d8966a" stroke-width="36" stroke-linecap="round" fill="none"/></svg></div>
+   <div class="hoja i"></div><div class="hoja d"></div>
+   <div class="alf"></div>
+   <svg class="flores" viewBox="0 0 502 130" aria-hidden="true"><use href="#cardenal" x="-4" y="10" width="112" height="121"/><use href="#cardenal" x="74" y="38" width="86" height="93"/><use href="#cardenal" x="398" y="6" width="116" height="125"/></svg>
+   <p class="placa">Ester<small>Enfermera</small></p>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="carta"><div class="haz"></div>
+ <svg class="michi" viewBox="0 0 220 260" aria-hidden="true"><path d="M168 246q-100 18-168 14h190z" fill="#06222b"/><path class="cola" d="M150 232q54 8 48-48" stroke="#c98437" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M50 244q-14-92 28-134h48q40 40 30 134-54 14-106 0z" fill="#d9934a"/><path d="M126 110q40 40 30 134-12 4-26 6 16-86-22-140z" fill="#ffc876"/><path d="M66 58l-2-42 34 22zM138 58l2-42-34 22z" fill="#c98437"/><path d="M138 58l2-42-34 22z" fill="#ffc876"/><ellipse cx="102" cy="78" rx="44" ry="41" fill="#e8a14f"/><path d="M108 37q38 4 38 41t-38 41q22-12 22-41t-22-41z" fill="#ffd08a"/><path d="M90 44v20M102 42v24M114 44v20M72 150l24 8M66 178l28 7M64 206l28 4" stroke="#b8722c" stroke-width="7" stroke-linecap="round" fill="none"/></svg><div class="w"><div>
+ <p>Pedir ayuda cuesta. Abrirle la puerta a alguien cuando uno no se siente bien, también.</p>
+ <p>Por eso voy yo hasta tu casa. Tú te quedas en tu sillón, con tu manta, tus cosas y tu gente cerca. Yo llego con lo que sé hacer y con tiempo para escucharte.</p>
+ <p class="firma">Ester<small>Enfermera de Luz Prendida</small></p>
+</div></div></section>
+
+<section class="hogar" id="cuidados">
+ <div class="w intro"><h2>Prende la luz donde me necesites</h2><p>Cada ventana es un cuidado que puedo llevarte. Tócala y queda en tu mensaje. Trabajo siempre con la indicación de tu médico.</p></div>
+ <div class="edif"><svg class="techo" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210V150L720 8l720 142v60z" fill="#072430"/><path d="M0 210v-34L720 36l720 140v34z" fill="#0f4b56"/><path d="M0 176L720 36l720 140v-12L720 22 0 164z" fill="#cfe0df"/></svg>
+  <div class="pared"><form id="ventanas" class="w vs"></form>
+   <svg class="jardin" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 170V96q60-40 120 0 50-46 110-4 60-50 130 2 70-44 130 6 70-50 140-2 60-44 130 4 60-52 130-4 70-44 130 6 60-50 130-4 60-44 120 2 60-40 130-2 25-16 40-14v84z" fill="#0c3f4a"/><path d="M0 170v-34q90-34 180 0t190-2 190 4 190-6 190 6 190-4 310 0v36z" fill="#0a2f3a"/><g fill="#e8695c"><circle cx="112" cy="104" r="7"/><circle cx="246" cy="96" r="6"/><circle cx="372" cy="112" r="7"/><circle cx="520" cy="98" r="6"/><circle cx="668" cy="110" r="7"/><circle cx="820" cy="98" r="6"/><circle cx="968" cy="112" r="7"/><circle cx="1096" cy="98" r="6"/><circle cx="1236" cy="106" r="7"/><circle cx="1368" cy="102" r="6"/></g></svg></div></div>
+</section>
+
+<section class="visita" id="visita" data-p="1"><div class="g">
+ <div class="escena"><svg viewBox="0 0 800 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Una sala con un sillón, una lámpara y un gato. A medida que avanza la visita se enciende la luz y amanece en la ventana.">
+  <defs><radialGradient id="g1"><stop offset="0" stop-color="#ffdf9c"/><stop offset=".45" stop-color="#ffd487" stop-opacity=".5"/><stop offset="1" stop-color="#ffd487" stop-opacity="0"/></radialGradient>
+   <linearGradient id="g2" x2="0" y2="1"><stop offset="0" stop-color="#8fcfd2"/><stop offset=".6" stop-color="#ffe2b0"/><stop offset="1" stop-color="#ffc58c"/></linearGradient>
+   <linearGradient id="g3" x2="0" y2="1"><stop offset="0" stop-color="#072430"/><stop offset="1" stop-color="#1c6a77"/></linearGradient>
+   <clipPath id="cv"><path d="M104 96h230v270H104z"/></clipPath></defs>
+  <path d="M0 0h800v570H0z" fill="#1a6b77"/><path class="x e2 e3 e4" d="M0 0h800v570H0z" fill="#2b8791"/><path class="x e5" d="M0 0h800v570H0z" fill="#f6dfb4"/>
+  <path d="M0 570h800v190H0z" fill="#0d434f"/><path class="x e2 e3 e4" d="M0 570h800v190H0z" fill="#8c5a3a"/><path class="x e5" d="M0 570h800v190H0z" fill="#c98f5e"/>
+  <path d="M0 548h800v24H0z" fill="#0f4e5a"/><path class="x e2 e3 e4" d="M0 548h800v24H0z" fill="#e6efe9"/><path class="x e5" d="M0 548h800v24H0z" fill="#fff"/>
+  <!-- ventana -->
+  <path d="M90 82h258v298H90z" fill="#eaf5f3"/><g clip-path="url(#cv)"><path d="M104 96h230v270H104z" fill="url(#g3)"/><g fill="#fff"><circle cx="140" cy="130" r="2.500"/><circle cx="196" cy="168" r="2"/><circle cx="166" cy="216" r="2"/><circle cx="300" cy="190" r="2.500"/><circle cx="250" cy="122" r="2"/></g><circle cx="286" cy="142" r="19" fill="#ffeac4"/><circle cx="278" cy="136" r="17" fill="#0f3f4c"/>
+   <g class="x e5"><path d="M104 96h230v270H104z" fill="url(#g2)"/><circle cx="236" cy="296" r="34" fill="#fff6df"/></g>
+   <path d="M104 330l50-46 30 20 44-54 60 62 46-26v80H104z" fill="#135260"/><path class="x e5" d="M104 330l50-46 30 20 44-54 60 62 46-26v80H104z" fill="#5fa9ae"/></g>
+  <path d="M213 96h12v270h-12zM104 226h230v12H104z" fill="#eaf5f3"/><path d="M76 378h286v15H76z" fill="#fff"/>
+  <path d="M84 66h50q8 160-34 330H70q-6-190 14-330zM354 66h-50q-8 160 34 330h30q6-190-14-330z" fill="#d6e7e5"/><path d="M100 66q6 160-20 330M338 66q-6 160 20 330M118 66q6 130-14 250M320 66q-6 130 14 250" stroke="#a9c9c8" stroke-width="3" fill="none"/><path d="M62 58h314v10H62z" fill="#8c5a3a"/>
+  <!-- cuadros -->
+  <g><path d="M404 120h92v112h-92z" fill="#8c5a3a"/><path d="M413 129h74v94h-74z" fill="#fff1d6"/><circle cx="437" cy="168" r="11" fill="#c98f5e"/><circle cx="463" cy="172" r="9" fill="#a96d42"/><path d="M420 223q0-40 17-40t18 40zM448 223q0-36 15-36t17 36z" fill="#19818e"/><path d="M448 223q0-36 15-36t17 36z" fill="#e8695c"/><path d="M420 160h84" stroke="none"/><path d="M512 158h66v52h-66z" fill="#eaf5f3"/><path d="M519 165h52v38h-52z" fill="#7fb09b"/><path d="M519 203l18-20 12 12 10-10 12 18z" fill="#2f7d68"/></g>
+  <!-- puerta -->
+  <path d="M676 176h124v394H676z" fill="#eaf5f3"/><path d="M690 190h110v380H690z" fill="#0b3844"/><path class="x e5" d="M690 190h110v380H690z" fill="#ffe9c2"/>
+  <g class="x e1"><path d="M690 190h110v380H690z" fill="#0b3844"/><path d="M690 570V420q50-30 110-20v170z" fill="#124e5b"/><circle cx="742" cy="246" r="60" fill="url(#g1)"/><path d="M734 190h16v26h-16z" fill="#eaf5f3"/><circle cx="742" cy="226" r="13" fill="#ffeac4"/><path d="M690 190l-46 26v372l46-18z" fill="#c8483d"/><path d="M682 232l-28 14v110l28-10z" fill="#ffd487"/></g>
+  <g class="x e2 e3 e4 e5"><path d="M690 190h110v380H690z" fill="#d95a4e"/><path d="M710 214h72v120h-72z" fill="#fff"/><path d="M717 221h26v49h-26zM749 221h26v49h-26zM717 277h26v50h-26zM749 277h26v50h-26z" fill="#1c6a77"/><circle cx="706" cy="396" r="7" fill="#ffd487"/><path d="M712 440h68v96h-68z" fill="none" stroke="#b34439" stroke-width="4"/></g>
+  <g class="x e5"><path d="M717 221h26v49h-26zM749 221h26v49h-26zM717 277h26v50h-26zM749 277h26v50h-26z" fill="#ffe9c2"/></g>
+  <!-- alfombra -->
+  <ellipse cx="400" cy="676" rx="300" ry="56" fill="#0f5a66"/><ellipse class="x e2 e3 e4 e5" cx="400" cy="676" rx="300" ry="56" fill="#19818e"/><ellipse cx="400" cy="676" rx="262" ry="44" fill="none" stroke="#8fcfd2" stroke-width="4" opacity=".55"/>
+  <!-- lampara -->
+  <circle class="x e2 e3 e4" cx="600" cy="276" r="290" fill="url(#g1)"/>
+  <path d="M594 300h12v330h-12z" fill="#dcb06a"/><ellipse cx="600" cy="632" rx="46" ry="11" fill="#b98a47"/><path d="M560 214h80l34 96H526z" fill="#a98a5c"/><path class="x e2 e3 e4" d="M560 214h80l34 96H526z" fill="#fff0cc"/><path class="x e5" d="M560 214h80l34 96H526z" fill="#fff7e6"/><path d="M526 302h148v8H526z" fill="#dcb06a"/>
+  <!-- sillon -->
+  <g><ellipse cx="410" cy="654" rx="176" ry="16" fill="#0004"/><path d="M286 610h22v42h-16zM512 610h22l-6 42h-16z" fill="#6b4126"/>
+   <path d="M290 408q0-74 74-74h92q74 0 74 74v190H290z" fill="#2b496b"/><path d="M456 334q74 0 74 74v190h-34V408q0-60-60-74z" fill="#223c59"/>
+   <path d="M304 500h212v66H304z" fill="#365a82"/><path d="M304 558h212v50H304z" fill="#2b496b"/>
+   <path d="M254 470q0-28 28-28t28 28v148h-42q-14 0-14-16zM566 470q0-28-28-28t-28 28v148h42q14 0 14-16z" fill="#3a6190"/><path d="M566 470q0-28-28-28 14 6 14 30v146q14 0 14-16z" fill="#2b496b"/><path d="M254 604h312v14H254z" fill="#223c59"/></g>
+  <!-- manta -->
+  <g><path d="M300 338q46-14 86-4l8 232q-54 18-104 2-6-160 10-230z" fill="#f4e3c1"/><path d="M296 380l94-4M293 420l98-2M291 462l101-1M290 506l103 0" stroke="#e8695c" stroke-width="8"/><path d="M294 400l97-3M291 442l101-1M290 484l102 0" stroke="#19818e" stroke-width="4"/><path d="M292 566v18M306 570v18M320 572v18M334 574v18M348 573v18M362 572v18M376 570v18M390 566v18" stroke="#f4e3c1" stroke-width="5" stroke-linecap="round"/></g>
+  <path d="M432 452q36-16 66 4 10 34-2 58-34 12-66 0-10-32 2-62z" fill="#e8a14f"/><path d="M432 452q36 10 66 4M430 514q30-14 66 0" stroke="#c98437" stroke-width="3" fill="none"/>
+  <!-- pantuflas -->
+  <g fill="#c8483d"><path d="M356 676q0-14 20-14h30q10 0 10 14z"/><path d="M424 682q0-14 20-14h30q10 0 10 14z"/></g><path d="M388 662h18q10 0 10 14h-20zM456 668h18q10 0 10 14h-20z" fill="#fff1d6"/>
+  <!-- mesita -->
+  <g><path d="M170 536h14l-8 118h-10zM226 536h-14l8 118h10z" fill="#6b4126"/><ellipse cx="198" cy="532" rx="68" ry="13" fill="#8c5a3a"/><ellipse cx="198" cy="527" rx="68" ry="13" fill="#b47a4d"/>
+   <path d="M206 490h38v26q0 10-10 10h-18q-10 0-10-10z" fill="#fff"/><path d="M244 496q16 0 14 12t-16 10" fill="none" stroke="#fff" stroke-width="5"/><path d="M206 500h38v5h-38z" fill="#19818e"/><g class="x e2 e3 e4 e5"><path class="vapor" d="M216 482q-8-10 0-20t0-20M234 482q-8-10 0-20t0-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></g>
+   <g class="x e3 e4"><path d="M146 470l44-6 5 58-44 6z" fill="#fff"/><path d="M153 482l28-4M154 492l30-4M155 502l22-3" stroke="#8fb9bb" stroke-width="3"/><path d="M178 506l10-2 1 10-10 2z" fill="#e8695c"/></g></g>
+  <!-- maletin -->
+  <g class="x e2 e3 e4"><ellipse cx="196" cy="684" rx="70" ry="9" fill="#0003"/><path d="M168 606q0-22 28-22t28 22" fill="none" stroke="#0f5a66" stroke-width="9"/><path d="M130 604h132q8 0 8 8v64q0 8-8 8H130q-8 0-8-8v-64q0-8 8-8z" fill="#fff"/><path d="M122 616h148v10H122z" fill="#d6e7e5"/><path d="M188 622h16v14h14v16h-14v14h-16v-14h-14v-16h14z" fill="#19818e"/></g>
+  <!-- suero -->
+  <g class="x e4"><path d="M640 330h7v316h-7z" fill="#dfecec"/><path d="M612 332q0-8 8-8h46q8 0 8 8M612 652l32-14 32 14" stroke="#dfecec" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M596 344h34q5 0 5 5v58q0 14-14 14h-16q-14 0-14-14v-58q0-5 5-5z" fill="#fff" stroke="#8fcfd2" stroke-width="3"/><path d="M592 374h42v32q0 14-14 14h-14q-14 0-14-14z" fill="#8fdcdc"/><path d="M613 421v24q0 60-50 58t-40 24" stroke="#fff" stroke-width="3.500" fill="none"/></g>
+  <!-- gato en la alfombra / en el sillón -->
+  <g class="x e1 e2 e3 e4"><path class="cola" d="M642 676q40 4 44-28" stroke="#e8a14f" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M568 690q-8-52 38-54t52 54z" fill="#e8a14f"/><circle cx="588" cy="640" r="23" fill="#f0b163"/><path d="M568 632l-2-26 20 12zM608 632l2-26-20 12z" fill="#e8a14f"/><path d="M578 642q4 4 8 0M592 642q4 4 8 0" stroke="#6b4126" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M586 649h5l-2.500 3z" fill="#c8483d"/><path d="M618 640l8 16M632 642l6 16" stroke="#c98437" stroke-width="5" stroke-linecap="round"/><ellipse cx="582" cy="688" rx="13" ry="6" fill="#fff1d6"/></g>
+  <g class="x e5"><path d="M326 508q4-52 74-54 82 0 84 54 0 12-14 12H340q-14 0-14-12z" fill="#e8a14f"/><path d="M470 516q-50 14-104 0" stroke="#c98437" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="362" cy="490" r="25" fill="#f0b163"/><path d="M341 480l-3-24 21 11zM384 480l3-24-21 11z" fill="#e8a14f"/><path d="M350 492q5 4 9 0M365 492q5 4 9 0" stroke="#6b4126" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M359 499h6l-3 3z" fill="#c8483d"/><path d="M410 462l4 18M430 463l2 18M450 470l-2 16" stroke="#c98437" stroke-width="6" stroke-linecap="round"/></g>
+  <path class="x e5" d="M104 366l230 0 200 394H60z" fill="#fff" fill-opacity=".26"/>
+ </svg></div>
+ <div class="mom">
+  <div class="on"><h2>Suena el timbre.</h2><p>Ya nos pusimos de acuerdo por WhatsApp en el día, la hora y el valor. No hay sorpresas.</p></div>
+  <div><h2>Primero conversamos.</h2><p>Dejo mi bolso, me lavo las manos y vemos juntos la indicación de tu médico. Me cuentas cómo has estado.</p></div>
+  <div><h2>Te explico antes de empezar.</h2><p>Qué voy a hacer y qué vas a sentir. Pregunta todo lo que quieras, dos veces si hace falta.</p></div>
+  <div><h2>Hago lo mío, con calma.</h2><p>La inyección, la curación, el suero. Lo que te indicaron, en tu sillón o en tu cama.</p></div>
+  <div><h2>Me voy, y tú ya estás en casa.</h2><p>Sin viaje de vuelta. Con tu manta, con los tuyos y con el gato.</p></div>
+ </div>
+</div></section>
+
+<section class="alba" id="puerta">
+ <svg class="cielo" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="560" cy="380" r="210" fill="#fff6dc" opacity=".55"/><circle cx="560" cy="380" r="74" fill="#fffaf0"/><path d="M0 440l110-90 70 50 150-150 90 90 60-46 170 160 100-60 160 120 530-60v306H0z" fill="#b4dad3"/><path d="M330 250l44 76-28 30 44 50-80-40-54 24zM480 294l38 52-16 24-44-30z" fill="#fff" opacity=".75"/><path d="M0 560q180-90 380-40t400-10 660 0v250H0z" fill="#a4cfbd"/><path d="M0 650q220-60 460-20t500-10 480 10v130H0z" fill="#8dbfa8"/></svg>
+ <div class="w"><form id="mensaje">
+  <h2>Cuando suene el timbre, soy&nbsp;yo.</h2>
+  <p class="frase">Hola Ester, <span class="el">necesito</span> <u id="que">una visita de enfermería</u> en <input id="comuna" aria-label="Comuna" placeholder="mi comuna" maxlength="40" autocomplete="off">. Me acomoda el <input id="dia" type="date" aria-label="Día que te acomoda">. Es para <select id="para" aria-label="Para quién es la visita"><option value="mí">mí</option><option value="alguien que quiero">alguien que quiero</option></select>.</p>
+  <div class="acc"><button class="wa" id="enviar" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button></div>
+  <p class="nota">En esta muestra no se envía nada: solo ves cómo queda el mensaje.</p>
+ </form>
+ <div class="port" id="port"><div class="muro"></div><div class="techito"></div><div class="entrada"></div>
+  <div class="puerta"><div class="foto"><svg viewBox="0 0 340 690" role="img" aria-label="Ester llega a la puerta con su bolso de enfermera y saluda">
+   <path d="M0 0h340v690H0z" fill="#ffdf9f"/><path d="M0 610h340v80H0z" fill="#b47a4d"/><path d="M0 596h340v15H0z" fill="#fff6e4"/><g transform="translate(16 -36)"><path d="M232 90h84v106h-84z" fill="#8c5a3a"/><path d="M241 99h66v88h-66z" fill="#fff1d6"/><path d="M241 187v-22l20-24 16 16 12-12 18 20v22z" fill="#7fb09b"/></g>
+   <ellipse cx="172" cy="668" rx="112" ry="12" fill="#5b3b12" opacity=".3"/>
+   <path d="M126 402h92l8 240h-44l-10-170-14 170h-44z" fill="#136b77"/><path d="M172 402h46l8 240h-44l-10-170z" fill="#0f5a66"/>
+   <path d="M108 668q-2-26 22-28h28v28zM238 668q2-26-22-28h-34v28z" fill="#fff"/><path d="M106 662h54v9h-54zM180 662h60v9h-60z" fill="#e8695c"/>
+   <path d="M120 420V262q0-40 32-46l20-6 20 6q36 6 36 46v158q-54 14-108 0z" fill="#19818e"/><path d="M150 214l22 36 22-36-7-3-15 20-15-20z" fill="#eaf5f3"/><path d="M158 211l14 21 14-21z" fill="#c98459"/>
+   <path d="M148 216q-38 8-42 52l-2 168q20 6 38 4zM196 216q38 8 42 52l4 168q-20 6-38 4z" fill="#1f3f60"/><path d="M196 216q38 8 42 52l4 168q-10 4-20 4l-6-172q-2-34-20-52z" fill="#18324d"/>
+   <use href="#cara" x="94" y="57" width="156" height="172"/>
+   <path d="M228 262q26 56 22 128" stroke="#18324d" stroke-width="36" stroke-linecap="round" fill="none"/><circle cx="250" cy="410" r="15" fill="#c98459"/>
+   <path d="M226 436q0-24 24-24t24 24" fill="none" stroke="#0f5a66" stroke-width="8"/><path d="M196 434h108q8 0 8 8v74q0 8-8 8H196q-8 0-8-8v-74q0-8 8-8z" fill="#fff"/><path d="M188 448h124v9H188z" fill="#d6e7e5"/><path d="M243 464h14v13h13v14h-13v13h-14v-13h-13v-14h13z" fill="#19818e"/>
+   <path d="M118 260q-34 36-46 74" stroke="#274c73" stroke-width="36" stroke-linecap="round" fill="none"/>
+   <g class="mano" style="transform-origin:72px 336px"><path d="M72 336q-14-40-10-78" stroke="#274c73" stroke-width="32" stroke-linecap="round" fill="none"/><path d="M61 252l0-14" stroke="#d8966a" stroke-width="21" fill="none"/><g transform="translate(66 204) scale(-.780 .780)"><path d="M-2 0l-1-26M9-2l4-30M20-1l9-26M-13 6l-9-20" stroke="#d8966a" stroke-width="11.500" stroke-linecap="round" fill="none"/><path d="M30 14q14 0 17-14" stroke="#d8966a" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M-19 4q22-12 46 0 6 26-8 38h-26q-16-14-12-38z" fill="#d8966a"/><path d="M-6 20q12 8 24 0" stroke="#b9754d" stroke-width="2.500" fill="none" stroke-linecap="round"/></g></g></svg></div><div class="hj"></div></div><i class="timbre"></i>
+  <svg class="pots" viewBox="0 0 620 200" aria-hidden="true"><use href="#cardenal" x="62" y="36" width="150" height="163"/><use href="#cardenal" x="16" y="92" width="100" height="108"/><use href="#cardenal" x="432" y="28" width="158" height="171"/><path d="M214 176h186l16 22H198z" fill="#a9713f"/><path d="M222 182h170" stroke="#d9a766" stroke-width="3"/></svg></div>
+ </div>
+</section>
+
+<section class="datos"><div class="w">
+ <div><h3>Ten a mano la receta</h3><p>Para inyecciones, suero y remedios a la vena necesito ver la indicación de tu médico. Una foto basta.</p></div>
+ <div><h3>El valor, antes de agendar</h3><p>Depende del cuidado y de tu comuna. Te lo digo por WhatsApp y recién ahí decides.</p></div>
+ <div><h3>Si es una urgencia</h3><p>No esperes una visita. Llama al SAMU, <a href="tel:131">131</a>, o anda al servicio de urgencia más cercano.</p></div>
+ <div><h3>Quién te cuida</h3><p>En el sitio de una enfermera real, aquí van su foto, su número de registro y su horario.</p></div>
+</div></section>
+</main>
+<footer><div class="w"><span>Luz Prendida y Ester son inventadas. Dibujos, textos y página de <a href="https://digitalizalab.cl/">Digitaliza Lab</a>.</span></div></footer>
+<a class="pill" id="pill" href="#puerta"></a>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt">Así llegaría el mensaje</h3><p>En el sitio de tu negocio, este botón abre WhatsApp con el texto escrito:</p><p class="msj" id="dm"></p><button class="wa" id="cerrar" type="button">Volver a la página</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let z=7;const az=()=>(z=(z*16807)%2147483647)/2147483647;
+$('estrellas').innerHTML=Array.from({length:150},()=>[az()*1440,az()*az()*600]).filter(([x,y])=>y<150&&!(y>14&&y<104)&&!(x>590&&x<850&&y>70)||x<70).map(([x,y])=>`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(.7+az()*1.500).toFixed(1)}" opacity="${(.35+az()*.65).toFixed(2)}"/>`).join('');
+
+// cada ventana: nombre, cómo se nombra en el mensaje, qué es, y su dibujo (200x150)
+const mesa='<path d="M0 118h200v32H0z" fill="var(--m)"/><path d="M0 112h200v9H0z" fill="var(--b)"/>';
+const S=[
+ {n:'Inyecciones',m:'una inyección',t:'El medicamento que te recetaron, bajo la piel o en el músculo.',
+  d:mesa+'<g transform="rotate(-24 100 80)"><path d="M46 70h76v22H46z" fill="var(--b)"/><path d="M78 70h44v22H78z" fill="var(--a)"/><path d="M122 76h12v10h-12z" fill="var(--d)"/><path d="M134 80h36v2.500h-36z" fill="var(--d)"/><path d="M26 78h22v6H26zM22 68h6v26h-6zM42 62h6v38h-6z" fill="var(--d)"/></g><path d="M30 84h22v28H30z" fill="var(--a)"/><path d="M33 74h16v10H33z" fill="var(--c)"/><path d="M30 92h22v11H30z" fill="var(--b)"/>'},
+ {n:'Remedios a la vena',m:'un remedio a la vena',t:'Lo preparo y lo paso lento, como lo dejó escrito tu médico.',
+  d:mesa+'<path d="M74 48h52q8 0 8 8v56H66V56q0-8 8-8z" fill="var(--a)"/><path d="M80 32h40v16H80z" fill="var(--b)"/><path d="M76 22h48v13H76z" fill="var(--c)"/><path d="M66 66h68v32H66z" fill="var(--b)"/><path d="M95 71h10v6.500h6.500v10H105V94H95v-6.500h-6.500v-10H95z" fill="var(--a)"/><path d="M152 84h16v28h-16z" fill="var(--a)"/><path d="M155 74h10v10h-10z" fill="var(--c)"/>'},
+ {n:'Curaciones',m:'una curación',t:'Limpio la herida, la reviso y la dejo cubierta con apósito nuevo.',
+  d:mesa+'<ellipse cx="66" cy="88" rx="32" ry="25" fill="var(--b)"/><path d="M66 63h34v50H66z" fill="var(--b)"/><path d="M98 100h64v12H98z" fill="var(--b)"/><circle cx="66" cy="88" r="13" fill="var(--a)"/><path d="M72 63h2v50h-2zM84 63h2v50h-2z" fill="var(--a)" opacity=".3"/><g transform="rotate(-28 140 62)"><path d="M104 50h72q12 0 12 12t-12 12h-72q-12 0-12-12t12-12z" fill="var(--c)"/><path d="M127 50h26v24h-26z" fill="var(--b)"/><g fill="var(--c)"><circle cx="135" cy="58" r="2"/><circle cx="145" cy="58" r="2"/><circle cx="135" cy="66" r="2"/><circle cx="145" cy="66" r="2"/></g></g>'},
+ {n:'Retiro de puntos',m:'retiro de puntos',t:'Los saco en la fecha que te indicaron y miro cómo va cerrando.',
+  d:mesa+'<g fill="none" stroke="var(--d)" stroke-width="7"><circle cx="48" cy="96" r="13"/><circle cx="48" cy="52" r="13"/></g><path d="M59 60l80 34-4 8-80-32zM59 88l80-38-4-8-80 36z" fill="var(--a)"/><circle cx="88" cy="74" r="4" fill="var(--b)"/><path d="M146 26q14 16 6 34t10 40" fill="none" stroke="var(--b)" stroke-width="5" stroke-linecap="round"/><path d="M143 36l18-5M145 52l18-1M143 68l18 1M148 84l17 1" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/>'},
+ {n:'Suero',m:'suero',t:'Instalo el suero y lo controlo mientras pasa.',
+  d:mesa+'<path d="M97 10h6v104h-6z" fill="var(--d)"/><path d="M68 16h64" stroke="var(--d)" stroke-width="6" stroke-linecap="round"/><path d="M52 24h38q6 0 6 6v44q0 14-14 14H60q-14 0-14-14V30q0-6 6-6z" fill="var(--b)"/><path d="M46 48h50v26q0 14-14 14H60q-14 0-14-14z" fill="var(--a)"/><path d="M71 88v10M71 102q0 14 30 12t54-22" fill="none" stroke="var(--b)" stroke-width="4"/><path d="M66 90h10v13H66z" fill="var(--c)"/><path d="M128 58q12 0 12 14v40h-24V72q0-14 12-14z" fill="var(--c)" opacity="0"/><path d="M136 84h38v28h-38z" fill="var(--b)"/><path d="M174 90q12 0 10 10t-10 8" fill="none" stroke="var(--b)" stroke-width="4"/>'},
+ {n:'Una noche acompañada',m:'compañía de noche',t:'Me quedo despierta yo, para que quien te cuida pueda dormir.',
+  d:mesa+'<path d="M58 20a30 30 0 1 0 34 40 25 25 0 0 1-34-40z" fill="var(--b)"/><path d="M118 44h44l16 38h-76z" fill="var(--c)"/><path d="M137 82h6v26h-6zM122 106h36v7h-36z" fill="var(--d)"/><path d="M34 88h30v16q0 8-8 8H42q-8 0-8-8z" fill="var(--a)"/><path d="M64 92q11 0 9 9t-10 7" fill="none" stroke="var(--a)" stroke-width="4"/>'}];
+$('ventanas').innerHTML=S.map((s,i)=>`<label class="v"><input type="checkbox" id="s${i}"><span class="vid"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s.d}</svg><i class="h l"></i><i class="h r"></i></span><h3>${s.n}</h3><p>${s.t}</p><span class="est">Prender</span></label>`).join('');
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+let msj='';const arma=()=>{
+ const e=S.filter((s,i)=>$('s'+i).checked),c=$('comuna').value.trim(),d=$('dia').value,p=$('para').value;
+ for(let i=0;i<S.length;i++)$('s'+i).closest('.v').querySelector('.est').textContent=$('s'+i).checked?'En tu mensaje':'Prender';
+ const q=lista(e.map(s=>s.m))||'una visita de enfermería';$('que').textContent=q;
+ let f='';if(d){const[a,m,n]=d.split('-').map(Number);f=new Intl.DateTimeFormat('es-CL',{weekday:'long',day:'numeric',month:'long'}).format(new Date(a,m-1,n)).replace(',','')}
+ msj=`Hola Ester, necesito ${q} a domicilio${c?' en '+c:''}.${f?` Me acomoda el ${f}.`:''} Es para ${p}.`;
+ $('pill').textContent=e.length==1?'1 cuidado elegido. Escríbeme':`${e.length} cuidados elegidos. Escríbeme`;pastilla();
+};
+let cerca=false;const pastilla=()=>$('pill').classList.toggle('ver',!cerca&&S.some((s,i)=>$('s'+i).checked));
+for(const f of['ventanas','mensaje']){$(f).addEventListener('input',arma);$(f).addEventListener('change',arma);$(f).addEventListener('submit',e=>{e.preventDefault();if(f=='mensaje'){$('dm').textContent=msj;$('dlg').showModal()}})}
+$('cerrar').addEventListener('click',()=>$('dlg').close());
+const n=new Date();$('dia').min=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+arma();
+new IntersectionObserver(l=>{cerca=l.at(-1).isIntersecting;pastilla()}).observe($('puerta'));
+const V=$('visita'),M=[...V.querySelectorAll('.mom>div')];
+const paso=()=>{const y=innerHeight*(innerWidth>860?.55:.8);let k=0;M.forEach((m,i)=>{if(m.getBoundingClientRect().top<y)k=i});M.forEach((m,i)=>m.classList.toggle('on',i==k));if(V.dataset.p!=k+1)V.dataset.p=k+1};
+addEventListener('scroll',paso,{passive:true});addEventListener('resize',paso);paso();
+const puerta=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){$('port').classList.add('abre');puerta.disconnect()}},{threshold:.45});
+if(quieto)$('port').classList.add('abre');else puerta.observe($('port'));
+}
+</script>
+</body></html>
