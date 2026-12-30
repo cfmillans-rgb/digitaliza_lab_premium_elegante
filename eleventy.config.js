@@ -38,7 +38,7 @@ module.exports = function (eleventyConfig) {
         { '@type': 'ListItem', position: 3, name: a.h1, item: a.url } ] },
       { '@type': 'BlogPosting', headline: a.h1, description: a.description,
         datePublished: a.published, dateModified: a.modified, inLanguage: 'es-CL', wordCount: a.palabras,
-        image: empresa.url + '/assets/img/og-image.png',
+        image: empresa.url + '/assets/img/og-image.png?v=4',
         author: { '@type': 'Organization', name: 'Equipo ' + empresa.nombre, url: empresa.url + '/' },
         publisher: { '@type': 'Organization', name: empresa.nombre, url: empresa.url + '/', logo: { '@type': 'ImageObject', url: empresa.url + '/assets/img/logo-512.png' } },
         mainEntityOfPage: a.url } ] }, null, 2));
