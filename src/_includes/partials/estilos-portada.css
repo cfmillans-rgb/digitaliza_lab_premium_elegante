@@ -85,6 +85,9 @@
     .vista { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
     .vista .win { position: absolute; left: min(1.375rem, 6.9vw); top: 0.375rem; width: 118%; }
     .vista .win + .cel { position: absolute; right: min(1.375rem, 6.9vw); top: min(5.75rem, 28.75vw); width: 42%; box-shadow: 0 0 0 5px var(--color-block), 0 0 0 11px var(--color-tint); }
+    /* Visión Inspección: el celular va a la izquierda, sobre el texto de la ventana, para dejar a la vista el edificio */
+    .vista-1 .win { width: 100%; }
+    .vista-1 .win + .cel { right: auto; left: calc(min(1.375rem, 6.9vw) + 5.2%); top: calc(8.5vw + 13px); width: 44%; }
     .vista-3 { display: flex; gap: min(1.125rem, 5.7vw); padding: 0.375rem min(1.375rem, 6.9vw) 0; }
     .vista-3 .cel { flex: 0 0 58%; align-self: flex-start; }
     .proyectos-m { margin-top: 0.875rem; }
@@ -418,6 +421,12 @@
       .btn-chat span { padding-left: 1rem; }
       .formulario { padding: 2rem; }
       .formulario form { grid-template-columns: 1fr; }
+    }
+
+    /* Bajo 1.260 px la ventana sola cortaría el edificio de Visión Inspección: va entera y con el celular delante, como en pantallas chicas */
+    @media (min-width: 56.25em) and (max-width: 78.74em) {
+      .vista-1 .win, .vista-1 .win img { height: auto; }
+      .vista-1 .win + .cel { display: block; left: calc(3.5rem + 5.2%); top: calc(3.5rem + 4.8vw + 11px); }
     }
 
     /* Con espacio, las dos formas de pago van lado a lado: la casilla sobre Webpay y los dos botones a la misma altura */
