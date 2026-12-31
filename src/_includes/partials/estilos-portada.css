@@ -65,6 +65,11 @@
     .inicio-p { font-size: 1.375rem; font-weight: 750; }
     .inicio-p strong { font-size: min(3.75rem, 19vw); font-weight: 850; letter-spacing: -0.05em; line-height: 0.9; }
     .inicio-p small { display: block; margin-top: 0.375rem; font-size: 1rem; font-weight: 600; }
+    /* Botones: los dos primeros en una fila y el de WhatsApp debajo, del ancho de los dos */
+    .inicio .fila { max-width: 21.5rem; }
+    .inicio .fila > * { flex: 1 1 auto; }
+    .inicio .fila > .inicio-wa { flex-basis: 100%; }
+    @media (max-width: 22em) { .inicio-wa .ico { display: none; } }  /* sin el ícono, el texto cabe en pantallas angostas */
     .inicio-v { display: flex; gap: min(1rem, 5vw); height: min(11.375rem, 51vw); margin: 1rem 12px 0 0; }  /* el borde de abajo siempre corta los celulares */
     .inicio-v .cel { flex: 1; align-self: flex-start; }
     .inicio-v .cel:nth-child(1) { margin-top: min(2.75rem, 13.75vw); }
@@ -250,7 +255,7 @@
     /* Botón flotante de WhatsApp */
     #waFloat { position: fixed; right: min(1rem, 5vw); bottom: 1.25rem; z-index: 40; display: grid; place-items: center; width: min(3.375rem, 17vw); height: min(3.375rem, 17vw); border: 2px solid var(--color-bg); border-radius: 50%; background: var(--color-block); color: var(--color-bg); transition: transform 0.25s ease-out, opacity 0.2s; }
     #waFloat svg { width: min(1.6rem, 8.1vw); height: min(1.6rem, 8.1vw); }
-    /* Se esconde mientras se ve Contacto o el pie, también con el aviso de cookies abierto (consent.js.njk lo levanta) */
+    /* Se esconde mientras se ven los botones del inicio, Contacto o el pie, también con el aviso de cookies abierto (consent.js.njk lo levanta) */
     html body #waFloat.fuera { opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: transform 0.25s ease-out, opacity 0.2s, visibility 0s 0.25s; }
 
     @media (hover: hover) {
@@ -264,7 +269,7 @@
     @media (max-width: 56.24em) {
       .js .formulario[data-abierto="no"] form { display: none; }
       html:not(.js) .formulario h3 .mas { display: none; }
-      /* Desde 360 px los dos botones del inicio caben en una fila */
+      /* Desde 360 px los dos primeros botones del inicio caben en una fila */
       .inicio .fila > * { padding-left: clamp(0.6rem, 23.33vw - 4.5rem, 1.1875rem); padding-right: clamp(0.6rem, 23.33vw - 4.5rem, 1.1875rem); }
       /* Con la letra muy grande, estas columnas se achican en vez de correr la página hacia el lado */
       .precio-c, .renovacion, .pasos, .lista:not(.lista-2) { grid-template-columns: minmax(0, 1fr); }
@@ -295,6 +300,7 @@
       .inicio-p { font-size: 1.75rem; }
       .inicio-p strong { font-size: min(6.4vw, 5.75rem); }
       .inicio-p small { font-size: 1.1875rem; }
+      .inicio .fila { max-width: 22.75rem; }
       .inicio-v { align-self: end; gap: 1.625rem; height: min(30.5vw, 27.5rem); margin: 0; padding-right: 0.75rem; }  /* el borde de abajo siempre corta los celulares */
       .inicio-v .cel:nth-child(1) { margin-top: min(6.4vw, 5.75rem); }
       .inicio-v .cel:nth-child(2) { margin-top: 0.5rem; }
