@@ -51,16 +51,63 @@
         el.addEventListener('click', function () { track('book_consultation', { cta_id: this.dataset.cta || 'unknown' }); });
       });
 
-      /* -------- Lo que se abre: proyectos, testimonios, renovación y formulario --------
-         El CSS muestra u oculta según data-abierto y data-voz-activa. Aquí se cambia ese dato y se anuncia el estado. */
+      /* -------- Proyectos: una fila que avanza sola y también se desliza --------
+         El tiempo lo lleva el CSS: cuando la línea del nombre termina de llenarse (animationend), pasa el siguiente.
+         Se detiene con la pausa, el mouse encima, el dedo, el teclado o cuando la sección no está a la vista. */
       const panel = document.querySelector('.panel');
-      const proyectos = document.querySelectorAll('[data-proyecto]');
-      function abrirProyecto(n) {
-        panel.dataset.abierto = n;
-        proyectos.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.proyecto === String(n))));
+      const controles = document.querySelector('.panel-n');
+      const proyectos = controles.querySelectorAll('[data-proyecto]');
+      const pausa = controles.querySelector('.panel-p');
+      const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const detenido = new Set(['fuera']);
+      let actual = 0, espera = 0;
+      function detener(motivo, si) {
+        if (si) detenido.add(motivo); else detenido.delete(motivo);
+        controles.classList.toggle('quieto', detenido.size > 0);
+        controles.classList.toggle('parado', detenido.has('pausa'));
+        pausa.setAttribute('aria-label', detenido.has('pausa') ? 'Seguir' : 'Pausar');
       }
-      proyectos.forEach((b) => b.addEventListener('click', () => abrirProyecto(b.dataset.proyecto)));
+      function marcarProyecto(n) {
+        actual = n;
+        proyectos.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      }
+      function abrirProyecto(n) {
+        marcarProyecto((n + proyectos.length) % proyectos.length);
+        panel.scrollTo({ left: actual * panel.clientWidth, behavior: sinMovimiento.matches ? 'auto' : 'smooth' });
+      }
+      proyectos.forEach((b, i) => {
+        b.addEventListener('click', () => abrirProyecto(i));
+        b.addEventListener('animationend', () => abrirProyecto(i + 1));
+      });
+      panel.addEventListener('scroll', () => {
+        clearTimeout(espera);
+        espera = setTimeout(() => marcarProyecto(Math.round(panel.scrollLeft / panel.clientWidth) || 0), 140);
+      }, { passive: true });
+      panel.addEventListener('keydown', (e) => {
+        const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (paso) { e.preventDefault(); abrirProyecto(actual + paso); }
+      });
+      panel.addEventListener('touchstart', () => detener('dedo', true), { passive: true });
+      ['touchend', 'touchcancel'].forEach((t) => panel.addEventListener(t, () => detener('dedo', false)));
+      panel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') detener('mouse', true); });
+      panel.addEventListener('pointerleave', () => detener('mouse', false));
+      panel.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) detener('teclado', true); });
+      panel.addEventListener('focusout', () => detener('teclado', false));
+      pausa.addEventListener('click', () => detener('pausa', !detenido.has('pausa')));
+      detener('fuera', true);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((e) => detener('fuera', !e[e.length - 1].isIntersecting), { threshold: 0.35 }).observe(panel);
+        // Las capturas de los proyectos que aún no se ven cargan al acercarse a la sección, para que no aparezcan en blanco
+        const cerca = new IntersectionObserver((e) => {
+          if (!e.some((x) => x.isIntersecting)) return;
+          panel.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+          cerca.disconnect();
+        }, { rootMargin: '600px 0px' });
+        cerca.observe(panel);
+      }
 
+      /* -------- Lo que se abre: testimonios, renovación y formulario --------
+         El CSS muestra u oculta según data-abierto y data-voz-activa. Aquí se cambia ese dato y se anuncia el estado. */
       const voces = document.querySelector('.voces');
       const nombres = document.querySelectorAll('[data-voz]');
       function abrirVoz(n) {
@@ -94,7 +141,7 @@
          El desplazamiento lo hace el navegador (scroll-behavior y scroll-padding-top): aquí solo se abre antes lo que la persona viene a ver. */
       function alLlegar(hash) {
         if (hash === '#formulario') abrirFormulario();
-        if (hash === '#caso-menu-qr') abrirProyecto(2);
+        if (hash === '#caso-menu-qr') { abrirProyecto(2); detener('pausa', true); }
       }
       document.addEventListener('click', function (e) {
         const a = e.target.closest('a[href^="#"]');
@@ -102,8 +149,6 @@
       });
       window.addEventListener('hashchange', () => alLlegar(location.hash));
       alLlegar(location.hash);
-      // Al abrir el tercer proyecto se cierra el primero, que está más arriba: hay que volver a apuntar
-      if (location.hash === '#caso-menu-qr') document.getElementById('caso-menu-qr').scrollIntoView({ behavior: 'instant' });
 
       /* -------- WhatsApp flotante: se esconde mientras se ve Contacto o el pie -------- */
       const flotante = document.getElementById('waFloat');

@@ -308,46 +308,48 @@
         <h2 id="portafolio-title">Proyectos reales</h2>
         <p>Sitios y herramientas que hicimos para clientes y que hoy están en uso.</p>
       </div>
-      <div class="panel" data-abierto="0">
-        <ul class="panel-l">
-          <li class="panel-i">
-            <h3><button type="button" data-proyecto="0" aria-expanded="true" aria-controls="proyecto-vision"><span>Visión Inspección</span>{{ ico("mas", "mas") }}</button></h3>
-            <div class="panel-t" id="proyecto-vision">
-              <p><b>Videoinspección de aguas lluvias.</b> Sitio orientado a captar solicitudes, con una propuesta clara y profesional.</p>
-              <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer">Ver <span>vision<wbr>inspeccion.cl</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
-            </div>
-          </li>
-          <li class="panel-i">
-            <h3><button type="button" data-proyecto="1" aria-expanded="false" aria-controls="proyecto-johan"><span>Johan Alegría Photography</span>{{ ico("mas", "mas") }}</button></h3>
-            <div class="panel-t" id="proyecto-johan">
-              <p><b>Fotografía profesional.</b> Sitio que transmite elegancia y facilita las reservas por WhatsApp.</p>
-              <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer">Ver <span>johanalegria<wbr>photography.cl</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
-            </div>
-          </li>
-          <!-- Las capturas del menú ocultan los datos personales de la clienta, y no se enlaza el menú publicado porque los muestra -->
-          <li class="panel-i" id="caso-menu-qr">
-            <h3><button type="button" data-proyecto="2" aria-expanded="false" aria-controls="proyecto-menu"><span>Menú digital con QR</span>{{ ico("mas", "mas") }}</button></h3>
-            <div class="panel-t" id="proyecto-menu">
-              <p><b>Venta de empanadas.</b> El cliente arma su carrito y envía el pedido por WhatsApp. El local cambia su carta, su stock y su horario sin depender de nadie.</p>
-              <p class="nota">No enlazamos el menú publicado porque muestra datos personales de la clienta.</p>
-            </div>
-          </li>
-        </ul>
-        <div class="panel-v">
-          <div class="vista vista-1">
+      <ul class="panel" tabindex="0" aria-label="Tres proyectos, uno al lado del otro">
+        <li class="panel-i">
+          <div class="panel-t">
+            <h3>Visión Inspección</h3>
+            <p><b>Videoinspección de aguas lluvias.</b> Sitio orientado a captar solicitudes, con una propuesta clara y profesional.</p>
+            <a href="https://visioninspeccion.cl/" target="_blank" rel="noopener noreferrer">Ver <span>vision<wbr>inspeccion.cl</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
+          </div>
+          <div class="vista">
             <div class="win"><img src="/assets/img/pc-vision.webp" alt="Portada del sitio de Visión Inspección en computador, con un edificio en corte" width="1200" height="750" loading="lazy"></div>
             <div class="cel"><img src="/assets/img/movil-vision.webp" alt="El mismo sitio en celular" width="485" height="992" loading="lazy"></div>
           </div>
-          <div class="vista vista-2">
+        </li>
+        <li class="panel-i">
+          <div class="panel-t">
+            <h3>Johan Alegría Photography</h3>
+            <p><b>Fotografía profesional.</b> Sitio que transmite elegancia y facilita las reservas por WhatsApp.</p>
+            <a href="https://johanalegriaphotography.cl/" target="_blank" rel="noopener noreferrer">Ver <span>johanalegria<wbr>photography.cl</span><span class="sr-only"> (se abre en otra pestaña)</span></a>
+          </div>
+          <div class="vista">
             <div class="win"><img src="/assets/img/portfolio-johan.webp" alt="Portada del sitio de Johan Alegría en computador, con atletas en carrera" width="960" height="600" loading="lazy"></div>
             <div class="cel"><img src="/assets/img/movil-johan.webp" alt="El mismo sitio en celular" width="485" height="992" loading="lazy"></div>
           </div>
-          <div class="vista vista-3">
+        </li>
+        <!-- Las capturas del menú ocultan los datos personales de la clienta, y no se enlaza el menú publicado porque los muestra -->
+        <li class="panel-i" id="caso-menu-qr">
+          <div class="panel-t">
+            <h3>Menú digital con QR</h3>
+            <p><b>Venta de empanadas.</b> El cliente arma su carrito y envía el pedido por WhatsApp. El local cambia su carta, su stock y su horario sin depender de nadie.</p>
+            <p class="nota">No enlazamos el menú publicado porque muestra datos personales de la clienta.</p>
+          </div>
+          <div class="vista vista-menu">
             <div class="cel"><img src="/assets/img/portfolio-menuqr-carta.webp" alt="Carta del menú digital, con precios y botones para agregar empanadas" width="480" height="1039" loading="lazy"></div>
             <div class="cel"><img src="/assets/img/portfolio-menuqr-portada.webp" alt="Portada del menú digital, con la marca del local" width="480" height="1039" loading="lazy"></div>
             <div class="cel"><img src="/assets/img/portfolio-menuqr-pedido.webp" alt="Resumen del pedido antes de enviarlo por WhatsApp" width="480" height="1039" loading="lazy"></div>
           </div>
-        </div>
+        </li>
+      </ul>
+      <div class="panel-n" role="group" aria-label="Elige un proyecto">
+        <button type="button" data-proyecto="0" aria-pressed="true">Visión Inspección</button>
+        <button type="button" data-proyecto="1" aria-pressed="false">Johan Alegría</button>
+        <button type="button" data-proyecto="2" aria-pressed="false">Menú con QR</button>
+        <button type="button" class="panel-p" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path class="p-pausa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p-sigue" d="M8 5l11 7-11 7z"/></svg></button>
       </div>
       <p class="proyectos-m"><a href="/portafolio" class="enlace js-cta-track" data-cta="portfolio_ver_completo">Ver portafolio completo</a></p>
     </div>
