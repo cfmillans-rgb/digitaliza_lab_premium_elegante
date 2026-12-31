@@ -98,6 +98,7 @@
     .panel-n [aria-pressed="true"] { font-weight: 750; color: var(--color-text); }
     .panel-n [aria-pressed="true"]::after { animation: llena 6s linear forwards; }
     .panel-n.quieto [aria-pressed="true"]::after { animation-play-state: paused; }
+    /* La pausa va a la izquierda: a la derecha la taparía el botón flotante de WhatsApp */
     .panel-p { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-top: 0.5rem; border-radius: 50%; background: var(--color-block); color: var(--color-bg); }
     .panel-p svg { width: 20px; height: 20px; }
     .p-sigue, .panel-n.parado .p-pausa { display: none; }
